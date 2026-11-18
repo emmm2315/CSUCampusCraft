@@ -1,0 +1,30 @@
+{
+  "tested_ui_sha": "4031e435460fa04fbcba3508be0406d697f9cd2f",
+  "static_baseline_sha": "db87f1edb56962867868a72f650dcd4f7c6c2fa5",
+  "main_unchanged_sha": "e2bdeb9df9cc7888383ef7afa28d5fbe94f29696",
+  "final_attempt": "attempt7",
+  "harness_checks": 240,
+  "harness_failed": 0,
+  "browser_checks": 129,
+  "browser_failed": 0,
+  "clips": 8,
+  "webm_bytes": 457249,
+  "layout_samples": 87,
+  "max_recorded_cls": 0.0008305744438014403,
+  "jars": {
+    "user": "33c0b73db7b786d0b221b6d80855fcfe3a17c5bc5039a95a42f1aadb92fa268c",
+    "admin": "7025a39c253bf9707a85729e972ca99755c8fe40c716b0e2a651927120beecaa"
+  },
+  "private_mysql_port": 62115,
+  "private_mysql_uuid": "583b729a-e364-11f1-94a3-005056c00001",
+  "scope": "UI-only bounded regression, not a rerun claim for all frozen STEP13 P0",
+  "failures_preserved": [
+    "attempt2: exact modulo tool floating-point error",
+    "reduce-press-probe-attempt2: real legacy reduce active1px failure, fixed4031",
+    "attempt3: tool sampled busy after303; originalFAIL retained",
+    "attempt4: unhandled navigation rejection in browser tool; original stderr retained",
+    "attempt5: navigation context tool read failed before full suite",
+    "attempt6: timed navigation barrier old-world read, tool failure only"
+  ],
+  "historical_evidence_unchanged": 7738
+}

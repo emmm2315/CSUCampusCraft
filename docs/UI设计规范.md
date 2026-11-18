@@ -82,17 +82,85 @@
 
 ## 动效
 
-| 场景 | 时长 | 缓动与限制 |
-| --- | --- | --- |
-| 按钮按下 | 100ms | 极小位移，无弹跳 |
-| 行悬停、焦点反馈 | 200ms | `cubic-bezier(0.16,1,0.3,1)`，不移动表格整体布局 |
-| 提示与原生确认内容出现 | 280ms | `cubic-bezier(0.7,0,0.2,1)` |
-| 页头入场 | 320ms | 单次入场不超过 650ms，整体序列不超过 1 秒 |
-| 商品图片 hover | 280ms | 小幅视觉回应，不改变图片与链接含义 |
-| 按钮色彩过渡 | 160ms | `cubic-bezier(0.2,0.7,0.1,1)` |
-| 原生确认收起 | 即时 | 不新增模态框或延迟关闭；不延迟实际请求、不拦截 303 |
+本节用于交付后的终末地风格动效增强，沿用 standard 的纸底、墨字与单一黄色强调。动效只回应页面进入、hover/focus、按下、展开、原有提交状态和主题切换；不改变业务状态，不延迟 POST 或 303，不新增公开路由。编号、件数、金额和控制台读数始终使用服务端真值，只移动或显现原文字，不生成乱码、过渡假数字或假进度。
 
-动效只回应页面进入、hover、focus、展开与已有提交状态，不做循环装饰或滚动触发的逐段入场。`prefers-reduced-motion: reduce` 下关闭 animation、transition、平滑滚动，内容和操作完整可见。原表单提交状态保持，使用斜线表达处理中，不伪造百分比或成功结果。
+### 接入与强度
+
+两端分别打包相同的 `static/js/motion.js` 和公共动效 CSS。加载顺序为 head 内同步 `theme.js`、样式、defer `motion.js`、defer `app.js`。`theme.js` 在绘制前读取当前 URL：`?motion=calm` 为弱动效，缺省或其他值为 full。这个参数只用于视觉对比，不写入 localStorage、会话、数据库或业务表单，不改写筛选、分页、returnUrl；新页面按自己的 URL 决定强度。
+
+页面先以完整可见的静态内容渲染；脚本可用且系统未要求减少动效时，才加 `.ef-motion`。新增的 `data-ef-*`、class 和空装饰元素不替代原业务 `data-*`、id/name、字段或 Thymeleaf 绑定。只对初始化时位于首屏的对象编排入场；屏外内容从一开始就完整可见，不使用滚动观察器隐藏信息或重播入场。
+
+原 `app.js` 的图片回退、表单防重复提交、`data-submit-state`/`aria-busy`/pageshow 恢复、主题 localStorage/aria、错误摘要聚焦和导航 aria-current 均保留。动效模块不发请求、不序列化表单、不读取业务金额进行计算。按钮擦入仅以 `data-ef-label` 映射原文字到 CSS 视觉层，不增加重复文字 DOM，不覆盖原 aria-label；原提交逻辑仍保存、替换并恢复原按钮文字。
+
+### 变量与时序
+
+以下是 full 的实际基准。CSS 使用 `--ef-motion-factor` 缩放时长，JS 的主题/折叠从根元素计算样式读取对应时长与 mech 曲线，再按 full/calm 缩放；CSS不可读时使用匹配的安全后备值。维护时须同步这些后备值，避免异常路径与正常路径节奏分叉。45ms 分段错开变量预留，本轮未使用，不额外创造其他错开档位。
+
+| 变量 | full | 用途 / 曲线 |
+| --- | --- | --- |
+| `--ef-snap` | `cubic-bezier(.16,1,.3,1)` | 区块、列表、行移动、数值落定 |
+| `--ef-mech` | `cubic-bezier(.7,0,.2,1)` | 擦入、标题、折叠、主题 |
+| `--ef-ease` | `cubic-bezier(.2,.7,.1,1)` | 三色条 |
+| `--ef-dur-strip` / `--ef-dur-kicker` | 600ms / 420ms | 三色条 / kicker 横线 |
+| `--ef-dur-title` / `--ef-dur-reveal` | 620ms / 320ms | 标题 / 首屏区块及列表项 |
+| `--ef-dur-number` | 200ms | 真数值落定 |
+| `--ef-dur-button` / `--ef-dur-press` | 280ms / 100ms | 按钮擦入 / 按下 |
+| `--ef-dur-row` / `--ef-dur-row-shift` | 200ms / 250ms | 导航色条、行色条 / 行右移 |
+| `--ef-dur-notice` | 280ms | 提示旗擦入 |
+| `--ef-dur-details-open` / `--ef-dur-details-close` / `--ef-dur-summary` | 280ms / 180ms / 180ms | 确认内容展开 / 关闭 / 箭头 |
+| `--ef-dur-theme` / `--ef-dur-theme-fallback` | 400ms / 200ms | 圆形揭幕 / 无 View Transition 时的淡入 |
+| `--ef-dur-parallax` | 300ms | fine pointer 视差，ease-out |
+| `--ef-dur-busy` | 600ms | 仅提交态斜线，`steps(6,end)` |
+| `--ef-stagger-row` / `--ef-stagger-segment` / `--ef-stagger-block` | 38ms / 45ms / 100ms | 列表错开 / 预留 / 区块起点 |
+| `--ef-motion-factor` | 1；calm 为 0.5 | full/calm 持续时间倍率 |
+| `--ef-motion-distance` / `--ef-motion-row-distance` / `--ef-press-distance` | 8px / 6px / 1px | 列表与数值位移 / 行右移 / 按下；calm 为 4px / 3px / 0.5px |
+| `--ef-image-scale` | 1.02；calm 为 1.01 | 图片轻微放大，不缩放整卡 |
+
+calm 按本项目要求将持续时间与位移幅度减半，仍保留入场；这与 skill 中默认 calm 直接省略入场的策略不同。列表 38ms、区块 100ms 和字标第二行专属 140ms 偏移保持不变，不再引入 19/50/70ms 等错开档位。揭幕和擦入最终仍完整覆盖目标，斜线每周期仍按完整纹理周期位移；不会为了减幅留下半幅遮罩。系统 reduce 始终优先于 URL 强度。
+
+### 首屏时间轴与页面层次
+
+时间轴并行编排，不能把各项时长串行相加。协调器启动时，三色条、主标题及第一个列表项同时起动；kicker、主区块和真数字延后 100ms；首页字标第二行延后 140ms。full 中三色条在 600ms 完成，kicker 在 520ms 完成，主区块在 420ms 完成，数字在 300ms 完成；第二行在 `140+620=760ms` 完成。列表只对首屏项目编号，`--ef-i` 上限为 7，前八项延后 `0..266ms`，后续不再累加；最长列表项为 `266+320=586ms`，整体不超过 1 秒。
+
+首页为 showcase，字标使用较明显的水平推入；阅读/交易页面为 reading，标题位移更小且起始透明度更高；后台为 console，标题较克制，重点交给真实计数和记录行。不是所有首屏对象都重复裁剪：存在错误摘要或包含当前焦点的区域跳过揭示，焦点进入正在入场的区域立即取消其入场样式。协调器在 940ms 清理临时类；脚本开始时页面已隐藏，或导航计时显示 DOM 可交互后已延迟超过 1000ms，则直接跳过入场，避免内容读到一半重新隐藏。
+
+### 场景清单
+
+| 页面 / 场景 | 触发与 full 表现 | calm | reduce / 无 JS / API 降级 |
+| --- | --- | --- | --- |
+| 全站三色条 | 页面加载一次，scaleX，600ms ease | 300ms | 保留完整静态条，不循环 |
+| 首屏 kicker | 横线展开，延后100ms，420ms mech | 210ms，起点不变 | 原英文和中文标题保持可读 |
+| U01 字标与其他页面主标题 | 标题推入620ms mech，字标第二行另延后140ms | 310ms、位移减半，140ms不变 | 静态标题；不拆字缩放 |
+| 首页 hero、毕业专区、A02 等首屏区块 | clip-path 与 opacity，延后100ms，320ms snap | 160ms | 屏外内容、错误摘要和焦点区域不隐藏 |
+| 商品卡、购物车、订单、顾客、相册、分类/商品表格 | 首屏 opacity+translateY(8px)，320ms snap，38ms错开，序号上限7 | 160ms / 4px，38ms不变 | 屏外静态可见；SSR筛选/分页后的新页面可重新编排 |
+| 可操作按钮 / button 链接 | hover或focus-visible黄色与黑字同层擦入，280ms mech；按下1px / 100ms | 140ms；按下0.5px / 50ms | 不支持无障碍 CSS 文字副本或 MutationObserver 时用即时配色；disabled不做可操作反馈 |
+| 导航 | hover/focus-visible 下方色条200ms snap | 100ms | 当前项黄块与 aria-current 保留 |
+| 记录行与表格行 | hover/focus-within：3px左色条scaleY，200ms；整行右移6px，250ms snap | 100ms / 125ms，右移3px | 稳定预留6px边缘空间，仍可横向滚动表格；不占用原手机列名和行号伪元素 |
+| 商品卡 | 顶边细线280ms mech，图片scale(1.02)，280ms；不缩放整卡 | 140ms，图片scale(1.01) | 静态卡片；原商品链接、命中区域和图片不变 |
+| 提示 / 错误条 | 原提示进入页面时黄旗scaleY，280ms mech | 140ms | 文案、错误码、摘要聚焦保留；不抖动 |
+| 原有表单提交中 | 原 submitting/busy 状态出现后显示45°斜线，600ms步进周期，仅 pending 循环 | 300ms周期 | 保留静态提交反馈；不拦请求、不伪造成功或百分比；pageshow按原逻辑恢复 |
+| 取消订单 / 发货 / 禁用确认 | 原summary展开280ms，关闭180ms，箭头180ms mech | 140ms / 90ms / 90ms | 原生details即时开关；不支持WAAPI/inert也走原生；不重包表单、不自动提交 |
+| 主题按钮 | 从按钮中心圆形揭幕400ms mech；每click原主题状态只提交一次 | 200ms | 无VT时200ms（calm100ms）opacity淡入；异常即时切换；reduce即时切换；无JS按钮按原hidden保留、默认浅色 |
+| A02 五项 / 订单金额等真数字 | 首屏 opacity+translateY，延后100ms，200ms snap | 100ms / 4px | 真值不改，不播放计数器或随机数字 |
+| 桌面首页hero文字与等高线层 | fine pointer移动，最大±6px，300ms ease-out；离开复位 | ±3px，150ms | 触屏、无fine pointer、reduce关闭；搜索表单与按钮命中区域不移动 |
+
+full 的普通操作反馈为100–400ms；calm 按显式减半要求允许50–200ms。标题/三色条属于一次性首屏编排，不属于普通操作反馈。本轮不启用可选的跨页面 View Transition 快门，保留原生导航与历史返回，避免和主题圆形揭幕争用根快照。
+
+### 打断、降级与可访问性
+
+- 所有 CSS 动效都受 `prefers-reduced-motion: no-preference` 保护；reduce 下 animation/transition 为 none，滚动恢复即时，连 `:active` 的瞬时按压位移也取消。系统偏好改为 reduce 时，JS同步结束入场、取消主题/折叠WAAPI与指针视差，并保留内容终态；正在进行的 POST 不受影响。偏好改回时不重播入场。
+- 无 JS 或 motion.js 加载失败时，内容、原生 summary、表单及303流程仍可用。只有动效模块不可用时，原 app.js 的主题切换继续即时执行；完全禁用JS则保持原默认浅色和隐藏的主题按钮，不声称仍支持切换。
+- 主题快速连点先完成上一click尚未提交的状态，再开始下一次；once与generation隔离防止重复写入或旧回调清理新批次。View Transition拒绝、跳过或动态reduce都不丢掉真实主题更新。
+- 折叠关闭时，焦点若在即将关闭的内容内，先回summary，再临时inert；结束后恢复原inert。反向操作取消旧动画，不改字段disabled、name、CSRF或提交事件。无增强时保留原生键盘开关。
+- 按钮文字副本只由CSS生成且声明空替代文本，原DOM文字仍是表单与可访问名称来源；视觉层pointer-events:none。保留原文字颜色的焦点框，黄层内另有黑圈（危险操作使用对比圈），避免擦入中途失去焦点提示。summary不镜像标签，保持原生文字/箭头布局与即时hover配色，只增强面板开关和箭头转动。焦点与错误摘要优先，不用动画遮挡当前操作位置。
+- 只动画 transform、opacity、clip-path；不动画width/height/margin/left/top，不用持续will-change提升整页。稳定的表格6px边距预留发生在初始样式中，不在hover时改变布局。
+- 仅pending斜线允许循环；页面进入、通知、数字、卡片等均不循环。不使用弹跳/果冻、缩放弹出、大面积黄底扫屏或假加载进度。
+
+### 验证与维护
+
+对每个实际场景记录触发方式、duration/delay/easing、full/calm/reduce/no-JS及API降级。短片覆盖首页、首屏列表错开、按钮、行hover、实际主题按钮、提示、真实提交态和确认开关；1366×768、1920×1080与390宽分别检查溢出、焦点和布局偏移。业务DOM对照main及UI静态版基线，原选择器缺失/改名必须为0；新增仅为视觉标记。
+
+85元主线、支付/发货、禁用会话、控制台计数、A10缺版本409、CSRF403、游客302等使用新隔离库重验。受测代码SHA与后续文档/证据提交分开记录，失败和复测分别保留。实现规则不等于测试结论，本轮真实观察见 [UI动效证据](evidence/2026-11-18-ui-motion/README.md)，不能用旧静态版结果代替。
 
 ## 响应式与可访问性
 

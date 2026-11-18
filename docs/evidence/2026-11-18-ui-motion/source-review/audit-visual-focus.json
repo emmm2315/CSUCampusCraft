@@ -1,0 +1,87 @@
+{
+  "kind": "independent-six-frame-visual-sampling",
+  "tested_sha": "4031e435460fa04fbcba3508be0406d697f9cd2f",
+  "reviewer": "Codex AI source/visual audit, not human sign-off",
+  "scope": "Only the six actual keyboard-focus search-button crops listed; does not establish all controls/pages, exact frame time, all animations or screen-reader behavior. Target/sample/capture times are kept separate. Contrast values use captured computed-style colors, not a complete accessibility audit.",
+  "samples": [
+    {
+      "file": "light-focus-0.png",
+      "sha256": "5f4d098e86278682a1bc8e3d2e5ea09cf2b293dd10d66e7172b1e2543582f5a2",
+      "theme": "light",
+      "target_ms": 0,
+      "sampled_at_ms": 4,
+      "captured_at_ms": 47,
+      "focus_visible": true,
+      "original_text_matches_visual_label": true,
+      "original_foreground_background_ratio": 18.096,
+      "overlay_foreground_background_ratio": 16.309,
+      "manual_visual_observation": "Inspected image: single readable 搜索 label, focus ring visible on the currently painted face; no label clipping/duplication observed in this crop."
+    },
+    {
+      "file": "light-focus-140.png",
+      "sha256": "1597e73b2c5be1cbf094d8d13fd159fe9d821bb3d25f8d3968ac9df086f24812",
+      "theme": "light",
+      "target_ms": 140,
+      "sampled_at_ms": 156,
+      "captured_at_ms": 199,
+      "focus_visible": true,
+      "original_text_matches_visual_label": true,
+      "original_foreground_background_ratio": 18.096,
+      "overlay_foreground_background_ratio": 16.309,
+      "manual_visual_observation": "Inspected image: single readable 搜索 label, focus ring visible on the currently painted face; no label clipping/duplication observed in this crop."
+    },
+    {
+      "file": "light-focus-320.png",
+      "sha256": "76ec5f63f5adb7d162a32e4ceb12a7f32a354d90e804e94c5f741cb36faf6053",
+      "theme": "light",
+      "target_ms": 320,
+      "sampled_at_ms": 327,
+      "captured_at_ms": 357,
+      "focus_visible": true,
+      "original_text_matches_visual_label": true,
+      "original_foreground_background_ratio": 18.096,
+      "overlay_foreground_background_ratio": 16.309,
+      "manual_visual_observation": "Inspected image: single readable 搜索 label, focus ring visible on the currently painted face; no label clipping/duplication observed in this crop."
+    },
+    {
+      "file": "dark-focus-0.png",
+      "sha256": "e15b93b4bbba65c982dbd215135614bf948ea8e1e7960ddbc72667bdbed769ff",
+      "theme": "dark",
+      "target_ms": 0,
+      "sampled_at_ms": 5,
+      "captured_at_ms": 51,
+      "focus_visible": true,
+      "original_text_matches_visual_label": true,
+      "original_foreground_background_ratio": 13.59,
+      "overlay_foreground_background_ratio": 16.309,
+      "manual_visual_observation": "Inspected image: single readable 搜索 label, focus ring visible on the currently painted face; no label clipping/duplication observed in this crop."
+    },
+    {
+      "file": "dark-focus-140.png",
+      "sha256": "007491f73927735932a0f9285d71bc066b89507c53e3ea1176d290eb0123e65d",
+      "theme": "dark",
+      "target_ms": 140,
+      "sampled_at_ms": 145,
+      "captured_at_ms": 188,
+      "focus_visible": true,
+      "original_text_matches_visual_label": true,
+      "original_foreground_background_ratio": 13.59,
+      "overlay_foreground_background_ratio": 16.309,
+      "manual_visual_observation": "Inspected image: single readable 搜索 label, focus ring visible on the currently painted face; no label clipping/duplication observed in this crop."
+    },
+    {
+      "file": "dark-focus-320.png",
+      "sha256": "97c134bd1a55071868974e159997e1123ff6308e84ceb30a09ff01839614ada2",
+      "theme": "dark",
+      "target_ms": 320,
+      "sampled_at_ms": 329,
+      "captured_at_ms": 372,
+      "focus_visible": true,
+      "original_text_matches_visual_label": true,
+      "original_foreground_background_ratio": 13.59,
+      "overlay_foreground_background_ratio": 16.309,
+      "manual_visual_observation": "Inspected image: single readable 搜索 label, focus ring visible on the currently painted face; no label clipping/duplication observed in this crop."
+    }
+  ],
+  "result": "Six inspected samples show readable single labels and visible contrasting focus outlines."
+}

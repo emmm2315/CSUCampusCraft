@@ -1,0 +1,70 @@
+{
+  "overall": "PASS",
+  "scope": "Node VM synthetic DOM of actual candidate app.js/motion.js; not a real browser claim",
+  "checks": [
+    {
+      "name": "VT does not precompute target before existing apply",
+      "pass": true
+    },
+    {
+      "name": "single click applies original dark",
+      "pass": true
+    },
+    {
+      "name": "aria/storage original handler synchronized",
+      "pass": true
+    },
+    {
+      "name": "real theme uses400ms circle composite",
+      "pass": true
+    },
+    {
+      "name": "second rapid click flushes first once",
+      "pass": true
+    },
+    {
+      "name": "two rapid clicks return original theme exactly twice",
+      "pass": true
+    },
+    {
+      "name": "three rapid clicks toggle three times",
+      "pass": true
+    },
+    {
+      "name": "stale old cleanup cannot remove active transition",
+      "pass": true
+    },
+    {
+      "name": "ready/finished reject still applies once",
+      "pass": true
+    },
+    {
+      "name": "no VT executes original update once",
+      "pass": true
+    },
+    {
+      "name": "fallback uses200ms opacity not color animation",
+      "pass": true
+    },
+    {
+      "name": "reduce applies original theme without animation",
+      "pass": true
+    },
+    {
+      "name": "dynamic reduce flushes pending update once",
+      "pass": true
+    },
+    {
+      "name": "dynamic reduce removes active visual class",
+      "pass": true
+    },
+    {
+      "name": "late callback after reduce cannot apply twice",
+      "pass": true
+    },
+    {
+      "name": "calm theme uses half200ms duration",
+      "pass": true
+    }
+  ]
+}

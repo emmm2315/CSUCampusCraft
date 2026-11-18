@@ -1,0 +1,165 @@
+{
+  "kind": "independent-final-media-metadata-and-selected-visual-review",
+  "tested_sha": "4031e435460fa04fbcba3508be0406d697f9cd2f",
+  "source_attempt": "attempt7",
+  "reviewer": "Codex AI; not human review/sign-off",
+  "scope": "Verified physical WebM/keyframe hashes, monotonic recorded frame timestamps and multiple frame hashes for all eight clips. Manually inspected the two selected final frames described below, plus the separately recorded six focus crops. Not a frame-by-frame playback certification, all-page visual audit or business test result.",
+  "clips": [
+    {
+      "name": "01-home-entry",
+      "video_sha256": "f30c775a9b4e024fea00deb49a7eb342365f8854c32466ea7b4581e2fcb73f08",
+      "bytes": 59509,
+      "encoded_duration_ms": 1900,
+      "frame_count": 48,
+      "unique_recorded_frame_hashes": 47,
+      "timestamp_sequence_monotonic": true,
+      "recorded_source_viewports": [
+        [
+          1366,
+          768
+        ]
+      ],
+      "source_frames_span_ms": 1156.1899185180664,
+      "all_saved_keyframe_hashes_verified": true
+    },
+    {
+      "name": "02-list-stagger",
+      "video_sha256": "4baf24555266caf227661dd1be5d1df2a137212adfc2ab258541a8318586e2f8",
+      "bytes": 49573,
+      "encoded_duration_ms": 1900,
+      "frame_count": 42,
+      "unique_recorded_frame_hashes": 40,
+      "timestamp_sequence_monotonic": true,
+      "recorded_source_viewports": [
+        [
+          1920,
+          1080
+        ]
+      ],
+      "source_frames_span_ms": 1116.6908740997314,
+      "all_saved_keyframe_hashes_verified": true
+    },
+    {
+      "name": "03-button-wipe",
+      "video_sha256": "47b7da6355dfe143151349112c1c19e7d496634dfef5a4db44c1d527c86ecc17",
+      "bytes": 56608,
+      "encoded_duration_ms": 1200,
+      "frame_count": 40,
+      "unique_recorded_frame_hashes": 39,
+      "timestamp_sequence_monotonic": true,
+      "recorded_source_viewports": [
+        [
+          1366,
+          768
+        ]
+      ],
+      "source_frames_span_ms": 856.1079502105713,
+      "all_saved_keyframe_hashes_verified": true
+    },
+    {
+      "name": "04-row-hover",
+      "video_sha256": "9241fbce90b0415cd52b6d6846080cfcad044955098a46304d1c45d78c44a05b",
+      "bytes": 47343,
+      "encoded_duration_ms": 1200,
+      "frame_count": 34,
+      "unique_recorded_frame_hashes": 30,
+      "timestamp_sequence_monotonic": true,
+      "recorded_source_viewports": [
+        [
+          1920,
+          1080
+        ]
+      ],
+      "source_frames_span_ms": 684.4449043273926,
+      "all_saved_keyframe_hashes_verified": true
+    },
+    {
+      "name": "05-theme-reveal",
+      "video_sha256": "cc196fd15187539fd7f469a50c8a9a75fdeb510de0fdc8f89e03bc37b1f2c41c",
+      "bytes": 57089,
+      "encoded_duration_ms": 1400,
+      "frame_count": 45,
+      "unique_recorded_frame_hashes": 40,
+      "timestamp_sequence_monotonic": true,
+      "recorded_source_viewports": [
+        [
+          1366,
+          768
+        ]
+      ],
+      "source_frames_span_ms": 895.2429294586182,
+      "all_saved_keyframe_hashes_verified": true
+    },
+    {
+      "name": "06-error-notice",
+      "video_sha256": "f217df8e50a9e66b54b5e4afab242af1a153eda4bd180d4be4f6974015561ddc",
+      "bytes": 52791,
+      "encoded_duration_ms": 1800,
+      "frame_count": 46,
+      "unique_recorded_frame_hashes": 45,
+      "timestamp_sequence_monotonic": true,
+      "recorded_source_viewports": [
+        [
+          1366,
+          768
+        ]
+      ],
+      "source_frames_span_ms": 1133.3529949188232,
+      "all_saved_keyframe_hashes_verified": true
+    },
+    {
+      "name": "07-real-submit-state",
+      "video_sha256": "fac3171de1561f89cf2bb13a84c5975bc3122f80a0cae739c276644f799ce9bd",
+      "bytes": 94895,
+      "encoded_duration_ms": 2100,
+      "frame_count": 63,
+      "unique_recorded_frame_hashes": 60,
+      "timestamp_sequence_monotonic": true,
+      "recorded_source_viewports": [
+        [
+          1366,
+          768
+        ]
+      ],
+      "source_frames_span_ms": 1793.116807937622,
+      "all_saved_keyframe_hashes_verified": true
+    },
+    {
+      "name": "08-disclosure-open-close",
+      "video_sha256": "516d8de0a7b7fc2836b291eeb99a20d12f7f862382ccdc40735d98dbda2f487a",
+      "bytes": 39441,
+      "encoded_duration_ms": 1500,
+      "frame_count": 33,
+      "unique_recorded_frame_hashes": 33,
+      "timestamp_sequence_monotonic": true,
+      "recorded_source_viewports": [
+        [
+          1366,
+          768
+        ]
+      ],
+      "source_frames_span_ms": 781.6309928894043,
+      "all_saved_keyframe_hashes_verified": true
+    }
+  ],
+  "total_webm_bytes": 457249,
+  "manual_final_samples": [
+    {
+      "path": "07-real-submit-state-frame-3.jpg",
+      "sha256": "68fdc7eeeef77d8b30be8fea23afd290d9a9cb5f89db30af9ae9a243f9828c14",
+      "recorded_relative_ms": 326.6019821166992,
+      "observation": "Actual first-row button visibly reads 处理中… once, with yellow diagonal stripes. Quantity, current price, row number and surrounding cart remain readable. Real submit-microtask state, held-route events, native303 and new busyCount0 establish state order; the still alone does not prove moving stripes."
+    },
+    {
+      "path": "08-disclosure-open-close-frame-1.jpg",
+      "sha256": "7dda52fd231afd060563e025f31482abd1c0cabc61070074e2d343f35848e761",
+      "observation": "Native cancellation disclosure is open with the original warning and separate confirmation button. The original summary text is not duplicated. No full recipient name/address/phone is visible in this selected crop. Actual open280/close180 observations and final closed state are recorded; a screenshot is not a substitute for the movement sequence."
+    }
+  ],
+  "limits": [
+    "Distinct frame hashes establish real changing compositor frames, not the cause of every change; navigation, scroll and theme also produce changes.",
+    "Encoded clip duration, CDP relative capture time and actual authored animation duration are different quantities and are not substituted for each other.",
+    "Final reduced/noJS/layout/HTTP/SQL suite was still running when this media memo was written."
+  ],
+  "result": "Eight media files and saved keyframes match their raw metadata; selected final pending/disclosure frames show the intended states. Full-suite conclusion remains separate."
+}

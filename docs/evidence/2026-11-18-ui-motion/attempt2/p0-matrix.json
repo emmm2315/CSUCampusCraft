@@ -1,0 +1,30 @@
+[
+  {
+    "id": "UI-REGRESSION",
+    "required_segments": [
+      "functional",
+      "browser"
+    ],
+    "assertion_plan": "Fresh isolated85 chain +auth/CSRF/admin counts plus real motion/responsiveness/noJS/reduce observations",
+    "result": "FAIL",
+    "observed_segments": {
+      "functional": {
+        "passed": true,
+        "detail": {
+          "checks": 198
+        },
+        "at": "2026-11-18T15:01:51.792439+00:00"
+      },
+      "browser": {
+        "passed": false,
+        "detail": {
+          "exception": "AssertionError",
+          "message": "real browser helper exit0",
+          "checks": 1
+        },
+        "at": "2026-11-18T15:02:10.367916+00:00"
+      }
+    },
+    "tested_sha": "4ca022377b6a698b5fde66579b5792701fbce1b9"
+  }
+]

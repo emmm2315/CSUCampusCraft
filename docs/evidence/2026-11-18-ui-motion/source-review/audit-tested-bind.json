@@ -1,0 +1,64 @@
+{
+  "tested_sha": "4ca022377b6a698b5fde66579b5792701fbce1b9",
+  "source_assets": [
+    {
+      "path": "csucampuscraft-user/src/main/resources/static/css/app.css",
+      "physical_candidate_sha256": "cd71aae9c33426b65c29454f13632964bbaa39d1b1d67935df29ef31ecbe18b8",
+      "git_blob_sha256": "cd71aae9c33426b65c29454f13632964bbaa39d1b1d67935df29ef31ecbe18b8",
+      "exact_bytes_equal": true,
+      "code_equal_after_explicit_CRLF_to_LF": true
+    },
+    {
+      "path": "csucampuscraft-user/src/main/resources/static/js/app.js",
+      "physical_candidate_sha256": "8314bb3edfa92019dab7467a6e4d5df0c3e395342c68c953877b8e8a9609ee3e",
+      "git_blob_sha256": "de3b1dff260ce6f8113b7685723925edf02d3da80cf8ab27bda5f54cabe86cf2",
+      "exact_bytes_equal": false,
+      "code_equal_after_explicit_CRLF_to_LF": true
+    },
+    {
+      "path": "csucampuscraft-user/src/main/resources/static/js/theme.js",
+      "physical_candidate_sha256": "63ad8a7650d5493103a13a7b9d321d401b2042359d1a9ef2f7ef6946b7ae4298",
+      "git_blob_sha256": "63ad8a7650d5493103a13a7b9d321d401b2042359d1a9ef2f7ef6946b7ae4298",
+      "exact_bytes_equal": true,
+      "code_equal_after_explicit_CRLF_to_LF": true
+    },
+    {
+      "path": "csucampuscraft-user/src/main/resources/static/js/motion.js",
+      "physical_candidate_sha256": "80d478262e876daaaaf5a8166d240275c5c66fca71f8a1cf756aa2f1ae58d367",
+      "git_blob_sha256": "80d478262e876daaaaf5a8166d240275c5c66fca71f8a1cf756aa2f1ae58d367",
+      "exact_bytes_equal": true,
+      "code_equal_after_explicit_CRLF_to_LF": true
+    },
+    {
+      "path": "csucampuscraft-admin/src/main/resources/static/css/app.css",
+      "physical_candidate_sha256": "cd71aae9c33426b65c29454f13632964bbaa39d1b1d67935df29ef31ecbe18b8",
+      "git_blob_sha256": "cd71aae9c33426b65c29454f13632964bbaa39d1b1d67935df29ef31ecbe18b8",
+      "exact_bytes_equal": true,
+      "code_equal_after_explicit_CRLF_to_LF": true
+    },
+    {
+      "path": "csucampuscraft-admin/src/main/resources/static/js/app.js",
+      "physical_candidate_sha256": "8314bb3edfa92019dab7467a6e4d5df0c3e395342c68c953877b8e8a9609ee3e",
+      "git_blob_sha256": "de3b1dff260ce6f8113b7685723925edf02d3da80cf8ab27bda5f54cabe86cf2",
+      "exact_bytes_equal": false,
+      "code_equal_after_explicit_CRLF_to_LF": true
+    },
+    {
+      "path": "csucampuscraft-admin/src/main/resources/static/js/theme.js",
+      "physical_candidate_sha256": "63ad8a7650d5493103a13a7b9d321d401b2042359d1a9ef2f7ef6946b7ae4298",
+      "git_blob_sha256": "63ad8a7650d5493103a13a7b9d321d401b2042359d1a9ef2f7ef6946b7ae4298",
+      "exact_bytes_equal": true,
+      "code_equal_after_explicit_CRLF_to_LF": true
+    },
+    {
+      "path": "csucampuscraft-admin/src/main/resources/static/js/motion.js",
+      "physical_candidate_sha256": "80d478262e876daaaaf5a8166d240275c5c66fca71f8a1cf756aa2f1ae58d367",
+      "git_blob_sha256": "80d478262e876daaaaf5a8166d240275c5c66fca71f8a1cf756aa2f1ae58d367",
+      "exact_bytes_equal": true,
+      "code_equal_after_explicit_CRLF_to_LF": true
+    }
+  ],
+  "independent_vm_cases": 9,
+  "independent_scope_checks": 9,
+  "boundary": "Real browser, HTTP/SQL, media, no-JS/reduce and cleanup are separate fresh verification results. Prefix comparisons explicitly normalize EOL; runtime asset hashes are physical candidate bytes."
+}

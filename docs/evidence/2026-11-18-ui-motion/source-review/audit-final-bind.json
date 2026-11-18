@@ -1,0 +1,126 @@
+{
+  "tested_sha": "4031e435460fa04fbcba3508be0406d697f9cd2f",
+  "baseline_sha": "db87f1edb56962867868a72f650dcd4f7c6c2fa5",
+  "source": "Actual repository physical build inputs, read-only; old staged candidates are preserved.",
+  "scope": "9 code/EOL-prefix and bounded-scan checks plus 9 deterministic actual-source theme VM cases; not a browser/business acceptance result.",
+  "checks": [
+    {
+      "module": "csucampuscraft-user",
+      "check": "original-form-image-IIFE-after-EOL-normalization",
+      "pass": true
+    },
+    {
+      "module": "csucampuscraft-user",
+      "check": "original-theme-bootstrap-after-EOL-normalization",
+      "pass": true
+    },
+    {
+      "module": "csucampuscraft-user",
+      "check": "original-static-CSS-after-EOL-normalization",
+      "pass": true
+    },
+    {
+      "module": "csucampuscraft-user",
+      "check": "bounded-no-network-or-form-submit-primitive-scan",
+      "pass": true
+    },
+    {
+      "module": "csucampuscraft-admin",
+      "check": "original-form-image-IIFE-after-EOL-normalization",
+      "pass": true
+    },
+    {
+      "module": "csucampuscraft-admin",
+      "check": "original-theme-bootstrap-after-EOL-normalization",
+      "pass": true
+    },
+    {
+      "module": "csucampuscraft-admin",
+      "check": "original-static-CSS-after-EOL-normalization",
+      "pass": true
+    },
+    {
+      "module": "csucampuscraft-admin",
+      "check": "bounded-no-network-or-form-submit-primitive-scan",
+      "pass": true
+    },
+    {
+      "check": "both-apps-four-physical-assets-identical",
+      "pass": true
+    }
+  ],
+  "vm_cases_passed": 9,
+  "bindings": [
+    {
+      "path": "csucampuscraft-user/src/main/resources/static/css/app.css",
+      "physical_build_input_sha256": "19a9d4b4e5b554bda7bec4ee0783d8e7ebf44fe0a441d9c30be73b2fd7c8296c",
+      "git_blob_sha256": "19a9d4b4e5b554bda7bec4ee0783d8e7ebf44fe0a441d9c30be73b2fd7c8296c",
+      "exact_bytes_equal": true,
+      "code_equal_after_explicit_CRLF_to_LF": true
+    },
+    {
+      "path": "csucampuscraft-user/src/main/resources/static/js/app.js",
+      "physical_build_input_sha256": "8314bb3edfa92019dab7467a6e4d5df0c3e395342c68c953877b8e8a9609ee3e",
+      "git_blob_sha256": "de3b1dff260ce6f8113b7685723925edf02d3da80cf8ab27bda5f54cabe86cf2",
+      "exact_bytes_equal": false,
+      "code_equal_after_explicit_CRLF_to_LF": true
+    },
+    {
+      "path": "csucampuscraft-user/src/main/resources/static/js/theme.js",
+      "physical_build_input_sha256": "63ad8a7650d5493103a13a7b9d321d401b2042359d1a9ef2f7ef6946b7ae4298",
+      "git_blob_sha256": "63ad8a7650d5493103a13a7b9d321d401b2042359d1a9ef2f7ef6946b7ae4298",
+      "exact_bytes_equal": true,
+      "code_equal_after_explicit_CRLF_to_LF": true
+    },
+    {
+      "path": "csucampuscraft-user/src/main/resources/static/js/motion.js",
+      "physical_build_input_sha256": "80d478262e876daaaaf5a8166d240275c5c66fca71f8a1cf756aa2f1ae58d367",
+      "git_blob_sha256": "80d478262e876daaaaf5a8166d240275c5c66fca71f8a1cf756aa2f1ae58d367",
+      "exact_bytes_equal": true,
+      "code_equal_after_explicit_CRLF_to_LF": true
+    },
+    {
+      "path": "csucampuscraft-admin/src/main/resources/static/css/app.css",
+      "physical_build_input_sha256": "19a9d4b4e5b554bda7bec4ee0783d8e7ebf44fe0a441d9c30be73b2fd7c8296c",
+      "git_blob_sha256": "19a9d4b4e5b554bda7bec4ee0783d8e7ebf44fe0a441d9c30be73b2fd7c8296c",
+      "exact_bytes_equal": true,
+      "code_equal_after_explicit_CRLF_to_LF": true
+    },
+    {
+      "path": "csucampuscraft-admin/src/main/resources/static/js/app.js",
+      "physical_build_input_sha256": "8314bb3edfa92019dab7467a6e4d5df0c3e395342c68c953877b8e8a9609ee3e",
+      "git_blob_sha256": "de3b1dff260ce6f8113b7685723925edf02d3da80cf8ab27bda5f54cabe86cf2",
+      "exact_bytes_equal": false,
+      "code_equal_after_explicit_CRLF_to_LF": true
+    },
+    {
+      "path": "csucampuscraft-admin/src/main/resources/static/js/theme.js",
+      "physical_build_input_sha256": "63ad8a7650d5493103a13a7b9d321d401b2042359d1a9ef2f7ef6946b7ae4298",
+      "git_blob_sha256": "63ad8a7650d5493103a13a7b9d321d401b2042359d1a9ef2f7ef6946b7ae4298",
+      "exact_bytes_equal": true,
+      "code_equal_after_explicit_CRLF_to_LF": true
+    },
+    {
+      "path": "csucampuscraft-admin/src/main/resources/static/js/motion.js",
+      "physical_build_input_sha256": "80d478262e876daaaaf5a8166d240275c5c66fca71f8a1cf756aa2f1ae58d367",
+      "git_blob_sha256": "80d478262e876daaaaf5a8166d240275c5c66fca71f8a1cf756aa2f1ae58d367",
+      "exact_bytes_equal": true,
+      "code_equal_after_explicit_CRLF_to_LF": true
+    }
+  ],
+  "physical_assets": {
+    "csucampuscraft-user": {
+      "css/app.css": "19a9d4b4e5b554bda7bec4ee0783d8e7ebf44fe0a441d9c30be73b2fd7c8296c",
+      "js/app.js": "8314bb3edfa92019dab7467a6e4d5df0c3e395342c68c953877b8e8a9609ee3e",
+      "js/theme.js": "63ad8a7650d5493103a13a7b9d321d401b2042359d1a9ef2f7ef6946b7ae4298",
+      "js/motion.js": "80d478262e876daaaaf5a8166d240275c5c66fca71f8a1cf756aa2f1ae58d367"
+    },
+    "csucampuscraft-admin": {
+      "css/app.css": "19a9d4b4e5b554bda7bec4ee0783d8e7ebf44fe0a441d9c30be73b2fd7c8296c",
+      "js/app.js": "8314bb3edfa92019dab7467a6e4d5df0c3e395342c68c953877b8e8a9609ee3e",
+      "js/theme.js": "63ad8a7650d5493103a13a7b9d321d401b2042359d1a9ef2f7ef6946b7ae4298",
+      "js/motion.js": "80d478262e876daaaaf5a8166d240275c5c66fca71f8a1cf756aa2f1ae58d367"
+    }
+  },
+  "follow_up": "Two CSS-only reduced-motion :active transform:none overrides added after 4ca0223. Existing 4ca0223 memo and source/VM reports are retained."
+}

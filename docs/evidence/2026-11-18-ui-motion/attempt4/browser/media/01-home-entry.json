@@ -1,0 +1,1316 @@
+{
+  "name": "01-home-entry",
+  "video": "01-home-entry.webm",
+  "videoSha256": "e23574b20379339ad7a36b92ecf8a95d708990aa5561af464cc44eed3c09d953",
+  "bytes": 56123,
+  "mime": "video/webm;codecs=vp9",
+  "width": 960,
+  "height": 540,
+  "durationMs": 1900,
+  "frameCount": 48,
+  "uniqueVisualFrames": 47,
+  "events": [
+    {
+      "type": "trigger-start",
+      "atMs": 60.837999999999965
+    },
+    {
+      "type": "trigger-complete",
+      "atMs": 1438.4423
+    }
+  ],
+  "keyFrames": [
+    {
+      "path": "01-home-entry-frame-0.jpg",
+      "frame": 0,
+      "relativeMs": 0,
+      "sha256": "a048932590b0aacc822161b05fa9393e1f8ec03295c9568ae942c6d5842c2c46"
+    },
+    {
+      "path": "01-home-entry-frame-1.jpg",
+      "frame": 23,
+      "relativeMs": 556.6871166229248,
+      "sha256": "9e097f3d780495ffef18a3805242cb12154fb4adcdcb2e769f21432d4bd27fea"
+    },
+    {
+      "path": "01-home-entry-frame-2.jpg",
+      "frame": 47,
+      "relativeMs": 1108.093023300171,
+      "sha256": "33e0dbbfd4253c42e7da931089db4e97c2c058428f75e3be747c613b9296998e"
+    }
+  ],
+  "info": {
+    "status": 200,
+    "samples": [
+      {
+        "atMs": 75,
+        "root": "ef-label-wipes ef-motion",
+        "mode": "full",
+        "active": [
+          {
+            "name": "ef-motion-strip",
+            "tag": "DIV",
+            "cls": "ef-tri is-in ef-enter-strip",
+            "timing": {
+              "easing": "linear",
+              "duration": 600,
+              "delay": 0,
+              "endTime": 600,
+              "progress": 0.11099666663150617
+            },
+            "keyframes": [
+              {
+                "transform": "scaleX(0)"
+              },
+              {
+                "transform": "scaleX(1)"
+              }
+            ]
+          },
+          {
+            "name": "ef-motion-kicker",
+            "tag": "P",
+            "cls": "ef-eyebrow is-in ef-enter-kicker",
+            "timing": {
+              "easing": "linear",
+              "duration": 420,
+              "delay": 100,
+              "endTime": 520,
+              "progress": 0
+            },
+            "keyframes": [
+              {
+                "transform": "scaleX(0)"
+              },
+              {
+                "transform": "scaleX(1)"
+              }
+            ]
+          },
+          {
+            "name": "ef-motion-title",
+            "tag": "SPAN",
+            "cls": "ef-wordmark-main is-in ef-enter-title",
+            "timing": {
+              "easing": "linear",
+              "duration": 620,
+              "delay": 0,
+              "endTime": 620,
+              "progress": 0.10741612899823177
+            },
+            "keyframes": [
+              {
+                "opacity": "0.15",
+                "transform": "translateX(-16px)",
+                "clipPath": "inset(0px 100% 0px 0px)"
+              },
+              {
+                "opacity": "1",
+                "transform": "translateX(0px)",
+                "clipPath": "inset(0px)"
+              }
+            ]
+          },
+          {
+            "name": "ef-motion-title",
+            "tag": "SPAN",
+            "cls": "ef-wordmark-secondary is-in ef-enter-title-secondary",
+            "timing": {
+              "easing": "linear",
+              "duration": 620,
+              "delay": 140,
+              "endTime": 760,
+              "progress": 0
+            },
+            "keyframes": [
+              {
+                "opacity": "0.15",
+                "transform": "translateX(-16px)",
+                "clipPath": "inset(0px 100% 0px 0px)"
+              },
+              {
+                "opacity": "1",
+                "transform": "translateX(0px)",
+                "clipPath": "inset(0px)"
+              }
+            ]
+          },
+          {
+            "name": "ef-motion-panel",
+            "tag": "SECTION",
+            "cls": "graduation-banner ef-graduation is-in ef-enter-panel",
+            "timing": {
+              "easing": "linear",
+              "duration": 320,
+              "delay": 100,
+              "endTime": 420.00000000000006,
+              "progress": 0
+            },
+            "keyframes": [
+              {
+                "opacity": "0.3",
+                "clipPath": "inset(0px 0px 100%)"
+              },
+              {
+                "opacity": "1",
+                "clipPath": "inset(0px)"
+              }
+            ]
+          }
+        ],
+        "bodyWidth": 1366,
+        "viewport": 1366,
+        "cls": 0,
+        "events": [
+          {
+            "name": "ef-motion-strip",
+            "at": 208.40000000596046,
+            "kind": "start"
+          },
+          {
+            "name": "ef-motion-title",
+            "at": 208.40000000596046,
+            "kind": "start"
+          }
+        ]
+      },
+      {
+        "atMs": 200,
+        "root": "ef-label-wipes ef-motion",
+        "mode": "full",
+        "active": [
+          {
+            "name": "ef-motion-strip",
+            "tag": "DIV",
+            "cls": "ef-tri is-in ef-enter-strip",
+            "timing": {
+              "easing": "linear",
+              "duration": 600,
+              "delay": 0,
+              "endTime": 600,
+              "progress": 0.3332166666315062
+            },
+            "keyframes": [
+              {
+                "transform": "scaleX(0)"
+              },
+              {
+                "transform": "scaleX(1)"
+              }
+            ]
+          },
+          {
+            "name": "ef-motion-kicker",
+            "tag": "P",
+            "cls": "ef-eyebrow is-in ef-enter-kicker",
+            "timing": {
+              "easing": "linear",
+              "duration": 420,
+              "delay": 100,
+              "endTime": 520,
+              "progress": 0.23792857137834214
+            },
+            "keyframes": [
+              {
+                "transform": "scaleX(0)"
+              },
+              {
+                "transform": "scaleX(1)"
+              }
+            ]
+          },
+          {
+            "name": "ef-motion-title",
+            "tag": "SPAN",
+            "cls": "ef-wordmark-main is-in ef-enter-title",
+            "timing": {
+              "easing": "linear",
+              "duration": 620,
+              "delay": 0,
+              "endTime": 620,
+              "progress": 0.3224677419014576
+            },
+            "keyframes": [
+              {
+                "opacity": "0.15",
+                "transform": "translateX(-16px)",
+                "clipPath": "inset(0px 100% 0px 0px)"
+              },
+              {
+                "opacity": "1",
+                "transform": "translateX(0px)",
+                "clipPath": "inset(0px)"
+              }
+            ]
+          },
+          {
+            "name": "ef-motion-title",
+            "tag": "SPAN",
+            "cls": "ef-wordmark-secondary is-in ef-enter-title-secondary",
+            "timing": {
+              "easing": "linear",
+              "duration": 620,
+              "delay": 140,
+              "endTime": 760,
+              "progress": 0.09666129028855434
+            },
+            "keyframes": [
+              {
+                "opacity": "0.15",
+                "transform": "translateX(-16px)",
+                "clipPath": "inset(0px 100% 0px 0px)"
+              },
+              {
+                "opacity": "1",
+                "transform": "translateX(0px)",
+                "clipPath": "inset(0px)"
+              }
+            ]
+          },
+          {
+            "name": "ef-motion-panel",
+            "tag": "SECTION",
+            "cls": "graduation-banner ef-graduation is-in ef-enter-panel",
+            "timing": {
+              "easing": "linear",
+              "duration": 320,
+              "delay": 100,
+              "endTime": 420.00000000000006,
+              "progress": 0.3122812499340741
+            },
+            "keyframes": [
+              {
+                "opacity": "0.3",
+                "clipPath": "inset(0px 0px 100%)"
+              },
+              {
+                "opacity": "1",
+                "clipPath": "inset(0px)"
+              }
+            ]
+          }
+        ],
+        "bodyWidth": 1366,
+        "viewport": 1366,
+        "cls": 0,
+        "events": [
+          {
+            "name": "ef-motion-strip",
+            "at": 208.40000000596046,
+            "kind": "start"
+          },
+          {
+            "name": "ef-motion-title",
+            "at": 208.40000000596046,
+            "kind": "start"
+          },
+          {
+            "name": "ef-motion-kicker",
+            "at": 308.19999998807907,
+            "kind": "start"
+          },
+          {
+            "name": "ef-motion-panel",
+            "at": 308.19999998807907,
+            "kind": "start"
+          },
+          {
+            "name": "ef-motion-title",
+            "at": 341.5,
+            "kind": "start"
+          }
+        ]
+      },
+      {
+        "atMs": 400,
+        "root": "ef-label-wipes ef-motion",
+        "mode": "full",
+        "active": [
+          {
+            "name": "ef-motion-strip",
+            "tag": "DIV",
+            "cls": "ef-tri is-in ef-enter-strip",
+            "timing": {
+              "easing": "linear",
+              "duration": 600,
+              "delay": 0,
+              "endTime": 600,
+              "progress": 0.666663333298173
+            },
+            "keyframes": [
+              {
+                "transform": "scaleX(0)"
+              },
+              {
+                "transform": "scaleX(1)"
+              }
+            ]
+          },
+          {
+            "name": "ef-motion-kicker",
+            "tag": "P",
+            "cls": "ef-eyebrow is-in ef-enter-kicker",
+            "timing": {
+              "easing": "linear",
+              "duration": 420,
+              "delay": 100,
+              "endTime": 520,
+              "progress": 0.7142809523307232
+            },
+            "keyframes": [
+              {
+                "transform": "scaleX(0)"
+              },
+              {
+                "transform": "scaleX(1)"
+              }
+            ]
+          },
+          {
+            "name": "ef-motion-title",
+            "tag": "SPAN",
+            "cls": "ef-wordmark-main is-in ef-enter-title",
+            "timing": {
+              "easing": "linear",
+              "duration": 620,
+              "delay": 0,
+              "endTime": 620,
+              "progress": 0.6451580644821028
+            },
+            "keyframes": [
+              {
+                "opacity": "0.15",
+                "transform": "translateX(-16px)",
+                "clipPath": "inset(0px 100% 0px 0px)"
+              },
+              {
+                "opacity": "1",
+                "transform": "translateX(0px)",
+                "clipPath": "inset(0px)"
+              }
+            ]
+          },
+          {
+            "name": "ef-motion-title",
+            "tag": "SPAN",
+            "cls": "ef-wordmark-secondary is-in ef-enter-title-secondary",
+            "timing": {
+              "easing": "linear",
+              "duration": 620,
+              "delay": 140,
+              "endTime": 760,
+              "progress": 0.41935161286919953
+            },
+            "keyframes": [
+              {
+                "opacity": "0.15",
+                "transform": "translateX(-16px)",
+                "clipPath": "inset(0px 100% 0px 0px)"
+              },
+              {
+                "opacity": "1",
+                "transform": "translateX(0px)",
+                "clipPath": "inset(0px)"
+              }
+            ]
+          },
+          {
+            "name": "ef-motion-panel",
+            "tag": "SECTION",
+            "cls": "graduation-banner ef-graduation is-in ef-enter-panel",
+            "timing": {
+              "easing": "linear",
+              "duration": 320,
+              "delay": 100,
+              "endTime": 420.00000000000006,
+              "progress": 0.9374937499340742
+            },
+            "keyframes": [
+              {
+                "opacity": "0.3",
+                "clipPath": "inset(0px 0px 100%)"
+              },
+              {
+                "opacity": "1",
+                "clipPath": "inset(0px)"
+              }
+            ]
+          }
+        ],
+        "bodyWidth": 1366,
+        "viewport": 1366,
+        "cls": 0,
+        "events": [
+          {
+            "name": "ef-motion-strip",
+            "at": 208.40000000596046,
+            "kind": "start"
+          },
+          {
+            "name": "ef-motion-title",
+            "at": 208.40000000596046,
+            "kind": "start"
+          },
+          {
+            "name": "ef-motion-kicker",
+            "at": 308.19999998807907,
+            "kind": "start"
+          },
+          {
+            "name": "ef-motion-panel",
+            "at": 308.19999998807907,
+            "kind": "start"
+          },
+          {
+            "name": "ef-motion-title",
+            "at": 341.5,
+            "kind": "start"
+          }
+        ]
+      },
+      {
+        "atMs": 800,
+        "root": "ef-label-wipes ef-motion",
+        "mode": "full",
+        "active": [],
+        "bodyWidth": 1366,
+        "viewport": 1366,
+        "cls": 0,
+        "events": [
+          {
+            "name": "ef-motion-strip",
+            "at": 208.40000000596046,
+            "kind": "start"
+          },
+          {
+            "name": "ef-motion-title",
+            "at": 208.40000000596046,
+            "kind": "start"
+          },
+          {
+            "name": "ef-motion-kicker",
+            "at": 308.19999998807907,
+            "kind": "start"
+          },
+          {
+            "name": "ef-motion-panel",
+            "at": 308.19999998807907,
+            "kind": "start"
+          },
+          {
+            "name": "ef-motion-title",
+            "at": 341.5,
+            "kind": "start"
+          }
+        ]
+      },
+      {
+        "atMs": 1150,
+        "root": "ef-label-wipes ef-motion",
+        "mode": "full",
+        "active": [],
+        "bodyWidth": 1366,
+        "viewport": 1366,
+        "cls": 0,
+        "events": [
+          {
+            "name": "ef-motion-strip",
+            "at": 208.40000000596046,
+            "kind": "start"
+          },
+          {
+            "name": "ef-motion-title",
+            "at": 208.40000000596046,
+            "kind": "start"
+          },
+          {
+            "name": "ef-motion-kicker",
+            "at": 308.19999998807907,
+            "kind": "start"
+          },
+          {
+            "name": "ef-motion-panel",
+            "at": 308.19999998807907,
+            "kind": "start"
+          },
+          {
+            "name": "ef-motion-title",
+            "at": 341.5,
+            "kind": "start"
+          }
+        ]
+      }
+    ]
+  },
+  "method": "Actual Edge CDP screencast JPEG frames; native Edge MediaRecorder encoding at recorded frame timestamps. No synthetic UI frames or interpolated states. Original timestamps and frame hashes preserved.",
+  "frames": [
+    {
+      "relativeMs": 0,
+      "timestamp": 1795014862.119881,
+      "observedMs": 167.99479999999994,
+      "sha256": "a048932590b0aacc822161b05fa9393e1f8ec03295c9568ae942c6d5842c2c46",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.119881,
+        "monotonicTimestamp": 183802.908281
+      }
+    },
+    {
+      "relativeMs": 173.35200309753418,
+      "timestamp": 1795014862.293233,
+      "observedMs": 333.3261,
+      "sha256": "b7b32dc949e5d2f2fbeac3ae838259e1e5e36cdb4f298ad018f4b6f802942413",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.293233,
+        "monotonicTimestamp": 183803.081632
+      }
+    },
+    {
+      "relativeMs": 206.69817924499512,
+      "timestamp": 1795014862.326579,
+      "observedMs": 334.5838,
+      "sha256": "01db9d05809d42d73a63e44199494c79bff79a8d9a60285b8a2e9fda1b4308ac",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.326579,
+        "monotonicTimestamp": 183803.114978
+      }
+    },
+    {
+      "relativeMs": 223.35004806518555,
+      "timestamp": 1795014862.343231,
+      "observedMs": 345.9049,
+      "sha256": "c75df0ad87d4de0c866014f0c6ac59dd7f0bf9f3fab576a5f7ce471c3eda7f70",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.343231,
+        "monotonicTimestamp": 183803.13163
+      }
+    },
+    {
+      "relativeMs": 240.01502990722656,
+      "timestamp": 1795014862.359896,
+      "observedMs": 360.16200000000003,
+      "sha256": "91f1b57dbf7d29140ec1e2d5d371f08f8813f0e0bab6ab2385084c85ad5a75e7",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.359896,
+        "monotonicTimestamp": 183803.148295
+      }
+    },
+    {
+      "relativeMs": 256.67619705200195,
+      "timestamp": 1795014862.376557,
+      "observedMs": 374.8695,
+      "sha256": "a9008495c81d4e650e3a2e52341a141817b9b3c730651beb6df027f855152f0e",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.376557,
+        "monotonicTimestamp": 183803.164956
+      }
+    },
+    {
+      "relativeMs": 273.3621597290039,
+      "timestamp": 1795014862.393243,
+      "observedMs": 390.5615,
+      "sha256": "3d1a3d14971c64a1f27920584a7259d6e19d1e26cb64bde7aba425d9b5dbf14b",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.393243,
+        "monotonicTimestamp": 183803.181642
+      }
+    },
+    {
+      "relativeMs": 290.15111923217773,
+      "timestamp": 1795014862.410032,
+      "observedMs": 406.1014,
+      "sha256": "110945b0664577d53040f7839c52c4dfdeedd244404cf2665933e0a90b02ac8b",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.410032,
+        "monotonicTimestamp": 183803.198431
+      }
+    },
+    {
+      "relativeMs": 306.67901039123535,
+      "timestamp": 1795014862.42656,
+      "observedMs": 421.73789999999997,
+      "sha256": "d70d215abc5c556890ce86278462246d9305e243d9aef97c302effe4822254e5",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.42656,
+        "monotonicTimestamp": 183803.214959
+      }
+    },
+    {
+      "relativeMs": 323.3511447906494,
+      "timestamp": 1795014862.443232,
+      "observedMs": 437.4593,
+      "sha256": "c9033085bcdbfcb631f75577b972ce7ce736e4ba60e607b0ac97b7bb8a9cb6ea",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.443232,
+        "monotonicTimestamp": 183803.231631
+      }
+    },
+    {
+      "relativeMs": 340.0290012359619,
+      "timestamp": 1795014862.45991,
+      "observedMs": 452.5675,
+      "sha256": "879ce98bff27034329a264d73c3ab40b5a1cb1209dcb62f56d503985c408da65",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.45991,
+        "monotonicTimestamp": 183803.248309
+      }
+    },
+    {
+      "relativeMs": 356.6701412200928,
+      "timestamp": 1795014862.476551,
+      "observedMs": 467.91499999999996,
+      "sha256": "a21dd815e1a91fe83f17db6232703eabfd501298476ba9c26de457659b7e2888",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.476551,
+        "monotonicTimestamp": 183803.26495
+      }
+    },
+    {
+      "relativeMs": 373.3551502227783,
+      "timestamp": 1795014862.493236,
+      "observedMs": 483.6806,
+      "sha256": "2f2c3bce4d8bb5236cb72b83cbf0d0115a5d2ba349a68dbcd6fd3e325126d016",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.493236,
+        "monotonicTimestamp": 183803.281635
+      }
+    },
+    {
+      "relativeMs": 390.0160789489746,
+      "timestamp": 1795014862.509897,
+      "observedMs": 499.4127,
+      "sha256": "a3c60b0157bb98ae4fabf503bd9c5eb4b52630e6cf5e57ab465e93f5d74ebb1f",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.509897,
+        "monotonicTimestamp": 183803.298296
+      }
+    },
+    {
+      "relativeMs": 406.6920280456543,
+      "timestamp": 1795014862.526573,
+      "observedMs": 527.9761,
+      "sha256": "73045f17ad4cd5c5c1fb46e9a09561866a85c4950f3ea61976c147572e4d282d",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.526573,
+        "monotonicTimestamp": 183803.314972
+      }
+    },
+    {
+      "relativeMs": 423.34699630737305,
+      "timestamp": 1795014862.543228,
+      "observedMs": 544.5998999999999,
+      "sha256": "65aabfcc749165b3cd3f79c261f7d8c1dc8c2a7dc0cd5ff13e29078780c7a19d",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.543228,
+        "monotonicTimestamp": 183803.331627
+      }
+    },
+    {
+      "relativeMs": 440.000057220459,
+      "timestamp": 1795014862.559881,
+      "observedMs": 560.0912000000001,
+      "sha256": "cca1c098388898d4307ba31275628c8415ce2e1d4b3e3c4106100ab03c53ffa0",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.559881,
+        "monotonicTimestamp": 183803.34828
+      }
+    },
+    {
+      "relativeMs": 456.6609859466553,
+      "timestamp": 1795014862.576542,
+      "observedMs": 575.1357,
+      "sha256": "77f59778604baf62fb489d3227f5a1113d23d24a441740393119eeda4db68e5f",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.576542,
+        "monotonicTimestamp": 183803.364941
+      }
+    },
+    {
+      "relativeMs": 473.36506843566895,
+      "timestamp": 1795014862.593246,
+      "observedMs": 590.8561,
+      "sha256": "e6da205687d68594fda826933fbd683bf42f6c1dadb4a93414e584439707d4dc",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.593246,
+        "monotonicTimestamp": 183803.381645
+      }
+    },
+    {
+      "relativeMs": 490.009069442749,
+      "timestamp": 1795014862.60989,
+      "observedMs": 605.4817,
+      "sha256": "2987918ccd27d1fbe46ecb3ae6ed2e65f89b0e3b467f62e3fa89e6a2734f9c65",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.60989,
+        "monotonicTimestamp": 183803.398289
+      }
+    },
+    {
+      "relativeMs": 506.69407844543457,
+      "timestamp": 1795014862.626575,
+      "observedMs": 621.2013999999999,
+      "sha256": "72afa45a231646fc29abe8cbecac24d0eb2bbe748804cbc37a853a6565736979",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.626575,
+        "monotonicTimestamp": 183803.414974
+      }
+    },
+    {
+      "relativeMs": 523.4541893005371,
+      "timestamp": 1795014862.643335,
+      "observedMs": 636.2084,
+      "sha256": "4063e6fb70a55965f07c8a22738d12e297173fed35b240e44b319487bd8f95db",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.643335,
+        "monotonicTimestamp": 183803.431734
+      }
+    },
+    {
+      "relativeMs": 540.0261878967285,
+      "timestamp": 1795014862.659907,
+      "observedMs": 651.8,
+      "sha256": "6911f48d6578d991dc52471bf97ebc34d40f862ed28157dd1c3a76417b0eceb2",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.659907,
+        "monotonicTimestamp": 183803.448306
+      }
+    },
+    {
+      "relativeMs": 556.6871166229248,
+      "timestamp": 1795014862.676568,
+      "observedMs": 667.6389999999999,
+      "sha256": "9e097f3d780495ffef18a3805242cb12154fb4adcdcb2e769f21432d4bd27fea",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.676568,
+        "monotonicTimestamp": 183803.464967
+      }
+    },
+    {
+      "relativeMs": 573.3551979064941,
+      "timestamp": 1795014862.693236,
+      "observedMs": 682.5777,
+      "sha256": "d6f249c08bee09ca45c0cf552a8bfda1535d68f1152c5bc9c61042be506b00c1",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.693236,
+        "monotonicTimestamp": 183803.481635
+      }
+    },
+    {
+      "relativeMs": 590.015172958374,
+      "timestamp": 1795014862.709896,
+      "observedMs": 698.2252000000001,
+      "sha256": "468338d255a01c57746035b849a545cf51905cb8dc06f3a9153942f34e04aa15",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.709896,
+        "monotonicTimestamp": 183803.498295
+      }
+    },
+    {
+      "relativeMs": 606.7001819610596,
+      "timestamp": 1795014862.726581,
+      "observedMs": 728.1879999999999,
+      "sha256": "8d64eaf40009012730c3bd9a3fb847fd6767ad08e4a410c256fd684f6a4ce01b",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.726581,
+        "monotonicTimestamp": 183803.51498
+      }
+    },
+    {
+      "relativeMs": 623.3601570129395,
+      "timestamp": 1795014862.743241,
+      "observedMs": 744.2366,
+      "sha256": "6ad1eab15c6fb0d71d84f032405c39c743fec5621fff30b4f1a58598a69dd770",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.743241,
+        "monotonicTimestamp": 183803.53164
+      }
+    },
+    {
+      "relativeMs": 640.0160789489746,
+      "timestamp": 1795014862.759897,
+      "observedMs": 759.5283999999999,
+      "sha256": "139f78b6265cc0ccb05ec40096c393f5d966350af379e103377bc694d7b33e98",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.759897,
+        "monotonicTimestamp": 183803.548296
+      }
+    },
+    {
+      "relativeMs": 656.6770076751709,
+      "timestamp": 1795014862.776558,
+      "observedMs": 775.6795,
+      "sha256": "cf15a304129140212f496a150c3b61c76f28b83c356492a191853190a3066712",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.776558,
+        "monotonicTimestamp": 183803.564957
+      }
+    },
+    {
+      "relativeMs": 673.335075378418,
+      "timestamp": 1795014862.793216,
+      "observedMs": 790.4498000000001,
+      "sha256": "c464e2c9ac45ed9d62f36bb7f733a492bee02d00c268504f0d03ac8d53ba0c9a",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.793216,
+        "monotonicTimestamp": 183803.581615
+      }
+    },
+    {
+      "relativeMs": 690.0520324707031,
+      "timestamp": 1795014862.809933,
+      "observedMs": 806.8704,
+      "sha256": "57f8516b075fe20a8281adec462151e366c9d3fdf334d5310e58b6fe83503820",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.809933,
+        "monotonicTimestamp": 183803.598332
+      }
+    },
+    {
+      "relativeMs": 706.679105758667,
+      "timestamp": 1795014862.82656,
+      "observedMs": 822.2689,
+      "sha256": "9c6395a308c11e9d38112a98f7e9d85095c6694f7f069d879a40f04074157b87",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.82656,
+        "monotonicTimestamp": 183803.614959
+      }
+    },
+    {
+      "relativeMs": 723.3481407165527,
+      "timestamp": 1795014862.843229,
+      "observedMs": 837.7154,
+      "sha256": "12f82567699d9decb18beaa4ce3eec8ff1bfed8f51952aa6181e28fb637abf49",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.843229,
+        "monotonicTimestamp": 183803.631628
+      }
+    },
+    {
+      "relativeMs": 740.0081157684326,
+      "timestamp": 1795014862.859889,
+      "observedMs": 852.7117000000001,
+      "sha256": "ed8a94d5f5a6573d57a5a986eecd6d528c6a2172a612ae88e2b86fb824564a11",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.859889,
+        "monotonicTimestamp": 183803.648288
+      }
+    },
+    {
+      "relativeMs": 756.702184677124,
+      "timestamp": 1795014862.876583,
+      "observedMs": 868.6238000000001,
+      "sha256": "efbbe4129e55d3419ae43ee6f5fb40c7a9cae9a87f082fccdbf513242f145ca6",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.876583,
+        "monotonicTimestamp": 183803.664982
+      }
+    },
+    {
+      "relativeMs": 773.3471393585205,
+      "timestamp": 1795014862.893228,
+      "observedMs": 884.2058999999999,
+      "sha256": "fe7063abdd197d3d829214cc5bf3c436fa73f1f9b4c7d9287df2fef050ea388e",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.893228,
+        "monotonicTimestamp": 183803.681627
+      }
+    },
+    {
+      "relativeMs": 790.0171279907227,
+      "timestamp": 1795014862.909898,
+      "observedMs": 899.8116,
+      "sha256": "3fada04563473c63a74130952c6ed052d189655506f820af22234e7bca386c1e",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.909898,
+        "monotonicTimestamp": 183803.698297
+      }
+    },
+    {
+      "relativeMs": 806.8180084228516,
+      "timestamp": 1795014862.926699,
+      "observedMs": 928.0333,
+      "sha256": "802f49949fab9fe7c4ce30fc8c44e3283f558f2f0a7500db7f816367c76c7320",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.926699,
+        "monotonicTimestamp": 183803.715098
+      }
+    },
+    {
+      "relativeMs": 823.3480453491211,
+      "timestamp": 1795014862.943229,
+      "observedMs": 944.6724999999999,
+      "sha256": "13726a28e3b638cf546aab3b8cc65bf3fea26f18dba4041bfc01ef71460bc39c",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.943229,
+        "monotonicTimestamp": 183803.731628
+      }
+    },
+    {
+      "relativeMs": 840.0290012359619,
+      "timestamp": 1795014862.95991,
+      "observedMs": 960.8385000000001,
+      "sha256": "c6a5754079ac63bfb4606706e85e9fc381568f27e65cded1fd22d155c8147998",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.95991,
+        "monotonicTimestamp": 183803.748309
+      }
+    },
+    {
+      "relativeMs": 856.6751480102539,
+      "timestamp": 1795014862.976556,
+      "observedMs": 975.9551999999999,
+      "sha256": "68dbffd20594a2fde451fab59a5bbd980ce927242bfb38e1e21e57790afc27b3",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.976556,
+        "monotonicTimestamp": 183803.764955
+      }
+    },
+    {
+      "relativeMs": 873.4250068664551,
+      "timestamp": 1795014862.993306,
+      "observedMs": 991.3192999999999,
+      "sha256": "1d46c37a6c493f5727446321a5854f8a14c7333649671eba04c6dc5980261cfd",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014862.993306,
+        "monotonicTimestamp": 183803.781705
+      }
+    },
+    {
+      "relativeMs": 890.0341987609863,
+      "timestamp": 1795014863.009915,
+      "observedMs": 1006.8363999999999,
+      "sha256": "47db123dedbbc68ad57a19556f99c96b5c7d1e1c7cd451c95bb4b8761cd699ae",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014863.009915,
+        "monotonicTimestamp": 183803.798314
+      }
+    },
+    {
+      "relativeMs": 906.6970348358154,
+      "timestamp": 1795014863.026578,
+      "observedMs": 1022.3761,
+      "sha256": "4d8f16fc5badf9980a1397ebd3961603203b21cf70eb8c642a44a9bf15b28a23",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014863.026578,
+        "monotonicTimestamp": 183803.814977
+      }
+    },
+    {
+      "relativeMs": 923.3629703521729,
+      "timestamp": 1795014863.043244,
+      "observedMs": 1037.4098999999999,
+      "sha256": "7c8d4a7727458af66953f4fc48546563b105d07c2382cf38ccacfe4e91438e5c",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014863.043244,
+        "monotonicTimestamp": 183803.831643
+      }
+    },
+    {
+      "relativeMs": 940.0131702423096,
+      "timestamp": 1795014863.059894,
+      "observedMs": 1052.3093,
+      "sha256": "7c8d4a7727458af66953f4fc48546563b105d07c2382cf38ccacfe4e91438e5c",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014863.059894,
+        "monotonicTimestamp": 183803.848293
+      }
+    },
+    {
+      "relativeMs": 1108.093023300171,
+      "timestamp": 1795014863.227974,
+      "observedMs": 1223.7504999999999,
+      "sha256": "33e0dbbfd4253c42e7da931089db4e97c2c058428f75e3be747c613b9296998e",
+      "metadata": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 1366,
+        "deviceHeight": 768,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1795014863.227974,
+        "monotonicTimestamp": 183804.016373
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "kind": "independent-source-vm-check",
+  "scope": "Actual app.js theme click plus motion.js under deterministic API mocks. Counts localStorage commits and aria/label values. Not a browser, network or business acceptance result.",
+  "sources": {
+    "motion.js": "80d478262e876daaaaf5a8166d240275c5c66fca71f8a1cf756aa2f1ae58d367",
+    "app.js": "8314bb3edfa92019dab7467a6e4d5df0c3e395342c68c953877b8e8a9609ee3e"
+  },
+  "cases": [
+    {
+      "case": "rapid-2-clicks-stale-platform-callbacks",
+      "pass": true,
+      "writes": 2,
+      "theme": "light"
+    },
+    {
+      "case": "rapid-3-clicks-stale-platform-callbacks",
+      "pass": true,
+      "writes": 3,
+      "theme": "dark"
+    },
+    {
+      "case": "throw-before",
+      "pass": true,
+      "writes": 1
+    },
+    {
+      "case": "throw-after",
+      "pass": true,
+      "writes": 1
+    },
+    {
+      "case": "no-api",
+      "pass": true,
+      "writes": 1
+    },
+    {
+      "case": "ready-reject-late-repeated-update",
+      "pass": true,
+      "writes": 1
+    },
+    {
+      "case": "finished-reject-late-repeated-update",
+      "pass": true,
+      "writes": 1
+    },
+    {
+      "case": "dynamic-reduce-cancels-pending-transition-without-dropping-theme",
+      "pass": true,
+      "writes": 1
+    },
+    {
+      "case": "stale-finish-cannot-scrub-new-generation",
+      "pass": true,
+      "writes": 2
+    }
+  ]
+}

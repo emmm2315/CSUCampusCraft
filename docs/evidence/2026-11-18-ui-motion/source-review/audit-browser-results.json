@@ -1,0 +1,76 @@
+{
+  "kind": "independent-read-only-browser-result-consistency-review",
+  "tested_sha_declared_by_parent_run": "4031e435460fa04fbcba3508be0406d697f9cd2f",
+  "source": "verification/evidence/attempt7/browser/result.json",
+  "source_sha256": "2470fb5c60ab43811eb5e586618de6c4489807f984d1777967cec09e535021bc",
+  "scope": "Independently read and cross-checked recorded observations; did not rerun or replace browser automation, HTTP/SQL or cleanup. Source SHA/environment binding remains in the parent attempt manifest.",
+  "observed": {
+    "overall": "PASS",
+    "checks": 129,
+    "failed_checks": 0,
+    "layout_records": 87,
+    "business_layout_records": 57,
+    "error_layout_records": 30,
+    "viewport_widths": [
+      390,
+      1366,
+      1920
+    ],
+    "maximum_document_overflow_px": 0,
+    "empty_states": 4,
+    "cls_observed_values": [
+      0,
+      0.0003162977430555555,
+      0.0006255666473765431,
+      0.0008305744438014403
+    ],
+    "parallax": {
+      "desktop": {
+        "scrollWidth": 1366,
+        "innerWidth": 1366,
+        "x": "5.96px",
+        "y": "5.88px",
+        "transform": "matrix(1, 0, 0, 1, 5.96, 5.88)"
+      },
+      "reset": {
+        "x": "",
+        "y": ""
+      },
+      "touch": {
+        "fine": false,
+        "x": "",
+        "y": "",
+        "primary": "rgb(255, 250, 0)",
+        "expected": "#FFFA00"
+      }
+    },
+    "reduced_press": {
+      "before": "none",
+      "pressed": {
+        "active": true,
+        "transform": "none",
+        "animations": 0
+      }
+    },
+    "no_js": {
+      "rootClass": "",
+      "heading": "我的购物车",
+      "contentVisible": true,
+      "viewport": 390,
+      "documentWidth": 390,
+      "themeControlVisible": false
+    },
+    "missing_loader": {
+      "heading": 48,
+      "mainOpacity": "1",
+      "wordmarkOpacity": "1"
+    },
+    "external_requests": []
+  },
+  "limits": [
+    "Observed CLS is small but not uniformly zero; no all-browser/device promise.",
+    "Layout viewport field is a width integer; fixed heights come from the captured tool/context configuration.",
+    "These recorded page/viewport checks do not establish every possible state, real device, full WCAG or historical all-P0 regression.",
+    "The initial independent summary helper mistook viewport as an object and raised TypeError; corrected int reading only, with no source/result mutation or product failure."
+  ]
+}
