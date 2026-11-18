@@ -1171,3 +1171,8 @@ html:not(.ef-motion) *, html:not(.ef-motion) *::before, html:not(.ef-motion) *::
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     .ef-motion-row-trace { transform: none; }
 }
+
+/* Reduced motion also suppresses the static baseline's instantaneous press offset. */
+@media (prefers-reduced-motion: reduce) {
+    :is(button, .button, input[type="submit"], .ef-btn, summary.button):active { transform: none !important; }
+}
