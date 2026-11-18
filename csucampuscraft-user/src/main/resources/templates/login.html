@@ -3,7 +3,7 @@
       th:replace="~{fragments/layout :: page('用户登录 · CSUCampusCraft', ~{::mainContent})}">
 <head><title>用户登录</title></head>
 <body>
-<section th:fragment="mainContent" class="panel auth-panel ef-auth" data-page-id="U04">
+<section th:fragment="mainContent" class="panel auth-panel ef-auth" data-page-id="U04" data-ef-page="reading" data-ef-reveal>
     <header class="page-heading ef-page-head">
         <p class="eyebrow">CSUCampusCraft 用户端</p>
         <p class="ef-eyebrow">CUSTOMER SIGN IN</p>
@@ -12,7 +12,7 @@
     </header>
     <div class="ef-auth-body">
     <p class="field-help">会话过期或退出后，请重新登录。</p>
-    <div class="alert alert-danger" role="alert" th:if="${authError != null}" data-auth-error>
+    <div class="alert alert-danger" role="alert" th:if="${authError != null}" data-auth-error data-ef-notice>
         <p th:text="${authError}">登录失败，请检查账号信息。</p>
     </div>
     <th:block th:replace="~{fragments/alerts :: summary(${fieldErrors})}"></th:block>

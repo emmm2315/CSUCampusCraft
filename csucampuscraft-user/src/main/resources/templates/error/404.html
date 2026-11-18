@@ -3,7 +3,7 @@
       th:replace="~{fragments/layout :: page('页面未找到', ~{::errorContent})}">
 <head><title>页面未找到</title></head>
 <body>
-<section th:fragment="errorContent" class="panel error-page ef-error" aria-labelledby="error-title" data-error-status="404">
+<section th:fragment="errorContent" class="panel error-page ef-error" aria-labelledby="error-title" data-error-status="404" data-ef-page="reading">
     <p class="error-number">404</p>
     <p class="ef-eyebrow">PAGE NOT FOUND</p>
     <h1 id="error-title">页面未找到</h1>

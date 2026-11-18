@@ -4,7 +4,7 @@
 <head><title>订单详情</title></head>
 <body>
 <div th:fragment="mainContent" class="order-detail-page" data-page-id="U08" th:with="order=${orderDetail.order}"
-     th:attr="data-order-id=${order.id},data-order-no=${order.orderNo},data-order-status=${order.status},data-order-total=${order.totalAmount},data-order-item-count=${#lists.size(orderDetail.items)}">
+     th:attr="data-order-id=${order.id},data-order-no=${order.orderNo},data-order-status=${order.status},data-order-total=${order.totalAmount},data-order-item-count=${#lists.size(orderDetail.items)}" data-ef-page="reading">
     <nav class="catalog-breadcrumb ef-metadata" aria-label="当前位置">
         <a th:href="@{/}">首页</a><span aria-hidden="true">/</span><a th:href="@{/orders}">我的订单</a><span aria-hidden="true">/</span><span aria-current="page">订单详情</span>
     </nav>
@@ -18,7 +18,7 @@
         <a class="button button-secondary" th:href="@{/orders}" data-return-orders>返回我的订单</a>
     </header>
 
-    <section class="panel order-overview" aria-labelledby="order-overview-title">
+    <section class="panel order-overview" aria-labelledby="order-overview-title" data-ef-reveal>
         <div class="order-overview-heading">
             <div>
                 <h2 id="order-overview-title">订单信息</h2>
@@ -28,7 +28,7 @@
         </div>
         <dl class="order-metadata">
             <div><dt>创建时间</dt><dd><time th:text="${order.createdAtDisplay}">创建时间</time>（北京时间）</dd></div>
-            <div><dt>订单金额</dt><dd class="product-price" data-order-amount th:text="${'¥' + #numbers.formatDecimal(order.totalAmount,1,'NONE',2,'POINT')}">¥0.00</dd></div>
+            <div><dt>订单金额</dt><dd class="product-price" data-order-amount th:text="${'¥' + #numbers.formatDecimal(order.totalAmount,1,'NONE',2,'POINT')}" data-ef-number>¥0.00</dd></div>
         </dl>
         <p class="field-help" th:if="${order.status == 'PENDING_PAYMENT'}" data-order-pending-note>当前订单待支付，可选择教学模拟支付，或取消订单释放库存。</p>
         <p class="field-help" th:if="${order.status == 'CANCELLED'}" data-order-cancelled-note>订单已取消，库存已按本单数量返还，商品未放回购物车。</p>
@@ -43,12 +43,12 @@
         </div>
     </section>
 
-    <section class="panel order-pending-actions" th:if="${order.status == 'PENDING_PAYMENT'}" data-order-pending-actions aria-labelledby="order-actions-title">
+    <section class="panel order-pending-actions" th:if="${order.status == 'PENDING_PAYMENT'}" data-order-pending-actions aria-labelledby="order-actions-title" data-ef-reveal>
         <h2 id="order-actions-title">待支付操作</h2>
         <p class="field-help">模拟支付使用本单成交金额；若不再购买，可取消并返还库存。</p>
         <div class="order-action-controls">
             <a class="button" th:href="@{/orders/{orderNo}/payment(orderNo=${order.orderNo})}" data-open-payment>模拟支付</a>
-            <details class="order-cancel-confirmation" data-cancel-confirmation>
+            <details class="order-cancel-confirmation" data-cancel-confirmation data-ef-disclosure>
                 <summary class="button button-secondary">取消订单</summary>
                 <div class="order-cancel-content">
                     <p id="order-cancel-help">将取消订单 <strong th:text="${order.orderNo}">订单号</strong>。库存会返还，商品不会放回购物车。</p>
@@ -71,7 +71,7 @@
             <table class="order-items-table" data-order-items role="table">
                 <caption class="small">本单商品快照</caption>
                 <thead><tr><th scope="col">商品</th><th scope="col">成交单价</th><th scope="col">数量</th><th scope="col">成交小计</th></tr></thead>
-                <tbody>
+                <tbody data-ef-stagger>
                 <tr th:each="line : ${orderDetail.items}"
                     th:attr="data-order-item-id=${line.id},data-order-product-id=${line.productId},data-unit-price=${line.unitPrice},data-quantity=${line.quantity},data-line-amount=${line.lineAmount},data-snapshot-sku=${line.skuSnapshot},data-snapshot-name=${line.productNameSnapshot},data-snapshot-cover=${line.coverImageSnapshot}">
                     <td>
@@ -83,9 +83,9 @@
                             </div>
                         </div>
                     </td>
-                    <td class="orders-money" th:text="${'¥' + #numbers.formatDecimal(line.unitPrice,1,'NONE',2,'POINT')}">¥0.00</td>
+                    <td class="orders-money" th:text="${'¥' + #numbers.formatDecimal(line.unitPrice,1,'NONE',2,'POINT')}" data-ef-number>¥0.00</td>
                     <td th:text="${line.quantity}">0</td>
-                    <td class="orders-money"><strong th:text="${'¥' + #numbers.formatDecimal(line.lineAmount,1,'NONE',2,'POINT')}">¥0.00</strong></td>
+                    <td class="orders-money" data-ef-number><strong th:text="${'¥' + #numbers.formatDecimal(line.lineAmount,1,'NONE',2,'POINT')}">¥0.00</strong></td>
                 </tr>
                 </tbody>
             </table>

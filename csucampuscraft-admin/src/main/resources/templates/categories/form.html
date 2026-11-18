@@ -4,7 +4,7 @@
 <head><title>分类表单</title></head>
 <body>
 <section th:fragment="mainContent" data-page-id="A03" class="admin-category-form ef-admin-page"
-         th:attr="data-category-id=${category == null ? null : category.id}">
+         th:attr="data-category-id=${category == null ? null : category.id}" data-ef-page="reading">
     <nav aria-label="当前位置" class="ef-breadcrumb"><a th:href="@{/categories}">分类列表</a> / <span aria-current="page" th:text="${category == null ? '新增分类' : '编辑分类'}">分类表单</span></nav>
     <header class="page-heading ef-page-head">
         <p class="ef-eyebrow" aria-hidden="true">CATEGORY FORM</p><h1 th:text="${category == null ? '新增分类' : '编辑分类'}" class="ef-page-title">分类表单</h1>
@@ -26,7 +26,7 @@
                                 th:selected="${form.parentId == parent.id.toString()}">校园主题</option>
                     </select>
                     <p id="parentId-help" class="field-help">二级只能归入一级主题，不支持三级。</p>
-                    <p th:if="${bad}" id="parentId-error" class="field-error" th:text="${fieldErrors.get('parentId')}">请检查父级。</p>
+                    <p th:if="${bad}" id="parentId-error" class="field-error" th:text="${fieldErrors.get('parentId')}" data-ef-notice>请检查父级。</p>
                 </div>
                 <th:block th:replace="~{fragments/fields :: text('code','code','一级编码（创建一级时必填）',${form.code},${fieldErrors})}"></th:block>
                 <p class="field-help">一级编码最多 21 个字符，最长二级编码为 21 + 11 = 32；创建二级时忽略此输入并由服务端生成。</p>
@@ -37,7 +37,7 @@
                         <option value="SOUVENIR" th:selected="${form.type == 'SOUVENIR'}">纪念周边</option>
                     </select>
                     <p id="type-help" class="field-help">创建二级时必须选择；创建一级时不使用此字段。</p>
-                    <p th:if="${bad}" id="type-error" class="field-error" th:text="${fieldErrors.get('type')}">请检查类型。</p>
+                    <p th:if="${bad}" id="type-error" class="field-error" th:text="${fieldErrors.get('type')}" data-ef-notice>请检查类型。</p>
                 </div>
             </th:block>
             <dl th:if="${category != null}" class="ef-ledger">

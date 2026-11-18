@@ -4,7 +4,7 @@
 <head><title>结算确认</title></head>
 <body>
 <div th:fragment="mainContent" class="checkout-page" data-page-id="U06"
-     th:attr="data-checkout-item-count=${checkout.itemCount},data-checkout-quantity=${checkout.quantity},data-checkout-total=${checkout.total},data-error-status=${errorStatus},data-error-code=${errorCode}">
+     th:attr="data-checkout-item-count=${checkout.itemCount},data-checkout-quantity=${checkout.quantity},data-checkout-total=${checkout.total},data-error-status=${errorStatus},data-error-code=${errorCode}" data-ef-page="reading">
     <header class="page-heading checkout-heading ef-page-head">
         <div>
             <p class="eyebrow">CSUCampusCraft</p>
@@ -18,7 +18,7 @@
     <th:block th:replace="~{fragments/alerts :: summary(${errorAnchors})}"></th:block>
 
     <div class="checkout-grid">
-        <section class="checkout-overview" aria-labelledby="checkout-items-title">
+        <section class="checkout-overview" aria-labelledby="checkout-items-title" data-ef-reveal>
             <div class="checkout-section-heading">
                 <h2 id="checkout-items-title">整车商品</h2>
                 <span class="muted" th:text="${checkout.itemCount + ' 种 · ' + checkout.quantity + ' 件'}">0 种 · 0 件</span>
@@ -29,7 +29,7 @@
                     <thead>
                     <tr><th scope="col">商品</th><th scope="col">当前单价</th><th scope="col">数量</th><th scope="col">小计</th></tr>
                     </thead>
-                    <tbody>
+                    <tbody data-ef-stagger>
                     <tr th:each="line : ${checkout.items}"
                         th:attr="data-checkout-item-id=${line.itemId},data-product-id=${line.productId},data-quantity=${line.quantity},data-item-version=${line.itemVersion},data-unit-price=${line.unitPrice},data-line-subtotal=${line.subtotal}">
                         <td>
@@ -43,9 +43,9 @@
                                 </div>
                             </div>
                         </td>
-                        <td class="checkout-money" th:text="${'¥' + #numbers.formatDecimal(line.unitPrice,1,'NONE',2,'POINT')}">¥0.00</td>
+                        <td class="checkout-money" th:text="${'¥' + #numbers.formatDecimal(line.unitPrice,1,'NONE',2,'POINT')}" data-ef-number>¥0.00</td>
                         <td th:text="${line.quantity}">0</td>
-                        <td class="checkout-money"><strong th:text="${'¥' + #numbers.formatDecimal(line.subtotal,1,'NONE',2,'POINT')}">¥0.00</strong></td>
+                        <td class="checkout-money" data-ef-number><strong th:text="${'¥' + #numbers.formatDecimal(line.subtotal,1,'NONE',2,'POINT')}">¥0.00</strong></td>
                     </tr>
                     </tbody>
                 </table>
@@ -57,7 +57,7 @@
                     <p class="field-help">人民币，包含整车全部商品；模拟配送不另计运费。</p>
                 </div>
                 <strong class="product-price checkout-total" data-checkout-amount
-                        th:text="${'¥' + #numbers.formatDecimal(checkout.total,1,'NONE',2,'POINT')}">¥0.00</strong>
+                        th:text="${'¥' + #numbers.formatDecimal(checkout.total,1,'NONE',2,'POINT')}" data-ef-number>¥0.00</strong>
             </div>
             <div class="checkout-confirmation-help field-help">
                 <p>确认不预留库存。购物车内容、价格或可购状态变化后，需要重新确认。</p>
@@ -67,7 +67,7 @@
             </div>
         </section>
 
-        <section class="panel checkout-shipping" aria-labelledby="checkout-shipping-title">
+        <section class="panel checkout-shipping" aria-labelledby="checkout-shipping-title" data-ef-reveal>
             <h2 id="checkout-shipping-title">收货信息</h2>
             <p id="checkout-delivery-help" class="field-help">使用收货地址进行教学模拟配送。以下三项均为必填，去除首尾空白后核对长度。</p>
             <form method="post" th:action="@{/orders}" data-submit-state data-checkout-form aria-describedby="checkout-delivery-help checkout-stage-help">

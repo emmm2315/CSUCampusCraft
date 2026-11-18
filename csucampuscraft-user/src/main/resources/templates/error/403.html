@@ -3,7 +3,7 @@
       th:replace="~{fragments/layout :: page('请求未获允许', ~{::errorContent})}">
 <head><title>请求未获允许</title></head>
 <body>
-<section th:fragment="errorContent" class="panel error-page ef-error" aria-labelledby="error-title" data-error-status="403">
+<section th:fragment="errorContent" class="panel error-page ef-error" aria-labelledby="error-title" data-error-status="403" data-ef-page="reading">
     <p class="error-number">403</p>
     <p class="ef-eyebrow">ACCESS RESTRICTED</p>
     <h1 id="error-title">请求未获允许</h1>
