@@ -10,28 +10,35 @@
             <p class="ef-eyebrow">CAMPUS COLLECTION</p>
             <p class="ef-wordmark" aria-hidden="true">CAMPUS<br><span>CRAFT.</span></p>
             <h1>CSUCampusCraft 用户端</h1>
-            <p class="muted">按校园主题发现文具和纪念周边。</p>
+            <p class="muted">围绕潇湘地标、院系学科、青春社团、热血赛场与毕业季企划原创文具与纪念周边。</p>
+            <div class="button-row ef-actions">
+                <a class="button" th:href="@{/products}">立即选购商品</a>
+                <a class="button button-secondary" th:href="@{/topics}">探索校园文化专题 →</a>
+            </div>
         </div>
         <form class="catalog-search ef-hero-search" method="get" th:action="@{/products}" role="search">
             <label for="home-query">搜索校园文创</label>
             <div class="catalog-search-controls">
-                <input id="home-query" type="search" name="q" placeholder="输入商品名称" aria-describedby="home-query-help">
+                <input id="home-query" type="search" name="q" placeholder="输入商品名称（如：方格本、礼盒）" aria-describedby="home-query-help">
                 <button type="submit">搜索</button>
             </div>
-            <p id="home-query-help" class="field-help">最多 120 个字符</p>
+            <p id="home-query-help" class="field-help">支持名称字面匹配，最多 120 个字符</p>
         </form>
     </header>
 
     <section class="graduation-banner ef-graduation" th:if="${graduationTheme != null}"
              aria-labelledby="graduation-heading" data-graduation-section>
         <div>
-            <p class="eyebrow">毕业专区</p>
+            <p class="eyebrow">毕业专区 · COMMENCEMENT SPECIAL</p>
             <h2 id="graduation-heading" th:text="${graduationTheme.name + '专区'}">毕业纪念专区</h2>
-            <p>毕业留言本、祝福卡片与独立成品礼盒。</p>
+            <p>毕业留言本、祝福卡片与独立成品礼盒，定格同窗岁月与校园坐标。</p>
         </div>
-        <a class="button graduation-link"
-           th:href="@{/products(categoryId=${graduationTheme.id},type='ALL',q='',sort='DEFAULT',page=1,size=6)}"
-           data-graduation-link>浏览毕业纪念</a>
+        <div class="ef-banner-actions">
+            <a class="button graduation-link"
+               th:href="@{/products(categoryId=${graduationTheme.id},type='ALL',q='',sort='DEFAULT',page=1,size=6)}"
+               data-graduation-link>浏览毕业纪念</a>
+            <a class="button button-secondary ef-banner-sublink" th:href="@{/topics}">查看礼盒拆解企划</a>
+        </div>
     </section>
 
     <section class="panel catalog-section" aria-labelledby="themes-heading">

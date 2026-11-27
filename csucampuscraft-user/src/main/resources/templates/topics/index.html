@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('校园文化专题 · CSUCampusCraft', ~{::mainContent})}">
+<head><title>校园文化专题</title></head>
+<body>
+<div th:fragment="mainContent" class="topics-page" data-page-id="U10">
+    <nav class="catalog-breadcrumb ef-metadata" aria-label="当前位置">
+        <a th:href="@{/}">首页</a><span aria-hidden="true">/</span><span aria-current="page">专题企划</span>
+    </nav>
+    <header class="page-heading ef-page-head">
+        <p class="eyebrow">中南大学文化策展</p>
+        <p class="ef-eyebrow">CAMPUS ARCHIVE &amp; CURATED COLLECTIONS</p>
+        <h1>五大校园文创专题馆</h1>
+        <p class="muted">从岳麓山下的建筑立面到毕业季纪念礼盒，探索每一组校园符号背后的设计灵感与在售单品。</p>
+    </header>
+
+    <section class="graduation-banner ef-graduation ef-giftbox-spotlight" th:if="${graduationBox != null}" aria-labelledby="giftbox-title">
+        <div class="ef-giftbox-copy">
+            <p class="ef-eyebrow">FLAGSHIP EDITION // 独立成品 SKU</p>
+            <h2 id="giftbox-title" th:text="${graduationBox.name}">中南毕业纪念礼盒</h2>
+            <p th:text="${graduationBox.summary}">成品礼盒含潇湘校区地标明信片套装、毕业徽章和毕业帽钥匙扣。</p>
+            <ul class="ef-giftbox-specs">
+                <li><strong>01</strong> 潇湘校区地标明信片套装（建筑插画典藏）</li>
+                <li><strong>02</strong> 校徽纪念金属徽章（烤漆工艺）</li>
+                <li><strong>03</strong> 学士帽立体钥匙扣（独立礼盒包装，按盒计库存）</li>
+            </ul>
+            <div class="button-row ef-actions">
+                <a class="button graduation-link" th:href="@{/products/{id}(id=${graduationBox.id})}">
+                    查看礼盒详情 · ¥<span th:text="${#numbers.formatDecimal(graduationBox.price,1,'NONE',2,'POINT')}">49.00</span>
+                </a>
+                <a class="button button-secondary ef-banner-sublink"
+                   th:if="${graduationTheme != null}"
+                   th:href="@{/products(categoryId=${graduationTheme.id},type='ALL',q='',sort='DEFAULT',page=1,size=6)}">进入毕业纪念专区</a>
+            </div>
+        </div>
+        <div class="ef-giftbox-media">
+            <th:block th:replace="~{fragments/images :: image(${graduationBox.coverImage},${graduationBox.name})}"></th:block>
+        </div>
+    </section>
+
+    <section class="catalog-section ef-topic-block" th:each="sec : ${sections}"
+             th:attr="data-topic-code=${sec.theme.code}">
+        <div class="section-heading ef-section-head">
+            <div>
+                <p class="ef-eyebrow" th:text="${sec.badge}">ARCHIVE</p>
+                <h2 th:text="${sec.theme.name + ' · ' + sec.subtitle}">主题标题</h2>
+                <p class="muted ef-topic-story" th:text="${sec.story}">主题介绍</p>
+            </div>
+            <a class="button button-secondary"
+               th:href="@{/products(categoryId=${sec.theme.id},type='ALL',q='',sort='DEFAULT',page=1,size=6)}"
+               th:text="${'浏览「' + sec.theme.name + '」全部商品 →'}">浏览全部</a>
+        </div>
+        <p class="empty-state ef-empty" th:if="${#lists.isEmpty(sec.products)}">该专题暂未上架商品。</p>
+        <div class="catalog-grid" th:unless="${#lists.isEmpty(sec.products)}">
+            <th:block th:each="item : ${sec.products}">
+                <th:block th:replace="~{fragments/catalog :: productCard(${item})}"></th:block>
+            </th:block>
+        </div>
+    </section>
+</div>
+</body>
+</html>
