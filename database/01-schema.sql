@@ -7,7 +7,7 @@
 SET NAMES utf8mb4 COLLATE utf8mb4_0900_as_ci;
 SET SESSION time_zone = '+00:00';
 
--- ===== 七张表的统一结构开始 =====
+-- ===== 十张表的统一结构开始 =====
 
 -- 1. 教学账号：登录身份与普通用户/管理员角色。
 CREATE TABLE store_user (
@@ -207,6 +207,86 @@ CREATE TABLE sales_order_item (
     KEY idx_order_item_product (product_id)
 ) ENGINE=InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_ci;
 -- ===== 七张表的统一结构结束 =====
+
+-- ===== 扩展业务表结构开始（收货地址簿、商品收藏夹、商品评价） =====
+
+-- 8. 顾客收货地址簿：每个顾客可保存多条常用校内/校外收货地址，下单仍以订单快照为准。
+CREATE TABLE user_address (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    label VARCHAR(20) NOT NULL DEFAULT '校园常用',
+    receiver_name VARCHAR(50) NOT NULL,
+    receiver_phone VARCHAR(30) NOT NULL,
+    receiver_address VARCHAR(255) NOT NULL,
+    is_default TINYINT(1) NOT NULL DEFAULT 0,
+    created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    updated_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (id),
+    CONSTRAINT fk_address_user FOREIGN KEY (user_id) REFERENCES store_user (id)
+        ON DELETE RESTRICT ON UPDATE RESTRICT,
+    CONSTRAINT ck_address_label CHECK (CHAR_LENGTH(TRIM(label)) > 0),
+    CONSTRAINT ck_address_receiver CHECK (
+        CHAR_LENGTH(TRIM(receiver_name)) > 0 AND
+        CHAR_LENGTH(TRIM(receiver_phone)) > 0 AND
+        CHAR_LENGTH(TRIM(receiver_address)) > 0
+    ),
+    CONSTRAINT ck_address_default CHECK (is_default IN (0, 1)),
+    KEY idx_address_user_default (user_id, is_default, id)
+) ENGINE=InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_ci;
+
+-- 9. 商品收藏夹（心愿单）：登录普通顾客按账号收藏心仪校园文创商品。
+CREATE TABLE product_favorite (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    product_id BIGINT NOT NULL,
+    created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_favorite_user_product (user_id, product_id),
+    CONSTRAINT fk_favorite_user FOREIGN KEY (user_id) REFERENCES store_user (id)
+        ON DELETE RESTRICT ON UPDATE RESTRICT,
+    CONSTRAINT fk_favorite_product FOREIGN KEY (product_id) REFERENCES product (id)
+        ON DELETE RESTRICT ON UPDATE RESTRICT,
+    KEY idx_favorite_user_created (user_id, created_at, id),
+    KEY idx_favorite_product (product_id)
+) ENGINE=InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_ci;
+
+-- 10. 已完成订单商品评价：仅本人 COMPLETED 订单明细可评价一次，管理端支持显隐治理与官方回复。
+CREATE TABLE product_review (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    order_id BIGINT NOT NULL,
+    order_item_id BIGINT NOT NULL,
+    user_id BIGINT NOT NULL,
+    product_id BIGINT NOT NULL,
+    rating TINYINT NOT NULL,
+    content VARCHAR(500) NOT NULL,
+    status VARCHAR(16) COLLATE utf8mb4_0900_bin NOT NULL DEFAULT 'VISIBLE',
+    admin_reply VARCHAR(300) NULL,
+    replied_at TIMESTAMP(6) NULL,
+    created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    updated_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_review_order_item (order_item_id),
+    CONSTRAINT fk_review_order FOREIGN KEY (order_id) REFERENCES sales_order (id)
+        ON DELETE RESTRICT ON UPDATE RESTRICT,
+    CONSTRAINT fk_review_order_item FOREIGN KEY (order_item_id) REFERENCES sales_order_item (id)
+        ON DELETE RESTRICT ON UPDATE RESTRICT,
+    CONSTRAINT fk_review_user FOREIGN KEY (user_id) REFERENCES store_user (id)
+        ON DELETE RESTRICT ON UPDATE RESTRICT,
+    CONSTRAINT fk_review_product FOREIGN KEY (product_id) REFERENCES product (id)
+        ON DELETE RESTRICT ON UPDATE RESTRICT,
+    CONSTRAINT ck_review_rating CHECK (rating BETWEEN 1 AND 5),
+    CONSTRAINT ck_review_content CHECK (CHAR_LENGTH(TRIM(content)) > 0),
+    CONSTRAINT ck_review_status CHECK (status IN ('VISIBLE', 'HIDDEN')),
+    CONSTRAINT ck_review_reply CHECK (
+        (admin_reply IS NULL AND replied_at IS NULL)
+        OR (admin_reply IS NOT NULL AND CHAR_LENGTH(TRIM(admin_reply)) > 0 AND replied_at IS NOT NULL)
+    ),
+    KEY idx_review_product_status (product_id, status, created_at, id),
+    KEY idx_review_status_created (status, created_at, id),
+    KEY idx_review_user_created (user_id, created_at, id)
+) ENGINE=InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_ci;
+-- ===== 扩展业务表结构结束 =====
+
 
 -- 标识列按 utf8mb4_0900_as_ci 使用普通等值查询，大小写不区分，重音不同可区分。
 -- 状态与角色等枚举列按 utf8mb4_0900_bin 比较。支付号唯一索引允许多个 NULL。
