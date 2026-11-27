@@ -24,6 +24,7 @@
             <a th:if="${authenticated}" th:href="@{/products}">商品管理</a>
             <a th:if="${authenticated}" th:href="@{/orders}" data-admin-orders-link>订单管理</a>
             <a th:if="${authenticated}" th:href="@{/customers}" data-admin-customers-link>顾客管理</a>
+            <a th:if="${authenticated}" th:href="@{/reviews}" data-admin-reviews-link>评价治理</a>
             <span class="app-label" th:text="${appId == 'admin' ? '管理端' : '用户端'}">用户端</span>
             <span class="nav-placeholder" th:if="${appId == 'user'}"
                   th:attr="aria-label=${'购物车，' + (cartQuantity ?: 0) + ' 件'}">
@@ -50,8 +51,8 @@
 </main>
 <footer class="site-footer">
     <div class="container">
-        <span>CSUCampusCraft 校园文创商城</span>
-        <span class="muted">课程实验 · 教学模拟</span>
+        <span>CSUCampusCraft 校园文创商城 · 运营管理后台</span>
+        <span class="muted">课程实验 · 双端共享数据库与教学模拟履约</span>
     </div>
 </footer>
 </body>

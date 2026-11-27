@@ -8,22 +8,27 @@
         <p class="eyebrow">CSUCampusCraft 用户端</p>
         <p class="ef-eyebrow">CUSTOMER SIGN IN</p>
         <h1 class="ef-auth-title">用户登录</h1>
-        <p class="muted">使用本项目的普通顾客教学账号登录。</p>
+        <p class="muted">使用本项目的普通顾客教学账号登录，跨会话持久保存本人购物车、心愿单、地址簿与历史订单。</p>
     </header>
     <div class="ef-auth-body">
-    <p class="field-help">会话过期或退出后，请重新登录。</p>
-    <div class="alert alert-danger" role="alert" th:if="${authError != null}" data-auth-error>
-        <p th:text="${authError}">登录失败，请检查账号信息。</p>
-    </div>
-    <th:block th:replace="~{fragments/alerts :: summary(${fieldErrors})}"></th:block>
-    <form method="post" th:action="@{/login}" data-submit-state>
-        <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
-        <input type="hidden" name="returnUrl" th:value="${returnUrl}">
-        <th:block th:replace="~{fragments/fields :: text('username','username','用户名',${username},${fieldErrors})}"></th:block>
-        <th:block th:replace="~{fragments/fields :: password('password','password','密码',${fieldErrors})}"></th:block>
-        <button type="submit">登录</button>
-    </form>
-    <p><a th:href="@{/}">返回首页浏览商品</a></p>
+        <p class="field-help">会话过期或退出后，请重新登录。</p>
+        <div class="ef-quick-accounts" data-quick-accounts>
+            <span class="field-help">教学演示账号快捷填入：</span>
+            <button type="button" class="button-secondary ef-chip-btn" data-fill-username="alice">alice（林同学）</button>
+            <button type="button" class="button-secondary ef-chip-btn" data-fill-username="bob">bob（陈同学）</button>
+        </div>
+        <div class="alert alert-danger" role="alert" th:if="${authError != null}" data-auth-error>
+            <p th:text="${authError}">登录失败，请检查账号信息。</p>
+        </div>
+        <th:block th:replace="~{fragments/alerts :: summary(${fieldErrors})}"></th:block>
+        <form method="post" th:action="@{/login}" data-submit-state>
+            <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
+            <input type="hidden" name="returnUrl" th:value="${returnUrl}">
+            <th:block th:replace="~{fragments/fields :: text('username','username','用户名',${username},${fieldErrors})}"></th:block>
+            <th:block th:replace="~{fragments/fields :: password('password','password','密码',${fieldErrors})}"></th:block>
+            <button type="submit">登录</button>
+        </form>
+        <p><a th:href="@{/}">返回首页浏览商品</a></p>
     </div>
 </section>
 </body>

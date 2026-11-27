@@ -20,7 +20,12 @@
         </a>
         <nav class="site-nav" aria-label="站点导航">
             <a th:href="@{/}">首页</a>
-            <span class="app-label" th:text="${appId == 'admin' ? '管理端' : '用户端'}">用户端</span>
+            <a th:href="@{/products}">选购</a>
+            <a th:href="@{/topics}" data-topics-link>专题企划</a>
+            <a class="nav-placeholder" th:if="${appId == 'user'}" th:href="@{/favorites}" data-favorites-link
+               th:attr="aria-label=${'心愿单，' + (favoriteCount ?: 0) + ' 件'}">
+                心愿单 <span th:if="${currentUser != null}" class="quantity-badge" th:text="${favoriteCount ?: 0}">0</span>
+            </a>
             <a class="nav-placeholder" th:if="${appId == 'user'}" th:href="@{/cart}" data-cart-link
                th:attr="aria-label=${cartQuantityUnavailable == true ? '购物车数量暂不可用' : '购物车，' + (cartQuantity ?: 0) + ' 件'}">
                 购物车 <span id="cart-quantity" class="quantity-badge"
@@ -28,6 +33,8 @@
                            th:text="${cartQuantityUnavailable == true ? '—' : (cartQuantity ?: 0)}">0</span>
             </a>
             <a th:if="${appId == 'user'}" th:href="@{/orders}" data-orders-link>我的订单</a>
+            <a th:if="${appId == 'user' and currentUser != null}" th:href="@{/account}" data-account-link>个人中心</a>
+            <span class="app-label" th:text="${appId == 'admin' ? '管理端' : '用户端'}">用户端</span>
             <a th:if="${currentUser == null}" th:href="@{/login}">登录</a>
             <span th:if="${currentUser != null}" class="app-label" data-current-user
                   th:text="${currentUser.displayName}">当前用户</span>
@@ -47,8 +54,8 @@
 </main>
 <footer class="site-footer">
     <div class="container">
-        <span>CSUCampusCraft 校园文创商城</span>
-        <span class="muted">课程实验 · 教学模拟</span>
+        <span>CSUCampusCraft 校园文创商城 · 中南大学主题企划</span>
+        <span class="muted">课程实验 · 双端共享数据库与教学模拟交易</span>
     </div>
 </footer>
 </body>

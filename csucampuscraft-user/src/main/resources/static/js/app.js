@@ -115,3 +115,75 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", focusErrorSummary, { once: true });
     else focusErrorSummary();
 })();
+
+/* Interactive progressive enhancements: gallery switcher, address quick-fill, and demo chips. */
+(() => {
+    "use strict";
+    document.addEventListener("click", (event) => {
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target) return;
+
+        const userBtn = target.closest("[data-fill-username]");
+        if (userBtn instanceof HTMLElement) {
+            const input = document.getElementById("username");
+            const pass = document.getElementById("password");
+            if (input instanceof HTMLInputElement) {
+                input.value = userBtn.dataset.fillUsername || "";
+                if (pass instanceof HTMLInputElement) pass.focus();
+            }
+            return;
+        }
+
+        const labelBtn = target.closest("[data-fill-label]");
+        if (labelBtn instanceof HTMLElement) {
+            const input = document.getElementById("label");
+            const nameInput = document.getElementById("receiverName");
+            if (input instanceof HTMLInputElement) {
+                input.value = labelBtn.dataset.fillLabel || "";
+                if (nameInput instanceof HTMLInputElement) nameInput.focus();
+            }
+            return;
+        }
+
+        const addrBtn = target.closest("[data-fill-receiver-name]");
+        if (addrBtn instanceof HTMLElement) {
+            const nameInput = document.getElementById("receiverName");
+            const phoneInput = document.getElementById("receiverPhone");
+            const addressInput = document.getElementById("receiverAddress");
+            if (nameInput instanceof HTMLInputElement) nameInput.value = addrBtn.dataset.fillReceiverName || "";
+            if (phoneInput instanceof HTMLInputElement) phoneInput.value = addrBtn.dataset.fillReceiverPhone || "";
+            if (addressInput instanceof HTMLTextAreaElement || addressInput instanceof HTMLInputElement) {
+                addressInput.value = addrBtn.dataset.fillReceiverAddress || "";
+            }
+        }
+    });
+
+    function initGallerySwitcher() {
+        const coverImg = document.querySelector("[data-cover-image] img");
+        const galleryItems = document.querySelectorAll("[data-product-gallery] .ef-gallery-item");
+        if (!(coverImg instanceof HTMLImageElement) || galleryItems.length === 0) return;
+
+        galleryItems[0]?.classList.add("is-selected");
+        galleryItems.forEach((figure) => {
+            const thumb = figure.querySelector("img");
+            if (!(thumb instanceof HTMLImageElement)) return;
+            figure.tabIndex = 0;
+            figure.setAttribute("role", "button");
+            const activate = () => {
+                coverImg.src = thumb.currentSrc || thumb.src;
+                coverImg.alt = thumb.alt || coverImg.alt;
+                galleryItems.forEach((item) => item.classList.remove("is-selected"));
+                figure.classList.add("is-selected");
+            };
+            figure.addEventListener("click", activate);
+            figure.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    activate();
+                }
+            });
+        });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initGallerySwitcher, { once: true });
+    else initGallerySwitcher();
+})();
