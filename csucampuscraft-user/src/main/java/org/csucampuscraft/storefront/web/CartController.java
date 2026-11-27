@@ -13,8 +13,10 @@ import org.csucampuscraft.storefront.cart.CartPage;
 import org.csucampuscraft.storefront.cart.CartService;
 import org.csucampuscraft.storefront.catalog.CatalogService;
 import org.csucampuscraft.storefront.catalog.ProductDetail;
+import org.csucampuscraft.storefront.favorite.FavoriteService;
 import org.csucampuscraft.storefront.foundation.validation.InputChecks;
 import org.csucampuscraft.storefront.foundation.web.BusinessException;
+import org.csucampuscraft.storefront.review.ReviewService;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.util.MultiValueMap;
@@ -30,11 +32,16 @@ public final class CartController {
     private final CartService carts;
     private final CatalogService catalog;
     private final SessionSupport sessions;
+    private final FavoriteService favorites;
+    private final ReviewService reviews;
 
-    public CartController(CartService carts, CatalogService catalog, SessionSupport sessions) {
+    public CartController(CartService carts, CatalogService catalog, SessionSupport sessions,
+                          FavoriteService favorites, ReviewService reviews) {
         this.carts = carts;
         this.catalog = catalog;
         this.sessions = sessions;
+        this.favorites = favorites;
+        this.reviews = reviews;
     }
 
     @GetMapping("/cart")
@@ -56,7 +63,7 @@ public final class CartController {
             return redirect();
         } catch (BusinessException failure) {
             if (!formFailure(failure)) throw failure;
-            return detailFailure(rawProductId, rawQuantity, failure);
+            return detailFailure(actor.userId(), rawProductId, rawQuantity, failure);
         }
     }
 
@@ -97,11 +104,12 @@ public final class CartController {
         }
     }
 
-    private ModelAndView detailFailure(String rawProductId, String rawQuantity, BusinessException failure) {
+    private ModelAndView detailFailure(long userId, String rawProductId, String rawQuantity, BusinessException failure) {
         ProductDetail detail;
+        long parsedId;
         try {
-            long productId = InputChecks.longInteger("productId", rawProductId, 1, Long.MAX_VALUE);
-            detail = catalog.detail(productId);
+            parsedId = InputChecks.longInteger("productId", rawProductId, 1, Long.MAX_VALUE);
+            detail = catalog.detail(parsedId);
         } catch (BusinessException unavailable) {
             // Preserve the original POST status without exposing an unavailable product.
             throw failure;
@@ -112,6 +120,9 @@ public final class CartController {
         view.addObject("theme", detail.theme());
         view.addObject("category", detail.category());
         view.addObject("images", detail.images());
+        view.addObject("favorited", favorites.isFavoritedSafe(userId, parsedId));
+        view.addObject("productFavoriteCount", favorites.countForProductSafe(parsedId));
+        view.addObject("reviewSummary", reviews.forProductSafe(parsedId));
         view.addObject("purchaseQuantity", rawQuantity);
         view.addObject("purchaseFailure", true);
         view.addObject("reloadUrl", "/products/" + detail.product().getId());

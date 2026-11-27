@@ -18,14 +18,23 @@
     </th:block>
 
     <section class="catalog-detail-main ef-feature" aria-labelledby="product-heading">
-        <figure class="catalog-cover" data-cover-image>
-            <th:block th:replace="~{fragments/images :: image(${product.coverImage},${product.name})}"></th:block>
-        </figure>
+        <div class="ef-detail-media">
+            <figure class="catalog-cover" data-cover-image>
+                <th:block th:replace="~{fragments/images :: image(${product.coverImage},${product.name})}"></th:block>
+            </figure>
+            <p class="field-help" th:if="${!#lists.isEmpty(images)}">提示：点击下方「商品相册」任一预览图可切换主图视角。</p>
+        </div>
         <div class="catalog-detail-info ef-detail-copy">
             <p class="eyebrow" th:text="${theme.name + ' / ' + category.name}">校园文创</p>
             <p class="ef-eyebrow">PRODUCT DETAILS</p>
             <h1 id="product-heading" th:text="${product.name}">商品名称</h1>
-            <p class="muted catalog-sku ef-metadata">SKU：<span th:text="${product.sku}">SKU</span></p>
+            <div class="ef-detail-badges">
+                <p class="muted catalog-sku ef-metadata">SKU：<span th:text="${product.sku}">SKU</span></p>
+                <span class="ef-meta-pill" th:if="${reviewSummary != null and reviewSummary.count > 0}">
+                    ★ <strong th:text="${reviewSummary.averageRating}">5.0</strong> · <span th:text="${reviewSummary.count}">0</span> 条评价
+                </span>
+                <span class="ef-meta-pill">心愿热度 <strong th:text="${productFavoriteCount ?: 0}">0</strong></span>
+            </div>
             <p class="catalog-detail-summary muted" th:if="${!#strings.isEmpty(product.summary)}" th:text="${product.summary}">商品简介</p>
             <p class="product-price detail-price" th:text="${'¥' + #numbers.formatDecimal(product.price,1,'NONE',2,'POINT')}">¥0.00</p>
             <p class="stock-badge ef-state" th:classappend="${product.stock == 0 ? 'stock-sold-out' : ''}"
@@ -55,19 +64,28 @@
                     </div>
                     <p id="purchase-help" class="field-help"
                        th:text="${product.stock == 0 ? '商品已售罄，暂不可购买。' : '单次可加 1–99 件，同一商品在购物车中最多 99 件；提交时核对当前库存。'}">购买数量说明</p>
-                    <p class="field-help" th:if="${currentUser == null}">游客点击后先登录，返回本页后请重新确认加购。</p>
                     <div class="purchase-recovery" th:if="${purchaseFailure == true}">
                         <a th:href="@{/products/{id}(id=${product.id})}">重新载入商品详情</a>
                         <a th:href="@{/cart}">前往购物车核对数量</a>
                     </div>
                 </form>
+                <form method="post" th:action="@{/favorites/toggle}" data-submit-state class="ef-favorite-form">
+                    <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
+                    <input type="hidden" name="productId" th:value="${product.id}">
+                    <input type="hidden" name="returnUrl" th:value="${'/products/' + product.id}">
+                    <button type="submit" class="button-secondary" data-favorite-toggle
+                            th:text="${favorited == true ? '♥ 已收藏 · 移出心愿单' : '♡ 加入心愿单'}">加入心愿单</button>
+                </form>
                 </th:block>
                 <div th:if="${currentUser == null}" class="catalog-guest-purchase">
-                    <a th:if="${product.stock > 0}" class="button" data-login-to-add
-                       th:href="@{/login(returnUrl=${'/products/' + product.id})}" aria-describedby="guest-purchase-help">登录后加购</a>
-                    <button th:if="${product.stock == 0}" type="button" disabled aria-describedby="guest-purchase-help">加入购物车</button>
+                    <div class="button-row ef-actions">
+                        <a th:if="${product.stock > 0}" class="button" data-login-to-add
+                           th:href="@{/login(returnUrl=${'/products/' + product.id})}" aria-describedby="guest-purchase-help">登录后加购</a>
+                        <button th:if="${product.stock == 0}" type="button" disabled aria-describedby="guest-purchase-help">加入购物车</button>
+                        <a class="button button-secondary" th:href="@{/login(returnUrl=${'/products/' + product.id})}">登录后收藏</a>
+                    </div>
                     <p id="guest-purchase-help" class="field-help"
-                       th:text="${product.stock == 0 ? '商品已售罄，暂不可购买。' : '请先登录，返回本页后由本人选择数量并确认加购。'}">购买说明</p>
+                       th:text="${product.stock == 0 ? '商品已售罄，暂不可购买；登录后仍可先加入心愿单。' : '请先登录，返回本页后由本人选择数量加购或加入心愿单。'}">购买说明</p>
                 </div>
             </section>
         </div>
@@ -81,15 +99,47 @@
 
     <section class="catalog-section" aria-labelledby="gallery-heading">
         <div class="section-heading ef-section-head">
-            <div><h2 id="gallery-heading">商品相册</h2><p class="muted">共 <span th:text="${#lists.size(images)}">0</span> 张图片</p></div>
+            <div><p class="ef-eyebrow">PRODUCT GALLERY</p><h2 id="gallery-heading">商品相册</h2><p class="muted">共 <span th:text="${#lists.size(images)}">0</span> 张图片</p></div>
         </div>
         <p class="empty-state ef-empty" th:if="${#lists.isEmpty(images)}" data-gallery-empty>暂无相册，当前显示商品封面。</p>
-        <div class="catalog-gallery" data-product-gallery>
-            <figure th:each="imageItem : ${images}"
+        <div class="catalog-gallery" data-product-gallery th:attr="data-default-cover=${'/' + product.coverImage}">
+            <figure th:each="imageItem : ${images}" class="ef-gallery-item"
                     th:attr="data-image-id=${imageItem.id},data-image-sort=${imageItem.sortOrder}">
                 <th:block th:replace="~{fragments/images :: image(${imageItem.imagePath},${imageItem.altText ?: product.name})}"></th:block>
                 <figcaption class="muted" th:text="${imageItem.altText ?: product.name}">商品图片</figcaption>
             </figure>
+        </div>
+    </section>
+
+    <section class="catalog-section ef-reviews-section" aria-labelledby="reviews-heading" data-product-reviews>
+        <div class="section-heading ef-section-head">
+            <div>
+                <p class="ef-eyebrow">BUYER REVIEWS</p>
+                <h2 id="reviews-heading">顾客评价</h2>
+                <p class="muted" th:if="${reviewSummary != null and reviewSummary.count > 0}">
+                    综合评分 <strong th:text="${reviewSummary.averageRating}">5.0</strong> / 5.0（共 <span th:text="${reviewSummary.count}">0</span> 条真实成交评价）
+                </p>
+            </div>
+        </div>
+        <div class="empty-state ef-empty" th:if="${reviewSummary == null or reviewSummary.count == 0}">
+            <p>该商品暂无公开评价。购买并确认收货后，可在订单详情页写下你的体验。</p>
+        </div>
+        <div class="ef-review-list" th:if="${reviewSummary != null and reviewSummary.count > 0}">
+            <article class="panel ef-review-card" th:each="rev : ${reviewSummary.reviews}" th:attr="data-review-id=${rev.id}">
+                <div class="ef-review-head">
+                    <div>
+                        <strong th:text="${rev.authorName}">顾客</strong>
+                        <span class="ef-review-stars" th:text="${rev.starsDisplay}" th:attr="aria-label=${'评分 ' + rev.rating + ' 星'}">★★★★★</span>
+                    </div>
+                    <time class="field-help ef-metadata" th:text="${rev.createdAtDisplay}">评价时间</time>
+                </div>
+                <p class="ef-review-body" th:text="${rev.content}">评价内容</p>
+                <div class="ef-review-reply" th:if="${!#strings.isEmpty(rev.adminReply)}">
+                    <p class="ef-eyebrow">STORE REPLY // 文创馆回复</p>
+                    <p th:text="${rev.adminReply}">官方回复</p>
+                    <p class="field-help ef-metadata" th:text="${rev.repliedAtDisplay}">回复时间</p>
+                </div>
+            </article>
         </div>
     </section>
 </div>

@@ -13,7 +13,7 @@
             <p class="eyebrow">CSUCampusCraft</p>
             <p class="ef-eyebrow">ORDER DETAILS</p>
             <h1>订单详情</h1>
-            <p class="muted">查看本单成交时的商品、金额与收货信息。</p>
+            <p class="muted">查看本单成交时的商品、金额、履约进度与收货快照。</p>
         </div>
         <a class="button button-secondary" th:href="@{/orders}" data-return-orders>返回我的订单</a>
     </header>
@@ -26,13 +26,39 @@
             </div>
             <span class="order-status ef-state" data-order-status-label th:text="${order.statusLabel}">待支付</span>
         </div>
+
+        <ol class="ef-stepper" aria-label="订单状态进度" th:if="${order.status != 'CANCELLED'}">
+            <li class="ef-step is-done">
+                <span class="ef-step-index">01</span>
+                <strong>提交订单</strong>
+                <small th:text="${order.createdAtDisplay}">已创建</small>
+            </li>
+            <li class="ef-step" th:classappend="${order.status == 'PAID' or order.status == 'SHIPPED' or order.status == 'COMPLETED' ? 'is-done' : (order.status == 'PENDING_PAYMENT' ? 'is-active' : '')}">
+                <span class="ef-step-index">02</span>
+                <strong>模拟支付</strong>
+                <small th:text="${order.paidAtDisplay != null ? order.paidAtDisplay : '等待支付'}">等待支付</small>
+            </li>
+            <li class="ef-step" th:classappend="${order.status == 'SHIPPED' or order.status == 'COMPLETED' ? 'is-done' : (order.status == 'PAID' ? 'is-active' : '')}">
+                <span class="ef-step-index">03</span>
+                <strong>后台发货</strong>
+                <small th:text="${order.shippedAtDisplay != null ? order.shippedAtDisplay : '待发货'}">待发货</small>
+            </li>
+            <li class="ef-step" th:classappend="${order.status == 'COMPLETED' ? 'is-done' : (order.status == 'SHIPPED' ? 'is-active' : '')}">
+                <span class="ef-step-index">04</span>
+                <strong>确认收货</strong>
+                <small th:text="${order.completedAtDisplay != null ? order.completedAtDisplay : '待收货确认'}">待收货确认</small>
+            </li>
+        </ol>
+
         <dl class="order-metadata">
             <div><dt>创建时间</dt><dd><time th:text="${order.createdAtDisplay}">创建时间</time>（北京时间）</dd></div>
-            <div><dt>订单金额</dt><dd class="product-price" data-order-amount th:text="${'¥' + #numbers.formatDecimal(order.totalAmount,1,'NONE',2,'POINT')}">¥0.00</dd></div>
+            <div><dt th:text="${order.paymentNo != null ? '已模拟支付金额' : '应付订单金额'}">订单金额</dt><dd class="product-price" data-order-amount th:text="${'¥' + #numbers.formatDecimal(order.totalAmount,1,'NONE',2,'POINT')}">¥0.00</dd></div>
         </dl>
         <p class="field-help" th:if="${order.status == 'PENDING_PAYMENT'}" data-order-pending-note>当前订单待支付，可选择教学模拟支付，或取消订单释放库存。</p>
         <p class="field-help" th:if="${order.status == 'CANCELLED'}" data-order-cancelled-note>订单已取消，库存已按本单数量返还，商品未放回购物车。</p>
-        <p class="field-help" th:if="${order.status != 'PENDING_PAYMENT' and order.status != 'CANCELLED'}">当前展示已记录的订单状态与历史信息。</p>
+        <p class="field-help" th:if="${order.status == 'SHIPPED'}">管理员已完成模拟发货，核对无误后可在下方确认收货。</p>
+        <p class="field-help" th:if="${order.status == 'COMPLETED'}">订单已完成，感谢选购！你可在下方成交商品区对各件商品发表评价。</p>
+        <p class="field-help" th:if="${order.status == 'PAID'}">已完成模拟支付，正在等待管理端核对并发货。</p>
         <div class="order-payment-receipt" th:if="${order.paymentNo != null}" data-payment-receipt aria-labelledby="order-payment-title">
             <h3 id="order-payment-title">首次支付凭证</h3>
             <dl class="order-payment-details">
@@ -62,6 +88,24 @@
         </div>
     </section>
 
+    <section class="panel order-pending-actions" th:if="${order.status == 'SHIPPED'}" data-order-receipt-actions aria-labelledby="order-receipt-title">
+        <h2 id="order-receipt-title">待收货确认（P1）</h2>
+        <p class="field-help">这是教学状态确认，不代表真实物流签收。确认收货后订单转为已完成，并可对商品发表评价。</p>
+        <div class="order-action-controls">
+            <details class="order-cancel-confirmation" data-receipt-confirmation>
+                <summary class="button">确认收货</summary>
+                <div class="order-cancel-content">
+                    <p id="order-receipt-help">确认已收到订单 <strong th:text="${order.orderNo}">订单号</strong> 的商品？确认后状态将变更为已完成。</p>
+                    <form method="post" th:action="@{/orders/{orderNo}/receipt(orderNo=${order.orderNo})}"
+                          data-submit-state data-receipt-order-form aria-describedby="order-receipt-help">
+                        <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
+                        <button type="submit" data-confirm-receipt data-submit-label="正在确认…">确认完成收货</button>
+                    </form>
+                </div>
+            </details>
+        </div>
+    </section>
+
     <section class="order-items" aria-labelledby="order-items-title">
         <div class="order-section-heading">
             <h2 id="order-items-title">成交商品</h2>
@@ -73,6 +117,7 @@
                 <thead><tr><th scope="col">商品</th><th scope="col">成交单价</th><th scope="col">数量</th><th scope="col">成交小计</th></tr></thead>
                 <tbody>
                 <tr th:each="line : ${orderDetail.items}"
+                    th:with="existingReview=${itemReviews != null ? itemReviews.get(line.id) : null}"
                     th:attr="data-order-item-id=${line.id},data-order-product-id=${line.productId},data-unit-price=${line.unitPrice},data-quantity=${line.quantity},data-line-amount=${line.lineAmount},data-snapshot-sku=${line.skuSnapshot},data-snapshot-name=${line.productNameSnapshot},data-snapshot-cover=${line.coverImageSnapshot}">
                     <td>
                         <div class="order-product">
@@ -81,6 +126,37 @@
                                 <strong th:text="${line.productNameSnapshot}">成交商品名称</strong>
                                 <p class="field-help order-sku">SKU：<span th:text="${line.skuSnapshot}">SKU</span></p>
                             </div>
+                        </div>
+                        <div class="ef-inline-review" th:if="${order.status == 'COMPLETED'}">
+                            <div th:if="${existingReview != null}" class="ef-review-submitted">
+                                <p class="small"><strong>我的评价：</strong><span th:text="${existingReview.starsDisplay}">★★★★★</span></p>
+                                <p class="small" th:text="${existingReview.content}">评价内容</p>
+                                <p class="field-help" th:if="${!#strings.isEmpty(existingReview.adminReply)}"
+                                   th:text="${'文创馆回复：' + existingReview.adminReply}">官方回复</p>
+                            </div>
+                            <details th:if="${existingReview == null}" class="ef-review-details">
+                                <summary class="button button-secondary ef-chip-btn">撰写商品评价</summary>
+                                <form method="post" th:action="@{/orders/{orderNo}/items/{itemId}/review(orderNo=${order.orderNo},itemId=${line.id})}"
+                                      data-submit-state class="ef-inline-review-form">
+                                    <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
+                                    <div class="form-field">
+                                        <label th:for="${'rating-' + line.id}">评分（1–5 星）</label>
+                                        <select th:id="${'rating-' + line.id}" name="rating">
+                                            <option value="5" selected>5 星 · 非常满意</option>
+                                            <option value="4">4 星 · 满意</option>
+                                            <option value="3">3 星 · 一般</option>
+                                            <option value="2">2 星 · 有待改进</option>
+                                            <option value="1">1 星 · 不满意</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-field">
+                                        <label th:for="${'content-' + line.id}">评价心得（1–500 字）</label>
+                                        <textarea th:id="${'content-' + line.id}" name="content" rows="3" required maxlength="500"
+                                                  placeholder="分享这件校园文创的设计细节或使用感受…"></textarea>
+                                    </div>
+                                    <button type="submit" data-submit-label="提交中…">发布评价</button>
+                                </form>
+                            </details>
                         </div>
                     </td>
                     <td class="orders-money" th:text="${'¥' + #numbers.formatDecimal(line.unitPrice,1,'NONE',2,'POINT')}">¥0.00</td>
@@ -114,7 +190,13 @@
             </dl>
         </section>
     </div>
-    <div class="button-row ef-actions"><a class="button button-secondary" th:href="@{/products}">继续选购</a></div>
+    <div class="button-row ef-actions">
+        <form method="post" th:action="@{/orders/{orderNo}/reorder(orderNo=${order.orderNo})}" data-submit-state>
+            <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
+            <button type="submit" data-reorder-btn data-submit-label="正在加购…">再来一单（加入购物车）</button>
+        </form>
+        <a class="button button-secondary" th:href="@{/products}">继续选购</a>
+    </div>
 </div>
 </body>
 </html>
