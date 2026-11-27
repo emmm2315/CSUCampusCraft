@@ -12,6 +12,30 @@
     </header>
     <section class="panel admin-order-overview ef-form-section" aria-labelledby="order-overview-title">
         <div class="admin-order-overview-heading"><div><h2 id="order-overview-title" class="ef-section-head">订单信息</h2><p class="admin-order-number ef-metadata" data-order-number th:text="${order.orderNo}">订单号</p></div><span class="admin-order-status ef-state" data-order-status-label th:text="${order.statusLabel}">待支付</span></div>
+
+        <ol class="ef-stepper" aria-label="订单状态进度" th:if="${order.status != 'CANCELLED'}">
+            <li class="ef-step is-done">
+                <span class="ef-step-index">01</span>
+                <strong>提交订单</strong>
+                <small th:text="${order.createdAtDisplay}">已创建</small>
+            </li>
+            <li class="ef-step" th:classappend="${order.status == 'PAID' or order.status == 'SHIPPED' or order.status == 'COMPLETED' ? 'is-done' : (order.status == 'PENDING_PAYMENT' ? 'is-active' : '')}">
+                <span class="ef-step-index">02</span>
+                <strong>模拟支付</strong>
+                <small th:text="${order.paidAtDisplay != null ? order.paidAtDisplay : '等待顾客支付'}">等待支付</small>
+            </li>
+            <li class="ef-step" th:classappend="${order.status == 'SHIPPED' or order.status == 'COMPLETED' ? 'is-done' : (order.status == 'PAID' ? 'is-active' : '')}">
+                <span class="ef-step-index">03</span>
+                <strong>后台发货</strong>
+                <small th:text="${order.shippedAtDisplay != null ? order.shippedAtDisplay : '待管理员发货'}">待发货</small>
+            </li>
+            <li class="ef-step" th:classappend="${order.status == 'COMPLETED' ? 'is-done' : (order.status == 'SHIPPED' ? 'is-active' : '')}">
+                <span class="ef-step-index">04</span>
+                <strong>顾客确认收货</strong>
+                <small th:text="${order.completedAtDisplay != null ? order.completedAtDisplay : '等待顾客确认'}">待收货</small>
+            </li>
+        </ol>
+
         <dl class="admin-order-metadata ef-ledger">
             <div><dt>创建时间</dt><dd><time th:text="${order.createdAtDisplay}" class="ef-metadata">创建时间</time>（北京时间）</dd></div>
             <div><dt>订单金额</dt><dd class="admin-order-total ef-number" data-order-amount th:text="${'¥' + #numbers.formatDecimal(order.totalAmount,1,'NONE',2,'POINT')}">¥0.00</dd></div>

@@ -19,6 +19,8 @@ public interface ProductMapper extends BaseMapper<Product> {
                 </choose>
             </if>
             <if test="query.status.name() != 'ALL'">AND p.status=#{query.status}</if>
+            <if test="query.stockAlert.name() == 'LOW'">AND p.stock &gt; 0 AND p.stock &lt;= 5</if>
+            <if test="query.stockAlert.name() == 'SOLD_OUT'">AND p.stock = 0</if>
             <if test="likePattern != null">AND p.name LIKE #{likePattern} ESCAPE '!'</if>
             """;
 

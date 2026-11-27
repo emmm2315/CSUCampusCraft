@@ -4,7 +4,7 @@
 <body>
 <div th:fragment="mainContent" data-page-id="A02" class="admin-dashboard ef-admin-page"
      th:attr="data-on-sale-count=${dashboardSummary.onSaleProductCount},data-draft-count=${dashboardSummary.draftProductCount},data-paid-order-count=${dashboardSummary.paidOrderCount},data-enabled-customer-count=${dashboardSummary.enabledCustomerCount},data-disabled-customer-count=${dashboardSummary.disabledCustomerCount}">
-    <header class="page-heading ef-page-head"><p class="eyebrow">CSUCampusCraft 管理端</p><p class="ef-eyebrow" aria-hidden="true">MANAGEMENT CONSOLE</p><h1 class="ef-page-title">管理控制台</h1><p class="muted">当前管理员：<span th:text="${currentUser.displayName}">管理员</span>。查看当前业务数量，进入相应列表继续处理。</p></header>
+    <header class="page-heading ef-page-head"><p class="eyebrow">CSUCampusCraft 管理端</p><p class="ef-eyebrow" aria-hidden="true">MANAGEMENT CONSOLE</p><h1 class="ef-page-title">管理控制台</h1><p class="muted">当前管理员：<span th:text="${currentUser.displayName}">管理员</span>。查看当前业务数量与库存履约预警，进入相应列表继续处理。</p></header>
     <section aria-labelledby="dashboard-counts-title"><div class="dashboard-section-heading ef-section-head"><h2 id="dashboard-counts-title" class="ef-section-head">当前数量</h2><a th:href="@{/}" data-dashboard-refresh>刷新统计</a></div>
         <div class="dashboard-count-grid ef-dashboard" data-dashboard-counts>
             <a class="panel dashboard-count-card ef-dashboard-stat ef-dashboard-primary" th:href="@{/products(status='ON_SALE')}" data-dashboard-card="on-sale-products"><span class="dashboard-count-label">上架商品</span><strong class="dashboard-count-value ef-number" data-dashboard-count th:text="${dashboardSummary.onSaleProductCount}">—</strong><span class="field-help">包含售罄商品</span><span class="dashboard-card-action">查看上架商品 →</span></a>
@@ -15,11 +15,41 @@
         </div>
         <p class="field-help dashboard-count-note">以上为本次读取时的当前数量。完成商品上下架、订单支付或发货、顾客启停后，可刷新核对。</p>
     </section>
+
+    <section class="ef-pulse-section" th:if="${operationalStats != null}" aria-labelledby="dashboard-pulse-title">
+        <div class="dashboard-section-heading ef-section-head">
+            <div><p class="ef-eyebrow">OPERATIONAL PULSE</p><h2 id="dashboard-pulse-title">运营预警与互动追踪</h2></div>
+        </div>
+        <div class="ef-account-stats">
+            <a class="panel ef-stat-tile" th:href="@{/products(status='ON_SALE',stockAlert='LOW')}">
+                <span class="field-help">库存紧张（1–5 件）</span>
+                <strong class="ef-number" th:text="${operationalStats.lowStockOnSaleCount}">0</strong>
+                <span class="small">筛选并补货 →</span>
+            </a>
+            <a class="panel ef-stat-tile" th:href="@{/products(status='ON_SALE',stockAlert='SOLD_OUT')}">
+                <span class="field-help">上架售罄（0 件）</span>
+                <strong class="ef-number" th:text="${operationalStats.soldOutOnSaleCount}">0</strong>
+                <span class="small">查看缺货商品 →</span>
+            </a>
+            <a class="panel ef-stat-tile" th:href="@{/orders(status='SHIPPED')}">
+                <span class="field-help">已发货待确认</span>
+                <strong class="ef-number" th:text="${operationalStats.shippedOrderCount}">0</strong>
+                <span class="small">追踪在途订单 →</span>
+            </a>
+            <a class="panel ef-stat-tile" th:href="@{/reviews(unreplied='true')}">
+                <span class="field-help">待回复顾客评价</span>
+                <strong class="ef-number" th:text="${operationalStats.pendingReplyReviewCount}">0</strong>
+                <span class="small">进入评价治理 →</span>
+            </a>
+        </div>
+    </section>
+
     <section class="panel dashboard-module-panel ef-form-section" aria-labelledby="dashboard-modules-title"><h2 id="dashboard-modules-title" class="ef-section-head">管理入口</h2><div class="dashboard-module-grid ef-records">
         <a th:href="@{/categories}"><strong>分类管理</strong><span>维护校园主题与二级分类。</span></a>
-        <a th:href="@{/products}"><strong>商品与相册</strong><span>维护商品、上下架、增量补货；从商品进入相册。</span></a>
-        <a th:href="@{/orders}"><strong>订单管理</strong><span>查询成交快照，核对后模拟发货。</span></a>
+        <a th:href="@{/products}"><strong>商品与相册</strong><span>维护商品、上下架、库存预警与增量补货；从商品进入相册。</span></a>
+        <a th:href="@{/orders}"><strong>订单管理</strong><span>查询成交快照，核对后模拟发货，同步追踪确认收货状态。</span></a>
         <a th:href="@{/customers}"><strong>普通顾客管理</strong><span>查询教学账号、查看关联订单与启停状态。</span></a>
+        <a th:href="@{/reviews}"><strong>商品评价治理</strong><span>查看真实成交评价、管理前台展示状态并发布官方回复。</span></a>
     </div></section>
 </div>
 </body>

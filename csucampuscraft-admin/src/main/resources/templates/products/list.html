@@ -6,7 +6,7 @@
 <div th:fragment="mainContent" data-page-id="A04"
      th:attr="data-product-count=${total},data-result-count=${#lists.size(products)},data-page=${page},data-size=${size}" class="ef-admin-page">
     <header class="page-heading admin-toolbar ef-page-head">
-        <div><p class="eyebrow">商品维护</p><p class="ef-eyebrow" aria-hidden="true">PRODUCT MANAGEMENT</p><h1 class="ef-page-title">商品管理</h1><p class="muted">按主题或二级分类查找草稿与上架商品。</p></div>
+        <div><p class="eyebrow">商品维护</p><p class="ef-eyebrow" aria-hidden="true">PRODUCT MANAGEMENT</p><h1 class="ef-page-title">商品管理</h1><p class="muted">按主题、二级分类、状态或库存预警查找商品并执行上下架与补货。</p></div>
         <div class="button-row ef-actions">
             <a class="button ef-btn go" th:href="@{/products/new(returnUrl=${returnUrl})}">新建商品</a>
             <a class="button button-secondary ef-btn" th:href="@{/categories}">分类管理</a>
@@ -15,7 +15,7 @@
     <section class="panel ef-form-section" aria-labelledby="filter-heading">
         <h2 id="filter-heading" class="ef-section-head">筛选商品</h2>
         <form method="get" th:action="@{/products}" class="admin-filter-form ef-form">
-            <div class="form-grid ef-editor-grid">
+            <div class="form-grid ef-editor-grid ef-product-filter-grid">
                 <div class="form-field">
                     <label for="categoryId">主题或分类</label>
                     <select name="categoryId" id="categoryId">
@@ -36,6 +36,14 @@
                         <option value="ALL" th:selected="${query.status.name() == 'ALL'}">全部</option>
                         <option value="DRAFT" th:selected="${query.status.name() == 'DRAFT'}">草稿</option>
                         <option value="ON_SALE" th:selected="${query.status.name() == 'ON_SALE'}">上架</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="stockAlert">库存筛选</label>
+                    <select name="stockAlert" id="stockAlert">
+                        <option value="ALL" th:selected="${query.stockAlert.name() == 'ALL'}">全部库存</option>
+                        <option value="LOW" th:selected="${query.stockAlert.name() == 'LOW'}">库存紧张（1–5 件）</option>
+                        <option value="SOLD_OUT" th:selected="${query.stockAlert.name() == 'SOLD_OUT'}">已售罄（0 件）</option>
                     </select>
                 </div>
                 <div class="form-field">
@@ -63,13 +71,16 @@
                 <td><strong th:text="${item.name}">商品</strong><p class="field-help" th:text="${item.sku}">SKU</p></td>
                 <td th:text="${item.categoryName}">分类</td>
                 <td th:text="${'¥' + #numbers.formatDecimal(item.price,1,'NONE',2,'POINT')}" class="ef-number">¥0.00</td>
-                <td th:text="${item.stock}" class="ef-number">0</td>
+                <td>
+                    <span th:text="${item.stock}" class="ef-number">0</span>
+                    <span class="ef-badge-inline" th:if="${item.status == 'ON_SALE' and item.stock > 0 and item.stock <= 5}">低库存</span>
+                </td>
                 <td><span th:text="${item.status == 'DRAFT' ? '草稿' : '上架'}">草稿</span>
                     <p class="field-help" th:if="${item.status == 'ON_SALE' and item.stock == 0}">售罄</p></td>
                 <td th:text="${item.sortOrder}" class="ef-number">0</td>
                 <td>
                     <div class="admin-row-actions ef-actions">
-                        <a class="button button-secondary ef-btn" th:href="@{/products/{id}/edit(id=${item.id},returnUrl=${returnUrl})}">编辑</a>
+                        <a class="button button-secondary ef-btn" th:href="@{/products/{id}/edit(id=${item.id},returnUrl=${returnUrl})}">编辑 / 补货</a>
                         <form th:if="${item.status == 'DRAFT'}" method="post"
                               th:action="@{/products/{id}/publish(id=${item.id})}" data-submit-state data-product-action="publish" class="ef-form">
                             <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
