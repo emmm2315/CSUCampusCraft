@@ -36,6 +36,18 @@ public final class SessionSupport {
         publishCurrentUser(request, user);
     }
 
+    /** Refreshes the stored authStamp after a self-service profile edit in the current session. */
+    public void refreshIdentity(HttpServletRequest request, StoreUser user) {
+        HttpSession session = request.getSession(false);
+        if (session != null) {
+            synchronized (session) {
+                session.setAttribute(IDENTITY_ATTRIBUTE,
+                        new SessionIdentity(user.getId(), user.getUpdatedAt()));
+            }
+        }
+        publishCurrentUser(request, user);
+    }
+
     /** Clears only identity/confirmation; the existing CSRF token remains valid. */
     public void clear(HttpServletRequest request) {
         request.removeAttribute(CURRENT_USER_ATTRIBUTE);

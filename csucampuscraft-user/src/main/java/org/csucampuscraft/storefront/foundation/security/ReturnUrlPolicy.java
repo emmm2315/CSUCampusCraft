@@ -13,10 +13,13 @@ import org.springframework.stereotype.Component;
 public final class ReturnUrlPolicy {
     private static final List<Pattern> READ_PATHS = List.of(
             Pattern.compile("/"),
+            Pattern.compile("/topics"),
             Pattern.compile("/products(?:/[1-9][0-9]*)?"),
             Pattern.compile("/cart"),
             Pattern.compile("/checkout"),
-            Pattern.compile("/orders(?:/[A-Za-z0-9_-]{1,40}(?:/payment)?)?")
+            Pattern.compile("/orders(?:/[A-Za-z0-9_-]{1,40}(?:/payment)?)?"),
+            Pattern.compile("/account(?:/addresses|/password)?"),
+            Pattern.compile("/favorites")
     );
 
     public String resolve(String returnUrl, String defaultPath) {

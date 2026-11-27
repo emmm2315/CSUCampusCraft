@@ -68,8 +68,24 @@
         </section>
 
         <section class="panel checkout-shipping" aria-labelledby="checkout-shipping-title">
-            <h2 id="checkout-shipping-title">收货信息</h2>
+            <div class="ef-shipping-head">
+                <h2 id="checkout-shipping-title">收货信息</h2>
+                <a class="small" th:href="@{/account/addresses}">管理地址簿 →</a>
+            </div>
             <p id="checkout-delivery-help" class="field-help">使用收货地址进行教学模拟配送。以下三项均为必填，去除首尾空白后核对长度。</p>
+
+            <div class="ef-saved-addresses" th:if="${savedAddresses != null and !#lists.isEmpty(savedAddresses)}" data-saved-addresses>
+                <p class="field-help">点击常用地址快捷填入：</p>
+                <div class="ef-address-chips">
+                    <button type="button" class="button-secondary ef-chip-btn"
+                            th:each="addr : ${savedAddresses}"
+                            th:attr="data-fill-receiver-name=${addr.receiverName},data-fill-receiver-phone=${addr.receiverPhone},data-fill-receiver-address=${addr.receiverAddress}">
+                        <span th:text="${addr.label + ' · ' + addr.receiverName}">常用地址</span>
+                        <span th:if="${addr.defaultAddress}" class="ef-badge-inline">默认</span>
+                    </button>
+                </div>
+            </div>
+
             <form method="post" th:action="@{/orders}" data-submit-state data-checkout-form aria-describedby="checkout-delivery-help checkout-stage-help">
                 <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
                 <input type="hidden" name="confirmationToken" th:value="${confirmationToken}">

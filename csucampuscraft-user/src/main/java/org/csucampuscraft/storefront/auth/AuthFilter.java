@@ -107,6 +107,7 @@ public final class AuthFilter extends OncePerRequestFilter {
 
     private boolean isProtected(HttpServletRequest request, String path) {
         return within(path, "/cart") || within(path, "/checkout") || within(path, "/orders")
+                || within(path, "/account") || within(path, "/favorites")
                 || ("POST".equals(request.getMethod()) && "/logout".equals(path));
     }
 
