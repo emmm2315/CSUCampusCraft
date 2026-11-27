@@ -17,6 +17,23 @@ STEP01–12 的高宇弘本人复核与原签署保留；STEP13 为本人授权�
 
 MySQL 8.4（InnoDB）是项目数据库基线。首版范围与交付标准见[项目立项与范围](docs/项目立项与范围.md)。
 
+## P1 选做与业务扩展升级（2026-11-27）
+
+在 M0–M3 全量 P0 基线与终末地风格（Endfield UI）基础上，已完成以下业务功能完善、扩展表建模与视觉素材升级：
+
+1. **P1 必选扩展补齐**：
+   - **本人确认收货（STEP14 / REQ-13 / FR-O-05）**：`POST /orders/{orderNo}/receipt` 在 `CustomerWriteGuard` 与订单行锁内将本人 `SHIPPED` 订单转为 `COMPLETED`，重复确认幂等保留首次时间。
+   - **个人中心与资料维护（FR-U-03）**：`GET /account`、`POST /account/profile` 支持查询本人订单/购物车/心愿单/地址统计，安全修改显示名、邮箱与电话，刷新当前会话 `authStamp` 且不改写历史订单快照。
+   - **密码安全修改（FR-U-04）**：`GET/POST /account/password` 校验原密码、新密码复杂度（8–32 字符、UTF-8 ≤72 字节、至少两类字符且异于旧密码），BCrypt(10) 更新散列并结束当前会话要求重新登录。
+2. **新增商城业务闭环（同步 `01-schema.sql` 与 `02-schema-with-demo.sql` 扩展至 10 张业务表）**：
+   - **常用收货地址簿（`user_address`）**：`/account/addresses` 支持新增（最多 10 条）、设默认、删除，并与结算确认页 `U06` 联动实现一键快捷填入收货信息。
+   - **商品心愿单 / 收藏夹（`product_favorite`）**：`/favorites` 与详情页 `POST /favorites/toggle` 支持跨会话持久收藏、导航栏数量徽标展示及心愿单内一键加购。
+   - **已完成订单商品评价与后台评价治理（`product_review`）**：用户端 `COMPLETED` 订单明细可发表 1–5 星评价并同步展示在商品详情页；管理端新增 `/reviews`（A11）支持显隐治理与文创馆官方回复。
+   - **再来一单快捷加购与校园文化专题馆**：订单详情页支持 `POST /orders/{orderNo}/reorder` 将可售商品合并回购物车；新增公开 `/topics`（U10）五大校园文创专题与毕业礼盒拆解展馆。
+   - **管理端运营脉冲与低库存预警**：控制台 `A02` 新增库存紧张（1–5 件）、上架售罄、在途订单、待回复评价四项运营追踪卡；商品列表 `A04` 支持 `stockAlert` 低库存/售罄筛选。
+3. **终末地风校园主题插画素材与交互增强**：
+   - `assets/images/themes/` 新增 11 幅终末地工业几何风格的校园文创矢量封面（覆盖五大主题文具/周边及毕业礼盒），保留 `CSU-CLB-STAND-01` 缺图占位回退用例；商品详情页支持相册缩略图切换主图，双端订单详情页新增四阶段状态进度条。
+
 ## 准备环境
 
 准备 JDK 21、MySQL 8.4 和 `mysql` 客户端。仓库根目录的 Maven Wrapper 固定 Maven 3.9.16，无需先安装 Maven 或把它加入 PATH。Wrapper 只解决 Maven，不包含 JDK，仍需将 `JAVA_HOME` 指向自己的 JDK 21；本机示例为 `C:/Users/Starmetor/.jdks/ms-21.0.12.1`，其他组员按自己的安装路径替换。代码继续按 Java 17 编译。两个工程都使用 Spring Boot 3.5.15、Spring MVC、Thymeleaf 和 MyBatis-Plus 3.5.7。两个 POM 显式加入 spring-security-crypto，由 Spring Boot 管理版本，供登录模块用 BCryptPasswordEncoder(10) 校验种子散列。可在 IntelliJ IDEA 中分别导入两个 `pom.xml`，或在命令行独立构建。在仓库根目录用 `.\mvnw.cmd -v`（PowerShell）或 `./mvnw -v`（bash）确认 Maven 3.9.16 与预期 JDK。
