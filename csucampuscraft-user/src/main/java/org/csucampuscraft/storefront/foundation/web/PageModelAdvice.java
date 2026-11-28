@@ -6,6 +6,7 @@ import org.csucampuscraft.storefront.auth.CartRequestNavigation;
 import org.csucampuscraft.storefront.auth.SessionIdentity;
 import org.csucampuscraft.storefront.auth.StoreUser;
 import org.csucampuscraft.storefront.cart.CartService;
+import org.csucampuscraft.storefront.favorite.FavoriteService;
 import org.springframework.dao.DataAccessException;
 import org.csucampuscraft.storefront.auth.SessionSupport;
 import org.csucampuscraft.storefront.foundation.security.CsrfTokenService;
@@ -27,12 +28,15 @@ public final class PageModelAdvice {
     private final SessionSupport sessions;
     private final AuthService auth;
     private final CartService carts;
+    private final FavoriteService favorites;
 
-    public PageModelAdvice(CsrfTokenService csrfTokens, SessionSupport sessions, AuthService auth, CartService carts) {
+    public PageModelAdvice(CsrfTokenService csrfTokens, SessionSupport sessions,
+                           AuthService auth, CartService carts, FavoriteService favorites) {
         this.csrfTokens = csrfTokens;
         this.sessions = sessions;
         this.auth = auth;
         this.carts = carts;
+        this.favorites = favorites;
     }
 
     @ModelAttribute
@@ -59,6 +63,7 @@ public final class PageModelAdvice {
         }
         values.put("cartQuantity", unavailable ? null : quantity);
         values.put("cartQuantityUnavailable", unavailable);
+        values.put("favoriteCount", current != null && !unavailable ? favorites.countForUserSafe(current.userId()) : 0L);
         values.put("currentUser", current);
         values.put("authenticated", current != null);
         values.put("defaultCoverImage", ImagePaths.DEFAULT_COVER);

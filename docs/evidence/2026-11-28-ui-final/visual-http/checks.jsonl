@@ -1,0 +1,6 @@
+{"at": "2026-11-28T18:32:06.371+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:06.719+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:06.727+08:00", "case": "admin GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:07.072+08:00", "case": "admin POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:07.105+08:00", "case": "user GET /__verification/errors/409 status", "passed": true, "facts": {"actual": 409, "expected": 409}}
+{"at": "2026-11-28T18:32:07.128+08:00", "case": "admin GET /__verification/errors/409 status", "passed": true, "facts": {"actual": 409, "expected": 409}}

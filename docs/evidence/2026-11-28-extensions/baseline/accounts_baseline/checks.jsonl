@@ -1,0 +1,8 @@
+{"at": "2026-11-28T17:17:52.585+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:17:52.879+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:17:52.926+08:00", "case": "user GET /account/addresses status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:17:53.103+08:00", "case": "TST-44 baseline defect reproduced (expected 400, actual 303 and one row persisted)", "passed": true, "facts": {"expected_status": 400, "actual_status": 303, "expected_code": "INVALID_ADDRESS_FIELDS", "actual_code": null, "old_rows": 4, "new_rows": 5}}
+{"at": "2026-11-28T17:17:55.593+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:17:55.639+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:17:55.654+08:00", "case": "user GET /account/addresses status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:17:55.769+08:00", "case": "baseline defect reproduced", "passed": false, "facts": {}}

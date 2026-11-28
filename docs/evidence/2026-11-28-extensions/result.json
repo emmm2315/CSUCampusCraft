@@ -1,0 +1,102 @@
+{
+  "result": "PASS",
+  "cases": {
+    "TST-36": "PASS",
+    "TST-41": "PASS",
+    "TST-42": "PASS",
+    "TST-43": "PASS",
+    "TST-44": "PASS",
+    "TST-45": "PASS",
+    "TST-46": "PASS",
+    "TST-47": "PASS",
+    "TST-48": "PASS",
+    "TST-49": "PASS"
+  },
+  "verifiedEnvironment": "final/environment.json",
+  "suites": {
+    "final/accounts": {
+      "cases": [
+        "TST-43",
+        "TST-44",
+        "TST-45"
+      ],
+      "assertions": 110,
+      "httpCount": 71,
+      "httpStatus": {
+        "200": 19,
+        "302": 9,
+        "303": 21,
+        "400": 16,
+        "403": 3,
+        "404": 2,
+        "409": 1
+      },
+      "sqlCount": 28
+    },
+    "final/orders": {
+      "cases": [
+        "TST-36",
+        "TST-48",
+        "TST-49"
+      ],
+      "assertions": 109,
+      "httpCount": 58,
+      "httpStatus": {
+        "200": 25,
+        "302": 4,
+        "303": 19,
+        "400": 3,
+        "403": 2,
+        "404": 2,
+        "409": 3
+      },
+      "sqlCount": 87
+    },
+    "final/social": {
+      "cases": [
+        "TST-41",
+        "TST-42",
+        "TST-46",
+        "TST-47"
+      ],
+      "assertions": 203,
+      "httpCount": 90,
+      "httpStatus": {
+        "200": 32,
+        "302": 5,
+        "303": 24,
+        "400": 13,
+        "403": 4,
+        "404": 4,
+        "409": 8
+      },
+      "sqlCount": 134
+    },
+    "empty/topics_empty": {
+      "cases": [
+        "TST-41"
+      ],
+      "assertions": 3,
+      "httpCount": 1,
+      "httpStatus": {
+        "200": 1
+      },
+      "sqlCount": 1
+    }
+  },
+  "totals": {
+    "assertions": 425,
+    "http": 220,
+    "sql": 250,
+    "concurrencyScenarios": 6
+  },
+  "build": {
+    "user": "BUILD SUCCESS (3.307 s)",
+    "admin": "BUILD SUCCESS (3.167 s)"
+  },
+  "knownScope": {
+    "P0Regression": "D4",
+    "VisualReview": "D5",
+    "DocsMilestonesWord": "D6"
+  }
+}

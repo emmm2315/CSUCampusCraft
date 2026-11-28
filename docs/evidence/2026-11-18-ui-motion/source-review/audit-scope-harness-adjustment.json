@@ -1,0 +1,7 @@
+{
+  "kind": "review-harness-adjustment",
+  "product_failure": false,
+  "observation": "Switching the immutable baseline read from Windows working-tree bytes to git show produced LF blobs, while staged candidates preserve the original checkout CRLF. The initial exact-prefix assertion failed on line endings.",
+  "resolution": "Normalize CRLF to LF on both immutable baseline and mixed-EOL candidate for code-prefix comparison; retain physical candidate-byte SHA-256 separately. Converting the entire baseline to CRLF was also insufficient because new and preserved sections have different checkout line endings.",
+  "boundary": "This was an audit-harness comparison error, not a UI or business test failure. No product source was changed."
+}

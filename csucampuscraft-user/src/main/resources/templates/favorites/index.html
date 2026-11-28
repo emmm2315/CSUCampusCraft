@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('我的心愿单 · CSUCampusCraft', ~{::mainContent})}">
+<head><title>我的心愿单</title></head>
+<body>
+<div th:fragment="mainContent" class="favorites-page" data-page-id="U11"
+     th:attr="data-favorite-count=${#lists.size(favorites)}" data-ef-page="reading">
+    <nav class="catalog-breadcrumb ef-metadata" aria-label="当前位置">
+        <a th:href="@{/}">首页</a><span aria-hidden="true">/</span><span aria-current="page">我的心愿单</span>
+    </nav>
+    <header class="page-heading ef-page-head">
+        <div>
+            <p class="eyebrow">CSUCampusCraft 用户端</p>
+            <p class="ef-eyebrow">WISHLIST &amp; SAVED ITEMS</p>
+            <h1>我的心愿单</h1>
+            <p class="muted">收藏心仪的校园文创单品，随时核对最新价格与现货状态并一键加购。</p>
+        </div>
+    </header>
+
+    <section class="empty-state ef-empty ef-notice" th:if="${#lists.isEmpty(favorites)}" data-favorites-empty data-ef-notice>
+        <h2>心愿单还是空的</h2>
+        <p>浏览校园主题或毕业专区，在商品详情页点击「加入心愿单」即可收藏。</p>
+        <div class="button-row ef-actions">
+            <a class="button" th:href="@{/products}">去挑选文创</a>
+            <a class="button button-secondary" th:href="@{/topics}">查看校园专题</a>
+        </div>
+    </section>
+
+    <div class="catalog-grid" th:unless="${#lists.isEmpty(favorites)}" data-ef-stagger>
+        <article class="product-card ef-favorite-card" th:each="fav : ${favorites}"
+                 th:attr="data-favorite-product-id=${fav.productId},data-product-sku=${fav.sku}">
+            <a class="product-card-image" th:if="${fav.onSale}" th:href="@{/products/{id}(id=${fav.productId})}">
+                <th:block th:replace="~{fragments/images :: image(${fav.coverImage},${fav.name})}"></th:block>
+            </a>
+            <div class="product-card-image" th:unless="${fav.onSale}">
+                <th:block th:replace="~{fragments/images :: image(${fav.coverImage},${fav.name})}"></th:block>
+            </div>
+            <div class="product-card-body">
+                <p class="product-card-sku muted" th:text="${fav.sku}">SKU</p>
+                <h3>
+                    <a th:if="${fav.onSale}" th:href="@{/products/{id}(id=${fav.productId})}" th:text="${fav.name}">商品名称</a>
+                    <span th:unless="${fav.onSale}" th:text="${fav.name}">商品名称</span>
+                </h3>
+                <p class="product-card-summary muted" th:if="${!#strings.isEmpty(fav.summary)}" th:text="${fav.summary}">简介</p>
+                <div class="product-card-meta">
+                    <p class="product-price" th:text="${'¥' + #numbers.formatDecimal(fav.price,1,'NONE',2,'POINT')}" data-ef-number>¥0.00</p>
+                    <span class="stock-badge" th:classappend="${!fav.purchasable ? 'stock-sold-out' : ''}"
+                          th:text="${!fav.onSale ? '已下架' : (fav.stock == 0 ? '售罄' : '现货 ' + fav.stock)}">库存</span>
+                </div>
+                <div class="button-row ef-actions ef-card-actions">
+                    <form th:if="${fav.purchasable}" method="post" th:action="@{/cart/items}" data-submit-state>
+                        <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
+                        <input type="hidden" name="productId" th:value="${fav.productId}">
+                        <input type="hidden" name="quantity" value="1">
+                        <button type="submit">加入购物车</button>
+                    </form>
+                    <form method="post" th:action="@{/favorites/{id}/remove(id=${fav.productId})}" data-submit-state>
+                        <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
+                        <button type="submit" class="button-secondary">移除收藏</button>
+                    </form>
+                </div>
+            </div>
+        </article>
+    </div>
+</div>
+</body>
+</html>

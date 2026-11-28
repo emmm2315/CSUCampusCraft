@@ -1,0 +1,71 @@
+{
+  "baseGitSha": "25f1ce9790769e0adc5179e87a8caf55534c3ba2",
+  "changedSourceSha256": {
+    "csucampuscraft-admin/src/main/resources/static/css/app.css": "a0d93b13a37f61c6ec0a95640ece9ad5a00c6b2423d30fb57b6c73d2e5467de0",
+    "csucampuscraft-admin/src/main/resources/static/js/app.js": "c0291b71eb098e6c9b38176f187a2161c707f4edd2679f3a693b4d8e41a736f4",
+    "csucampuscraft-admin/src/main/resources/templates/login.html": "89ae3f3842c77b358d9ab2bbd9e7f557fd83912ce50c9568011e63b16d52c0e9",
+    "csucampuscraft-user/src/main/resources/static/css/app.css": "a0d93b13a37f61c6ec0a95640ece9ad5a00c6b2423d30fb57b6c73d2e5467de0",
+    "csucampuscraft-user/src/main/resources/static/js/app.js": "c0291b71eb098e6c9b38176f187a2161c707f4edd2679f3a693b4d8e41a736f4",
+    "csucampuscraft-user/src/main/resources/templates/account/addresses.html": "bbc5780454e03b62f92cd42713ac538699a9aa596d110a083a1f37c2db1b3921",
+    "csucampuscraft-user/src/main/resources/templates/checkout/index.html": "9a5005f4bead8019601662140066ce6f65e3608f866366dd5296afbd353d9d8c",
+    "csucampuscraft-user/src/main/resources/templates/fragments/fields.html": "04bd65c3c544b99303cd262db433ea69b527c22b50c91e6b44e01bc7eb72d1ce",
+    "csucampuscraft-user/src/main/resources/templates/login.html": "ccee19deb48473916f761ab12caa7948ff821f5c8909f91863f26b04ef6bcca4"
+  },
+  "jarsSha256": {
+    "user": "fd715e9297b798c0bd592c34b45bf71a4cbb437efc83067fe5813140eff47644",
+    "admin": "5a61245e3bb35f47180518063adef21b521840163bd6482a0c3fd37093af1be9"
+  },
+  "schemaSQLSha256": "f559da473d0ccd297351a8e2756b228bae887dfed7df612c4e745d84da820114",
+  "database": {
+    "uuid": "d2513377-eb16-11f1-b720-005056c00001",
+    "version": "8.4.9",
+    "privateDataDir": "C:\\Users\\Starmetor\\.codex\\visualizations\\2026\\11\\10\\01a1c2de-c7a6-7290-8ee3-510d0f746abe\\d5-20261128\\runtime\\final2\\datadir"
+  },
+  "ports": {
+    "database": 53006,
+    "matrix-user": 64166,
+    "matrix-admin": 64167,
+    "motion-user": 64186,
+    "motion-admin": 64187,
+    "a11y-user": 64204,
+    "a11y-admin": 64205,
+    "smoke-user": 64562,
+    "smoke-admin": 64563
+  },
+  "pids": {
+    "mysql": 90256,
+    "matrix-user": 86944,
+    "matrix-admin": 88004,
+    "motion-user": 53420,
+    "motion-admin": 85356,
+    "a11y-user": 80128,
+    "a11y-admin": 87184,
+    "smoke-user": 90976,
+    "smoke-admin": 44300
+  },
+  "profilesBySuite": {
+    "matrix": "verification",
+    "motion": "default",
+    "a11y": "default",
+    "smoke": "default"
+  },
+  "seedCountByTable": {
+    "store_user": 4,
+    "category": 15,
+    "product": 60,
+    "product_image": 100,
+    "cart_item": 10,
+    "sales_order": 10,
+    "sales_order_item": 20,
+    "user_address": 4,
+    "product_favorite": 5,
+    "product_review": 4
+  },
+  "enforcedChecksExpected": 42,
+  "tools": {
+    "mavenWrapper": "3.9.16",
+    "jdk": "21.0.12.1"
+  },
+  "builtAtAndFixtureStarted": "2026-11-28T18:31:21.123+08:00",
+  "sqlSessionZone": "UTC"
+}

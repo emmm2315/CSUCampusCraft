@@ -1,0 +1,98 @@
+{
+  "kind": "independent-source-audit",
+  "baseline_sha": "db87f1edb56962867868a72f650dcd4f7c6c2fa5",
+  "baseline_checkout_eol": "Normalize CRLF to LF for both immutable baseline and candidate prefix comparison; physical candidate hashes are unmodified file bytes.",
+  "scope": "Code preservation against immutable UI-static baseline after explicit EOL normalization and bounded source scan. Runtime UX, accessibility, HTTP, SQL and final Git status require separate real-browser evidence.",
+  "checks": [
+    {
+      "module": "csucampuscraft-user",
+      "check": "original-business-form-and-image-IIFE-code-prefix-after-EOL-normalization",
+      "pass": true,
+      "normalized_bytes": 2705
+    },
+    {
+      "module": "csucampuscraft-user",
+      "check": "original-sync-theme-bootstrap-code-prefix-after-EOL-normalization",
+      "pass": true,
+      "normalized_bytes": 327
+    },
+    {
+      "module": "csucampuscraft-user",
+      "check": "original-static-styles-code-prefix-after-EOL-normalization",
+      "pass": true,
+      "normalized_bytes": 82925
+    },
+    {
+      "module": "csucampuscraft-user",
+      "check": "motion-no-network-or-form-submit-primitives",
+      "pass": true,
+      "scope": "literal source scan, not dynamic proof"
+    },
+    {
+      "module": "csucampuscraft-admin",
+      "check": "original-business-form-and-image-IIFE-code-prefix-after-EOL-normalization",
+      "pass": true,
+      "normalized_bytes": 2705
+    },
+    {
+      "module": "csucampuscraft-admin",
+      "check": "original-sync-theme-bootstrap-code-prefix-after-EOL-normalization",
+      "pass": true,
+      "normalized_bytes": 327
+    },
+    {
+      "module": "csucampuscraft-admin",
+      "check": "original-static-styles-code-prefix-after-EOL-normalization",
+      "pass": true,
+      "normalized_bytes": 82925
+    },
+    {
+      "module": "csucampuscraft-admin",
+      "check": "motion-no-network-or-form-submit-primitives",
+      "pass": true,
+      "scope": "literal source scan, not dynamic proof"
+    },
+    {
+      "check": "both-apps-css-and-three-JS-byte-identical",
+      "pass": true
+    }
+  ],
+  "sources": {
+    "csucampuscraft-user": {
+      "js/app.js": {
+        "bytes": 5511,
+        "sha256": "8314bb3edfa92019dab7467a6e4d5df0c3e395342c68c953877b8e8a9609ee3e"
+      },
+      "js/theme.js": {
+        "bytes": 678,
+        "sha256": "63ad8a7650d5493103a13a7b9d321d401b2042359d1a9ef2f7ef6946b7ae4298"
+      },
+      "css/app.css": {
+        "bytes": 94201,
+        "sha256": "cd71aae9c33426b65c29454f13632964bbaa39d1b1d67935df29ef31ecbe18b8"
+      },
+      "js/motion.js": {
+        "bytes": 16707,
+        "sha256": "80d478262e876daaaaf5a8166d240275c5c66fca71f8a1cf756aa2f1ae58d367"
+      }
+    },
+    "csucampuscraft-admin": {
+      "js/app.js": {
+        "bytes": 5511,
+        "sha256": "8314bb3edfa92019dab7467a6e4d5df0c3e395342c68c953877b8e8a9609ee3e"
+      },
+      "js/theme.js": {
+        "bytes": 678,
+        "sha256": "63ad8a7650d5493103a13a7b9d321d401b2042359d1a9ef2f7ef6946b7ae4298"
+      },
+      "css/app.css": {
+        "bytes": 94201,
+        "sha256": "cd71aae9c33426b65c29454f13632964bbaa39d1b1d67935df29ef31ecbe18b8"
+      },
+      "js/motion.js": {
+        "bytes": 16707,
+        "sha256": "80d478262e876daaaaf5a8166d240275c5c66fca71f8a1cf756aa2f1ae58d367"
+      }
+    }
+  }
+}

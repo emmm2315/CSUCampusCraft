@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('个人中心 · CSUCampusCraft', ~{::mainContent})}">
+<head><title>个人中心</title></head>
+<body>
+<div th:fragment="mainContent" class="account-page" data-page-id="U12" data-ef-page="reading">
+    <nav class="catalog-breadcrumb ef-metadata" aria-label="当前位置">
+        <a th:href="@{/}">首页</a><span aria-hidden="true">/</span><span aria-current="page">个人中心</span>
+    </nav>
+    <header class="page-heading ef-page-head">
+        <div>
+            <p class="eyebrow">CSUCampusCraft 顾客账户</p>
+            <p class="ef-eyebrow">ACCOUNT PROFILE // FR-U-03</p>
+            <h1>个人中心</h1>
+            <p class="muted">查看教学账号概览，维护本人显示名与联系方式；修改资料不会改写历史订单快照。</p>
+        </div>
+        <nav class="catalog-type-tabs" aria-label="个人中心子导航">
+            <a th:href="@{/account}" aria-current="page">个人资料</a>
+            <a th:href="@{/account/addresses}">收货地址簿（<span th:text="${addressCount}">0</span>）</a>
+            <a th:href="@{/account/password}">修改密码</a>
+        </nav>
+    </header>
+
+    <th:block th:replace="~{fragments/alerts :: summary(${errorAnchors})}"></th:block>
+
+    <section class="ef-account-stats" aria-label="账户数据概览" data-ef-reveal data-ef-stagger>
+        <a class="panel ef-stat-tile" th:href="@{/orders}">
+            <span class="field-help">我的订单</span>
+            <strong class="ef-number" th:text="${orderCount}">0</strong>
+            <span class="small">查看全部订单 →</span>
+        </a>
+        <a class="panel ef-stat-tile" th:href="@{/cart}">
+            <span class="field-help">购物车件数</span>
+            <strong class="ef-number" th:text="${cartQuantity ?: 0}">0</strong>
+            <span class="small">前往购物车 →</span>
+        </a>
+        <a class="panel ef-stat-tile" th:href="@{/favorites}">
+            <span class="field-help">我的心愿单</span>
+            <strong class="ef-number" th:text="${favoriteCount ?: 0}">0</strong>
+            <span class="small">查看收藏商品 →</span>
+        </a>
+        <a class="panel ef-stat-tile" th:href="@{/account/addresses}">
+            <span class="field-help">常用收货地址</span>
+            <strong class="ef-number" th:text="${addressCount}">0</strong>
+            <span class="small">管理地址簿 →</span>
+        </a>
+    </section>
+
+    <div class="ef-editor-grid ef-account-grid">
+        <section class="panel" aria-labelledby="profile-form-title" data-ef-reveal>
+            <h2 id="profile-form-title" class="ef-section-head">编辑本人资料</h2>
+            <form method="post" th:action="@{/account/profile}" data-submit-state>
+                <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
+                <div class="form-field">
+                    <label for="readonly-username">登录用户名（不可修改）</label>
+                    <input id="readonly-username" type="text" th:value="${profile.username}" readonly>
+                </div>
+                <th:block th:replace="~{fragments/fields :: text('displayName','displayName','显示名称（必填，1–50 字符）',${profileForm.displayName},${fieldErrors})}"></th:block>
+                <th:block th:replace="~{fragments/fields :: text('email','email','电子邮箱（选填，最多 100 字符）',${profileForm.email},${fieldErrors})}"></th:block>
+                <th:block th:replace="~{fragments/fields :: text('phone','phone','联系电话（选填，最多 30 字符）',${profileForm.phone},${fieldErrors})}"></th:block>
+                <div class="button-row ef-actions">
+                    <button type="submit" data-submit-label="正在保存…">保存个人资料</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel" aria-labelledby="account-meta-title" data-ef-reveal>
+            <h2 id="account-meta-title" class="ef-section-head">账号安全信息</h2>
+            <dl class="ef-ledger">
+                <div><dt>顾客 ID</dt><dd class="ef-metadata" th:text="${profile.id}">1</dd></div>
+                <div><dt>账号角色</dt><dd>普通顾客（CUSTOMER）</dd></div>
+                <div><dt>注册/初始化时间</dt><dd class="ef-metadata" th:text="${profile.createdAtDisplay + '（北京时间）'}">—</dd></div>
+            </dl>
+            <p class="field-help" style="margin-top: 20px;">如需更换登录口令，请前往「修改密码」验证原密码后设置新密码。</p>
+            <div class="button-row ef-actions">
+                <a class="button button-secondary" th:href="@{/account/password}">前往修改密码</a>
+            </div>
+        </section>
+    </div>
+</div>
+</body>
+</html>

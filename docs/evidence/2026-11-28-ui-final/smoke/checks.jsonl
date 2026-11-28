@@ -1,0 +1,104 @@
+{"at": "2026-11-28T18:32:02.179+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:02.509+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:02.516+08:00", "case": "admin GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:02.857+08:00", "case": "admin POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:03.143+08:00", "case": "user GET / status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:03.145+08:00", "case": "SSR page U01", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:03.183+08:00", "case": "user GET /topics status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:03.184+08:00", "case": "SSR page U10", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:03.215+08:00", "case": "user GET /account status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:03.215+08:00", "case": "SSR page U12", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:03.231+08:00", "case": "user GET /account/password status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:03.231+08:00", "case": "SSR page U14", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:03.271+08:00", "case": "admin GET / status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:03.272+08:00", "case": "SSR page A02", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:03.345+08:00", "case": "admin GET /reviews status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:03.346+08:00", "case": "SSR page A11", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:03.377+08:00", "case": "user GET /products/1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:03.377+08:00", "case": "SSR page U03", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:03.687+08:00", "case": "user POST /favorites/1/remove status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:03.744+08:00", "case": "initial favorite isolated reset", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:03.756+08:00", "case": "user POST /favorites/toggle status", "passed": true, "facts": {"actual": 403, "expected": 403}}
+{"at": "2026-11-28T18:32:03.810+08:00", "case": "favorite CSRF did not write", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:03.827+08:00", "case": "user POST /favorites/toggle status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:03.842+08:00", "case": "user GET /favorites status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:03.842+08:00", "case": "SSR page U11", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:03.894+08:00", "case": "favorite own record visible in page", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:03.908+08:00", "case": "user POST /favorites/1/remove status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:03.909+08:00", "case": "303 location /favorites", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:03.958+08:00", "case": "remove favorite DB count", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:03.973+08:00", "case": "user GET /account/addresses status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:03.973+08:00", "case": "SSR page U13", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:03.990+08:00", "case": "user POST /account/addresses status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:03.990+08:00", "case": "303 location /account/addresses", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.082+08:00", "case": "exactly one default address", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.146+08:00", "case": "user POST /cart/items/1/remove status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:04.146+08:00", "case": "303 location /cart", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.158+08:00", "case": "user POST /cart/items/2/remove status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:04.158+08:00", "case": "303 location /cart", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.169+08:00", "case": "user POST /cart/items/3/remove status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:04.169+08:00", "case": "303 location /cart", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.181+08:00", "case": "user POST /cart/items/4/remove status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:04.181+08:00", "case": "303 location /cart", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.192+08:00", "case": "user POST /cart/items/5/remove status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:04.192+08:00", "case": "303 location /cart", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.204+08:00", "case": "user POST /cart/items/6/remove status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:04.204+08:00", "case": "303 location /cart", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.218+08:00", "case": "user GET /cart status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:04.218+08:00", "case": "SSR page U05", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.231+08:00", "case": "user GET /products/1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:04.232+08:00", "case": "SSR page U03", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.246+08:00", "case": "user POST /cart/items status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:04.247+08:00", "case": "303 location /cart", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.261+08:00", "case": "user GET /products/56 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:04.261+08:00", "case": "SSR page U03", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.274+08:00", "case": "user POST /cart/items status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:04.275+08:00", "case": "303 location /cart", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.296+08:00", "case": "user GET /checkout?addressId=8 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:04.296+08:00", "case": "SSR page U06", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.297+08:00", "case": "selected address prefill three fields", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.298+08:00", "case": "85.00 at checkout", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.317+08:00", "case": "user POST /orders status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:04.506+08:00", "case": "pending, 85 and exact two lines", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.610+08:00", "case": "stock debit and version change, own cart cleared", "passed": true, "facts": {"before": [["CSU-GRAD-BOX-01", "12", "1"], ["CSU-LMK-NOTE-01", "10", "0"]], "after": [["CSU-GRAD-BOX-01", "11", "2"], ["CSU-LMK-NOTE-01", "8", "1"]]}}
+{"at": "2026-11-28T18:32:04.631+08:00", "case": "user GET /orders/CSU-a330e3ec560be3f6a33effd60b66d4e1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:04.632+08:00", "case": "SSR page U08", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.647+08:00", "case": "user GET /orders/CSU-a330e3ec560be3f6a33effd60b66d4e1/payment status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:04.648+08:00", "case": "SSR page U09", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.664+08:00", "case": "user POST /orders/CSU-a330e3ec560be3f6a33effd60b66d4e1/payment status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:04.664+08:00", "case": "303 location /orders/CSU-a330e3ec560be3f6a33effd60b66d4e1", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.715+08:00", "case": "payment PAID", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.741+08:00", "case": "admin GET /orders/CSU-a330e3ec560be3f6a33effd60b66d4e1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:04.742+08:00", "case": "SSR page A07", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.763+08:00", "case": "admin POST /orders/CSU-a330e3ec560be3f6a33effd60b66d4e1/ship status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:04.763+08:00", "case": "303 location /orders/CSU-a330e3ec560be3f6a33effd60b66d4e1", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.820+08:00", "case": "shipment SHIPPED", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.834+08:00", "case": "user GET /orders/CSU-a330e3ec560be3f6a33effd60b66d4e1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:04.835+08:00", "case": "SSR page U08", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.835+08:00", "case": "receipt native disclosure shown", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.850+08:00", "case": "user POST /orders/CSU-a330e3ec560be3f6a33effd60b66d4e1/receipt status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:04.850+08:00", "case": "303 location /orders/CSU-a330e3ec560be3f6a33effd60b66d4e1", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.905+08:00", "case": "receipt COMPLETED", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:04.986+08:00", "case": "user POST /orders/CSU-a330e3ec560be3f6a33effd60b66d4e1/items/32/review status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:04.986+08:00", "case": "303 location /orders/CSU-a330e3ec560be3f6a33effd60b66d4e1", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:05.061+08:00", "case": "user GET /products/1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:05.061+08:00", "case": "SSR page U03", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:05.078+08:00", "case": "admin GET /reviews status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:05.079+08:00", "case": "SSR page A11", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:05.079+08:00", "case": "review renders user and admin", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:05.095+08:00", "case": "admin POST /reviews/8/status status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:05.096+08:00", "case": "303 location /reviews", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:05.111+08:00", "case": "user GET /products/1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:05.112+08:00", "case": "SSR page U03", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:05.112+08:00", "case": "hidden review absent from storefront", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:05.127+08:00", "case": "admin POST /reviews/8/reply status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:05.128+08:00", "case": "303 location /reviews", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:05.140+08:00", "case": "admin POST /reviews/8/status status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:32:05.140+08:00", "case": "303 location /reviews", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:05.157+08:00", "case": "user GET /products/1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:05.158+08:00", "case": "SSR page U03", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:05.158+08:00", "case": "restored visible review and reply", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:05.168+08:00", "case": "admin GET / status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:32:05.169+08:00", "case": "SSR page A02", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:05.229+08:00", "case": "A02 exact five counts and six operational cards", "passed": true, "facts": {}}
+{"at": "2026-11-28T18:32:05.284+08:00", "case": "status/payment/review did not change stock", "passed": true, "facts": {}}

@@ -1,0 +1,274 @@
+{
+  "status": "PASS",
+  "oldSourceCommit": "e2bdeb9df9cc7888383ef7afa28d5fbe94f29696",
+  "oldSourceFile": "database/02-schema-with-demo.sql",
+  "definitionComparison": "Complete CREATE statements with LF newlines, including engine and default collation. The three migration statements differ only by IF NOT EXISTS. Comments outside CREATE statements are ignored.",
+  "tablesCompared01vs02": 10,
+  "legacyTablesIdenticalToOriginMain": 7,
+  "extensionTablesCompared01vs03": 3,
+  "migrationStatementCount": 3,
+  "checkTotal": 42,
+  "checkDistribution": {
+    "store_user": 5,
+    "category": 3,
+    "product": 8,
+    "product_image": 2,
+    "cart_item": 2,
+    "sales_order": 9,
+    "sales_order_item": 6,
+    "user_address": 3,
+    "product_favorite": 0,
+    "product_review": 4
+  },
+  "columnsConstraintsIndexDefinitions": [
+    {
+      "table": "store_user",
+      "normalizedCreateSha256": "59a5aec0831303a86f560df772af5cebf3a78793709a2e89ffdcea2498fd3cc8",
+      "legacyDefinitionIdentical": true,
+      "newDefinitionIdentical01And02": true,
+      "migrationMatches01ExcludingGuard": null,
+      "checkNames": [
+        "ck_user_username",
+        "ck_user_password",
+        "ck_user_display_name",
+        "ck_user_role",
+        "ck_user_status"
+      ],
+      "foreignKeys": [],
+      "uniqueIndexes": [
+        "uk_user_username"
+      ],
+      "secondaryIndexes": [],
+      "primaryKey": true
+    },
+    {
+      "table": "category",
+      "normalizedCreateSha256": "65a3701ea13949643a671b3dff4bd78365e3bb65377075242d7ef848da72a135",
+      "legacyDefinitionIdentical": true,
+      "newDefinitionIdentical01And02": true,
+      "migrationMatches01ExcludingGuard": null,
+      "checkNames": [
+        "ck_category_code",
+        "ck_category_name",
+        "ck_category_sort"
+      ],
+      "foreignKeys": [
+        "fk_category_parent"
+      ],
+      "uniqueIndexes": [
+        "uk_category_code",
+        "uk_category_sibling_name"
+      ],
+      "secondaryIndexes": [
+        "idx_category_parent_sort"
+      ],
+      "primaryKey": true
+    },
+    {
+      "table": "product",
+      "normalizedCreateSha256": "05df4c77ad5a590dd33b957f0d31a7de92dbe0f8eecbb8313576eaaba7030ec7",
+      "legacyDefinitionIdentical": true,
+      "newDefinitionIdentical01And02": true,
+      "migrationMatches01ExcludingGuard": null,
+      "checkNames": [
+        "ck_product_sku",
+        "ck_product_name",
+        "ck_product_cover",
+        "ck_product_price",
+        "ck_product_stock",
+        "ck_product_status",
+        "ck_product_sort",
+        "ck_product_version"
+      ],
+      "foreignKeys": [
+        "fk_product_category"
+      ],
+      "uniqueIndexes": [
+        "uk_product_sku"
+      ],
+      "secondaryIndexes": [
+        "idx_product_category_status_sort",
+        "idx_product_status_sort"
+      ],
+      "primaryKey": true
+    },
+    {
+      "table": "product_image",
+      "normalizedCreateSha256": "7e20e99c78c767135fc7cb64c53c6bf639674142d1ba317b4bf4d5d4956fff03",
+      "legacyDefinitionIdentical": true,
+      "newDefinitionIdentical01And02": true,
+      "migrationMatches01ExcludingGuard": null,
+      "checkNames": [
+        "ck_image_path",
+        "ck_image_sort"
+      ],
+      "foreignKeys": [
+        "fk_image_product"
+      ],
+      "uniqueIndexes": [],
+      "secondaryIndexes": [
+        "idx_image_product_sort"
+      ],
+      "primaryKey": true
+    },
+    {
+      "table": "cart_item",
+      "normalizedCreateSha256": "53c51c8e7a05b8550086763dd1d45ca538ac98b483566886489df6107b3704f2",
+      "legacyDefinitionIdentical": true,
+      "newDefinitionIdentical01And02": true,
+      "migrationMatches01ExcludingGuard": null,
+      "checkNames": [
+        "ck_cart_quantity",
+        "ck_cart_version"
+      ],
+      "foreignKeys": [
+        "fk_cart_user",
+        "fk_cart_product"
+      ],
+      "uniqueIndexes": [
+        "uk_cart_user_product"
+      ],
+      "secondaryIndexes": [
+        "idx_cart_product"
+      ],
+      "primaryKey": true
+    },
+    {
+      "table": "sales_order",
+      "normalizedCreateSha256": "afdc7ba7681d36c81513db15d3e0522538f6f460993a7ac05ee1193912e55a35",
+      "legacyDefinitionIdentical": true,
+      "newDefinitionIdentical01And02": true,
+      "migrationMatches01ExcludingGuard": null,
+      "checkNames": [
+        "ck_order_no",
+        "ck_order_total",
+        "ck_order_receiver",
+        "ck_order_status",
+        "ck_order_payment_info",
+        "ck_order_cancel_time",
+        "ck_order_ship_time",
+        "ck_order_complete_time",
+        "ck_order_time_sequence"
+      ],
+      "foreignKeys": [
+        "fk_order_user"
+      ],
+      "uniqueIndexes": [
+        "uk_order_no",
+        "uk_order_payment_no"
+      ],
+      "secondaryIndexes": [
+        "idx_order_user_created",
+        "idx_order_status_created"
+      ],
+      "primaryKey": true
+    },
+    {
+      "table": "sales_order_item",
+      "normalizedCreateSha256": "3b2df9f0a733f9a645484c96525bb3371a5b5cad01e906271fdb218a0bece1dd",
+      "legacyDefinitionIdentical": true,
+      "newDefinitionIdentical01And02": true,
+      "migrationMatches01ExcludingGuard": null,
+      "checkNames": [
+        "ck_order_item_sku",
+        "ck_order_item_name",
+        "ck_order_item_cover",
+        "ck_order_item_price",
+        "ck_order_item_quantity",
+        "ck_order_item_amount"
+      ],
+      "foreignKeys": [
+        "fk_order_item_order",
+        "fk_order_item_product"
+      ],
+      "uniqueIndexes": [
+        "uk_order_item_product"
+      ],
+      "secondaryIndexes": [
+        "idx_order_item_product"
+      ],
+      "primaryKey": true
+    },
+    {
+      "table": "user_address",
+      "normalizedCreateSha256": "a2044504a0a2cac6ce6ab83dd9f8ac6832b563f6eca06a8596ba989a6c9e637a",
+      "legacyDefinitionIdentical": null,
+      "newDefinitionIdentical01And02": true,
+      "migrationMatches01ExcludingGuard": true,
+      "checkNames": [
+        "ck_address_label",
+        "ck_address_receiver",
+        "ck_address_default"
+      ],
+      "foreignKeys": [
+        "fk_address_user"
+      ],
+      "uniqueIndexes": [],
+      "secondaryIndexes": [
+        "idx_address_user_default"
+      ],
+      "primaryKey": true
+    },
+    {
+      "table": "product_favorite",
+      "normalizedCreateSha256": "3549cc656687664120930c49a8b4bf9354abf3b0191300cd27e5dbc845152f8a",
+      "legacyDefinitionIdentical": null,
+      "newDefinitionIdentical01And02": true,
+      "migrationMatches01ExcludingGuard": true,
+      "checkNames": [],
+      "foreignKeys": [
+        "fk_favorite_user",
+        "fk_favorite_product"
+      ],
+      "uniqueIndexes": [
+        "uk_favorite_user_product"
+      ],
+      "secondaryIndexes": [
+        "idx_favorite_user_created",
+        "idx_favorite_product"
+      ],
+      "primaryKey": true
+    },
+    {
+      "table": "product_review",
+      "normalizedCreateSha256": "3f286c16933aa3dfb7e01ee6c1c7c5388b9a239e04777909115f7da36c2c061c",
+      "legacyDefinitionIdentical": null,
+      "newDefinitionIdentical01And02": true,
+      "migrationMatches01ExcludingGuard": true,
+      "checkNames": [
+        "ck_review_rating",
+        "ck_review_content",
+        "ck_review_status",
+        "ck_review_reply"
+      ],
+      "foreignKeys": [
+        "fk_review_order",
+        "fk_review_order_item",
+        "fk_review_user",
+        "fk_review_product"
+      ],
+      "uniqueIndexes": [
+        "uk_review_order_item"
+      ],
+      "secondaryIndexes": [
+        "idx_review_product_status",
+        "idx_review_status_created",
+        "idx_review_user_created"
+      ],
+      "primaryKey": true
+    }
+  ],
+  "migrationGitContentSha256": "872fbe2d43f5fe8d5816380292caeccd7e5c6a260f6ef6e2af8c197e4d66a171",
+  "seedCounts": {
+    "store_user": 4,
+    "category": 15,
+    "product": 60,
+    "product_image": 100,
+    "cart_item": 10,
+    "sales_order": 10,
+    "sales_order_item": 20,
+    "user_address": 4,
+    "product_favorite": 5,
+    "product_review": 4
+  }
+}

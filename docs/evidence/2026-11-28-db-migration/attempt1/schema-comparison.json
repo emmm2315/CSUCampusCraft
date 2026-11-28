@@ -1,0 +1,62 @@
+{
+  "compared": [
+    "structure01-schema.json",
+    "new02-schema.json",
+    "upgraded-after-schema.json"
+  ],
+  "method": "SHOW CREATE TABLE, excluding only volatile AUTO_INCREMENT next counter in engine options; INFORMATION_SCHEMA constraints/enforcement, check clauses, FK columns/referenced tables/update/delete rules, ordered index components, uniqueness, collation and visibility.",
+  "allTenShowCreateEqual": true,
+  "constraintsAndIndexesEqual": true,
+  "legacySevenBeforeCounts": {
+    "cart_item": 10,
+    "category": 15,
+    "product": 60,
+    "product_image": 100,
+    "sales_order": 10,
+    "sales_order_item": 20,
+    "store_user": 4
+  },
+  "legacyRowsRetained": true,
+  "newSeedCounts": {
+    "cart_item": 10,
+    "category": 15,
+    "product": 60,
+    "product_favorite": 5,
+    "product_image": 100,
+    "product_review": 4,
+    "sales_order": 10,
+    "sales_order_item": 20,
+    "store_user": 4,
+    "user_address": 4
+  },
+  "upgradedCountsBeforePageFixtures": {
+    "cart_item": 10,
+    "category": 15,
+    "product": 60,
+    "product_favorite": 0,
+    "product_image": 100,
+    "product_review": 0,
+    "sales_order": 10,
+    "sales_order_item": 20,
+    "store_user": 4,
+    "user_address": 0
+  },
+  "checkCountByTable": {
+    "store_user": 5,
+    "category": 3,
+    "product": 8,
+    "product_image": 2,
+    "cart_item": 2,
+    "sales_order": 9,
+    "sales_order_item": 6,
+    "user_address": 3,
+    "product_favorite": 0,
+    "product_review": 4
+  },
+  "totalChecks": 42,
+  "extensionFKs": {
+    "user_address": 1,
+    "product_favorite": 2,
+    "product_review": 4
+  }
+}

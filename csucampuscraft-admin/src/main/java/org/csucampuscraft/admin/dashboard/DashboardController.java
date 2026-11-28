@@ -13,7 +13,10 @@ public final class DashboardController {
     @GetMapping("/")
     public ModelAndView home() {
         try {
-            return new ModelAndView("home", "dashboardSummary", dashboard.summary());
+            ModelAndView view = new ModelAndView("home");
+            view.addObject("dashboardSummary", dashboard.summary());
+            view.addObject("operationalStats", dashboard.operationalStatsSafe());
+            return view;
         } catch (RuntimeException unavailable) {
             ModelAndView view = new ModelAndView("dashboard-error");
             view.setStatus(HttpStatus.INTERNAL_SERVER_ERROR);

@@ -1,0 +1,13 @@
+{"at": "2026-11-28T17:18:31.157+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:18:31.447+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:18:31.531+08:00", "case": "user GET /orders/DEMO-202611-AL-04 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:18:32.001+08:00", "case": "user GET /orders/DEMO-202611-AL-04 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:18:32.001+08:00", "case": "invalid rating", "passed": false, "expectedStatus": 400, "actualStatus": 303, "redirectedFlash": ["请输入允许范围内的整数。"], "evidenceKind": "baseline defect"}
+{"at": "2026-11-28T17:18:32.287+08:00", "case": "invalid rating rejected without DB data change", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:18:32.612+08:00", "case": "user GET /orders/DEMO-202611-AL-03 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:18:32.613+08:00", "case": "non-completed order", "passed": false, "expectedStatus": 409, "actualStatus": 303, "redirectedFlash": ["仅已确认收货（已完成）的订单明细可以发表评价。"], "evidenceKind": "baseline defect"}
+{"at": "2026-11-28T17:18:32.902+08:00", "case": "non-completed order rejected without DB data change", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:18:32.923+08:00", "case": "user POST /orders/DEMO-202611-AL-04/items/7/review status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:18:33.219+08:00", "case": "user GET /orders/DEMO-202611-AL-04 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:18:33.220+08:00", "case": "duplicate review", "passed": false, "expectedStatus": 409, "actualStatus": 303, "redirectedFlash": [], "evidenceKind": "baseline defect"}
+{"at": "2026-11-28T17:18:33.495+08:00", "case": "duplicate review rejected without DB data change", "passed": true, "facts": {}}

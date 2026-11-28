@@ -1,0 +1,56 @@
+{
+  "baseGitSha": "85522681fc11f708915e5fe624615b3a0c0a2ad4",
+  "changedSourceSha256": {
+    "csucampuscraft-admin/src/main/resources/templates/home.html": "303ebe169a304c02428488f0a027259011369e696c2ed330d35b92cf8196a893",
+    "csucampuscraft-user/src/main/java/org/csucampuscraft/storefront/account/AccountService.java": "7337e2e15cbd6b4826b0990aead595ecc451186b5741bb126d5de9e3d53c6b2b",
+    "csucampuscraft-user/src/main/java/org/csucampuscraft/storefront/review/ReviewController.java": "3da7d48d30c11cab481d5dd45bd8bf50a192bfd897d901b9faa4803ab2c467ce",
+    "csucampuscraft-user/src/main/resources/templates/account/addresses.html": "86481efe427bf29a7f7d85d754b6137b3302cf0d9b3cf280e0521fdcfeb1ced3"
+  },
+  "jarsSha256": {
+    "user": "987b737d919ec1412df7080c2a689f5086d846e1e200381703924a0b09a3c64c",
+    "admin": "eb9f9815c64f4d43419f8fd0b5006002782c4df4338d295909d2f210b8ccee1e"
+  },
+  "schemaSQLSha256": "f559da473d0ccd297351a8e2756b228bae887dfed7df612c4e745d84da820114",
+  "database": {
+    "uuid": "1cf974ca-eb0d-11f1-9f1b-005056c00001",
+    "version": "8.4.9",
+    "privateDataDir": "C:\\Users\\Starmetor\\.codex\\visualizations\\2026\\11\\10\\01a1c2de-c7a6-7290-8ee3-510d0f746abe\\d3-20261128\\runtime\\final\\datadir"
+  },
+  "ports": {
+    "database": 54027,
+    "accounts-user": 63250,
+    "accounts-admin": 63251,
+    "orders-user": 63268,
+    "orders-admin": 63269,
+    "social-user": 57637,
+    "social-admin": 57638
+  },
+  "pids": {
+    "mysql": 74960,
+    "accounts-user": 81548,
+    "accounts-admin": 84364,
+    "orders-user": 7916,
+    "orders-admin": 55548,
+    "social-user": 23824,
+    "social-admin": 53372
+  },
+  "seedCountByTable": {
+    "store_user": 4,
+    "category": 15,
+    "product": 60,
+    "product_image": 100,
+    "cart_item": 10,
+    "sales_order": 10,
+    "sales_order_item": 20,
+    "user_address": 4,
+    "product_favorite": 5,
+    "product_review": 4
+  },
+  "enforcedChecksExpected": 42,
+  "tools": {
+    "mavenWrapper": "3.9.16",
+    "jdk": "21.0.12.1"
+  },
+  "builtAtAndFixtureStarted": "2026-11-28T17:21:49.260+08:00",
+  "sqlSessionZone": "UTC"
+}

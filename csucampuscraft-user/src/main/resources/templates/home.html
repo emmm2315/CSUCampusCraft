@@ -3,47 +3,56 @@
       th:replace="~{fragments/layout :: page('CSUCampusCraft 用户端', ~{::mainContent})}">
 <head><title>CSUCampusCraft 用户端</title></head>
 <body>
-<div th:fragment="mainContent" class="catalog-home" data-page-id="U01">
-    <header class="catalog-home-heading page-heading">
-        <div>
+<div th:fragment="mainContent" class="catalog-home" data-page-id="U01" data-ef-page="showcase">
+    <header class="catalog-home-heading page-heading ef-page-head ef-hero">
+        <div class="ef-hero-copy">
             <p class="eyebrow">中南大学校园文创</p>
+            <p class="ef-eyebrow">CAMPUS COLLECTION</p>
+            <p class="ef-wordmark" aria-hidden="true"><span class="ef-wordmark-main">CAMPUS</span><br><span class="ef-wordmark-secondary">CRAFT.</span></p>
             <h1>CSUCampusCraft 用户端</h1>
-            <p class="muted">按校园主题发现文具和纪念周边。</p>
+            <p class="muted">围绕潇湘地标、院系学科、青春社团、热血赛场与毕业季企划原创文具与纪念周边。</p>
+            <div class="button-row ef-actions">
+                <a class="button" th:href="@{/products}">立即选购商品</a>
+                <a class="button button-secondary" th:href="@{/topics}">探索校园文化专题 →</a>
+            </div>
         </div>
-        <form class="catalog-search" method="get" th:action="@{/products}" role="search">
+        <form class="catalog-search ef-hero-search" method="get" th:action="@{/products}" role="search">
             <label for="home-query">搜索校园文创</label>
             <div class="catalog-search-controls">
-                <input id="home-query" type="search" name="q" placeholder="输入商品名称" aria-describedby="home-query-help">
+                <input id="home-query" type="search" name="q" placeholder="输入商品名称（如：方格本、礼盒）" aria-describedby="home-query-help">
                 <button type="submit">搜索</button>
             </div>
-            <p id="home-query-help" class="field-help">最多 120 个字符</p>
+            <p id="home-query-help" class="field-help">支持名称字面匹配，最多 120 个字符</p>
         </form>
     </header>
 
-    <section class="graduation-banner" th:if="${graduationTheme != null}"
-             aria-labelledby="graduation-heading" data-graduation-section>
+    <section class="graduation-banner ef-graduation" th:if="${graduationTheme != null}"
+             aria-labelledby="graduation-heading" data-graduation-section data-ef-reveal>
         <div>
-            <p class="eyebrow">毕业专区</p>
+            <p class="eyebrow">毕业专区 · COMMENCEMENT SPECIAL</p>
             <h2 id="graduation-heading" th:text="${graduationTheme.name + '专区'}">毕业纪念专区</h2>
-            <p>毕业留言本、祝福卡片与独立成品礼盒。</p>
+            <p>毕业留言本、祝福卡片与独立成品礼盒，定格同窗岁月与校园坐标。</p>
         </div>
-        <a class="button graduation-link"
-           th:href="@{/products(categoryId=${graduationTheme.id},type='ALL',q='',sort='DEFAULT',page=1,size=6)}"
-           data-graduation-link>浏览毕业纪念</a>
+        <div class="ef-banner-actions">
+            <a class="button graduation-link"
+               th:href="@{/products(categoryId=${graduationTheme.id},type='ALL',q='',sort='DEFAULT',page=1,size=6)}"
+               data-graduation-link>浏览毕业纪念</a>
+            <a class="button button-secondary ef-banner-sublink" th:href="@{/topics}">查看礼盒拆解企划</a>
+        </div>
     </section>
 
     <section class="panel catalog-section" aria-labelledby="themes-heading">
-        <div class="section-heading">
+        <div class="section-heading ef-section-head">
             <div>
-                <h2 id="themes-heading">校园主题</h2>
+                <p class="ef-eyebrow">CAMPUS THEMES</p><h2 id="themes-heading">校园主题</h2>
                 <p class="muted" th:attr="data-theme-count=${#lists.size(themes)}">
                     共 <span th:text="${#lists.size(themes)}">0</span> 个一级主题
                 </p>
             </div>
             <a th:href="@{/products}">浏览全部商品</a>
         </div>
-        <p class="empty-state" th:if="${#lists.isEmpty(themes)}">暂无主题，可先浏览全部商品。</p>
-        <ul class="theme-list catalog-themes" th:unless="${#lists.isEmpty(themeNavigation)}">
+        <p class="empty-state ef-empty" th:if="${#lists.isEmpty(themes)}">暂无主题，可先浏览全部商品。</p>
+        <ul class="theme-list catalog-themes" th:unless="${#lists.isEmpty(themeNavigation)}" data-ef-stagger>
             <li th:each="navigation : ${themeNavigation}" th:attr="data-theme-code=${navigation.theme.code}">
                 <a class="theme-primary"
                    th:href="@{/products(categoryId=${navigation.theme.id},type='ALL',q='',sort='DEFAULT',page=1,size=6)}"
@@ -59,23 +68,23 @@
     </section>
 
     <section class="catalog-section" aria-labelledby="newest-heading" data-section="newest">
-        <div class="section-heading">
-            <div><p class="eyebrow">校园新品</p><h2 id="newest-heading">新品上架</h2></div>
+        <div class="section-heading ef-section-head">
+            <div><p class="eyebrow">校园新品</p><p class="ef-eyebrow">NEW ARRIVALS</p><h2 id="newest-heading">新品上架</h2></div>
             <a th:href="@{/products(type='ALL',sort='NEWEST',page=1,size=6)}">查看全部新品</a>
         </div>
-        <p class="empty-state" th:if="${#lists.isEmpty(newProducts)}">暂无可售商品，稍后再来看看。</p>
-        <div class="catalog-grid" th:unless="${#lists.isEmpty(newProducts)}">
+        <p class="empty-state ef-empty" th:if="${#lists.isEmpty(newProducts)}">暂无可售商品，稍后再来看看。</p>
+        <div class="catalog-grid" th:unless="${#lists.isEmpty(newProducts)}" data-ef-stagger>
             <th:block th:each="item : ${newProducts}"><th:block th:replace="~{fragments/catalog :: productCard(${item})}"></th:block></th:block>
         </div>
     </section>
 
     <section class="catalog-section" aria-labelledby="featured-heading" data-section="featured">
-        <div class="section-heading">
-            <div><p class="eyebrow">日常文创</p><h2 id="featured-heading">精选推荐</h2></div>
+        <div class="section-heading ef-section-head">
+            <div><p class="eyebrow">日常文创</p><p class="ef-eyebrow">FEATURED COLLECTION</p><h2 id="featured-heading">精选推荐</h2></div>
             <a th:href="@{/products(type='ALL',sort='DEFAULT',page=1,size=6)}">浏览全部商品</a>
         </div>
-        <p class="empty-state" th:if="${#lists.isEmpty(featuredProducts)}">暂无可售商品，可稍后再来看看。</p>
-        <div class="catalog-grid catalog-grid-featured" th:unless="${#lists.isEmpty(featuredProducts)}">
+        <p class="empty-state ef-empty" th:if="${#lists.isEmpty(featuredProducts)}">暂无可售商品，可稍后再来看看。</p>
+        <div class="catalog-grid catalog-grid-featured" th:unless="${#lists.isEmpty(featuredProducts)}" data-ef-stagger>
             <th:block th:each="item : ${featuredProducts}"><th:block th:replace="~{fragments/catalog :: productCard(${item})}"></th:block></th:block>
         </div>
     </section>

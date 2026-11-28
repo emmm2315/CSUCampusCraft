@@ -1,0 +1,114 @@
+{
+  "phase": "final2",
+  "batch": "dashboard-error",
+  "browser": "158.0.4370.33",
+  "started": "2026-11-28T10:32:52.662Z",
+  "finished": "2026-11-28T10:32:53.902Z",
+  "expected": 2,
+  "received": 2,
+  "inspection": "native same-origin responses and viewport JPEGs; private-value boxes masked during screenshot only",
+  "complete": true,
+  "rows": [
+    {
+      "side": "admin",
+      "id": "A02-error",
+      "variant": "error",
+      "status": 500,
+      "method": "GET",
+      "route": "/",
+      "verification": false,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "file": "screenshots/admin-A02-error-1366x768-light.jpg",
+      "extraScroll": null,
+      "external": [],
+      "expectedStatus": 500,
+      "trigger": "temporarily hidden catalog table in private matrix schema",
+      "actualTheme": "light",
+      "storedTheme": null,
+      "expected": "light",
+      "prefersReducedMotion": false,
+      "effectiveMotion": true,
+      "visiblePrimary": true,
+      "heading": true,
+      "overflow": 0,
+      "overflows": [],
+      "scrollers": [],
+      "narrowNavLinks": null,
+      "motionNodes": 0,
+      "bodyNodeCount": 43,
+      "privacyRects": 0,
+      "animations": 0,
+      "cls": 0,
+      "images": [],
+      "cssPerformance": [
+        {
+          "path": "/css/app.css",
+          "decodedBytes": 112614,
+          "transferredBytes": 112914
+        }
+      ],
+      "fontPerformance": [
+        {
+          "path": "/css/fonts/Saira.ttf",
+          "decodedBytes": 483700,
+          "transferredBytes": 484000
+        }
+      ]
+    },
+    {
+      "side": "admin",
+      "id": "A02-error",
+      "variant": "error",
+      "status": 500,
+      "method": "GET",
+      "route": "/",
+      "verification": false,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "screenshots/admin-A02-error-1920x1080-light.jpg",
+      "extraScroll": null,
+      "external": [],
+      "expectedStatus": 500,
+      "trigger": "temporarily hidden catalog table in private matrix schema",
+      "actualTheme": "light",
+      "storedTheme": null,
+      "expected": "light",
+      "prefersReducedMotion": false,
+      "effectiveMotion": true,
+      "visiblePrimary": true,
+      "heading": true,
+      "overflow": 0,
+      "overflows": [],
+      "scrollers": [],
+      "narrowNavLinks": null,
+      "motionNodes": 0,
+      "bodyNodeCount": 43,
+      "privacyRects": 0,
+      "animations": 0,
+      "cls": 0,
+      "images": [],
+      "cssPerformance": [
+        {
+          "path": "/css/app.css",
+          "decodedBytes": 112614,
+          "transferredBytes": 112914
+        }
+      ],
+      "fontPerformance": [
+        {
+          "path": "/css/fonts/Saira.ttf",
+          "decodedBytes": 483700,
+          "transferredBytes": 484000
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "themeChecks": [],
+  "headings": {}
+}

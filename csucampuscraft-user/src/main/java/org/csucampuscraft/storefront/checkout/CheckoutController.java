@@ -1,11 +1,13 @@
 package org.csucampuscraft.storefront.checkout;
 
 import jakarta.servlet.http.HttpServletRequest;
+import java.util.List;
 import java.util.Map;
+import org.csucampuscraft.storefront.account.AccountService;
+import org.csucampuscraft.storefront.account.UserAddress;
 import org.csucampuscraft.storefront.foundation.web.BusinessException;
 import org.csucampuscraft.storefront.order.OrderSubmissionCoordinator;
 import org.csucampuscraft.storefront.order.OrderSubmissionResult;
-import org.springframework.web.servlet.view.RedirectView;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.util.MultiValueMap;
@@ -13,23 +15,30 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.view.RedirectView;
 
 /** U06 confirmation and the real atomic order-submission boundary. */
 @Controller
 public final class CheckoutController {
     private final CheckoutService checkout;
-
     private final OrderSubmissionCoordinator submissions;
+    private final AccountService accounts;
 
-    public CheckoutController(CheckoutService checkout, OrderSubmissionCoordinator submissions) {
+    public CheckoutController(CheckoutService checkout, OrderSubmissionCoordinator submissions,
+                              AccountService accounts) {
         this.checkout = checkout;
         this.submissions = submissions;
+        this.accounts = accounts;
     }
 
     @GetMapping("/checkout")
-    public ModelAndView page(HttpServletRequest request) {
+    public ModelAndView page(@RequestParam(name = "addressId", required = false) String rawAddressId,
+                             HttpServletRequest request) {
         try {
-            return form(checkout.prepare(request), ShippingForm.empty(), Map.of());
+            CheckoutConfirmation confirmation = checkout.prepare(request);
+            List<UserAddress> addresses = accounts.listAddressesSafe(confirmation.getUserId());
+            ShippingForm initial = resolveSelectedAddress(rawAddressId, addresses);
+            return form(confirmation, initial, addresses, Map.of());
         } catch (BusinessException failure) {
             return conflict(failure);
         }
@@ -42,7 +51,8 @@ public final class CheckoutController {
             OrderSubmissionResult result = submissions.submit(request, parameters);
             if (!result.isCreated()) {
                 CheckoutService.Validation invalid = result.getValidation();
-                return form(invalid.confirmation(), invalid.form(), invalid.fieldErrors());
+                List<UserAddress> addresses = accounts.listAddressesSafe(invalid.confirmation().getUserId());
+                return form(invalid.confirmation(), invalid.form(), addresses, invalid.fieldErrors());
             }
             RedirectView redirect = new RedirectView("/orders/" + result.getOrderNo(), true);
             redirect.setStatusCode(HttpStatus.SEE_OTHER);
@@ -53,12 +63,30 @@ public final class CheckoutController {
         }
     }
 
+    private static ShippingForm resolveSelectedAddress(String rawAddressId, List<UserAddress> addresses) {
+        if (rawAddressId == null || rawAddressId.isBlank() || !rawAddressId.strip().matches("[1-9][0-9]*")) {
+            return ShippingForm.empty();
+        }
+        try {
+            long id = Long.parseLong(rawAddressId.strip());
+            for (UserAddress addr : addresses) {
+                if (addr.getId() != null && addr.getId() == id) {
+                    return new ShippingForm(addr.getReceiverName(), addr.getReceiverPhone(), addr.getReceiverAddress());
+                }
+            }
+        } catch (NumberFormatException ignored) {
+            // Fall back to empty shipping form.
+        }
+        return ShippingForm.empty();
+    }
+
     private static ModelAndView form(CheckoutConfirmation confirmation, ShippingForm form,
-                                     Map<String, String> errors) {
+                                     List<UserAddress> addresses, Map<String, String> errors) {
         ModelAndView view = new ModelAndView("checkout/index");
         view.addObject("checkout", confirmation);
         view.addObject("confirmationToken", confirmation.token());
         view.addObject("checkoutForm", form);
+        view.addObject("savedAddresses", addresses);
         view.addObject("fieldErrors", errors);
         view.addObject("errorAnchors", errors);
         if (!errors.isEmpty()) {

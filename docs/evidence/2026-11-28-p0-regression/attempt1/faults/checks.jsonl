@@ -1,0 +1,455 @@
+{"at": "2026-11-28T09:35:55.056025+00:00", "name": "exact source", "passed": true, "case": null, "segment": null, "detail": null}
+{"at": "2026-11-28T09:35:55.108296+00:00", "name": "feature branch", "passed": true, "case": null, "segment": null, "detail": null}
+{"at": "2026-11-28T09:35:55.184251+00:00", "name": "tracked worktree clean before D4 launch", "passed": true, "case": null, "segment": null, "detail": null}
+{"at": "2026-11-28T09:35:55.260974+00:00", "name": "actual tool version exit", "passed": true, "case": null, "segment": null, "detail": null}
+{"at": "2026-11-28T09:35:55.943396+00:00", "name": "actual tool version exit", "passed": true, "case": null, "segment": null, "detail": null}
+{"at": "2026-11-28T09:35:55.993222+00:00", "name": "actual tool version exit", "passed": true, "case": null, "segment": null, "detail": null}
+{"at": "2026-11-28T09:35:55.993618+00:00", "name": "actual JDK21/Maven3.9.16", "passed": true, "case": null, "segment": null, "detail": null}
+{"at": "2026-11-28T09:35:56.054330+00:00", "name": "new clean Wrapper verify user", "passed": true, "case": null, "segment": null, "detail": null}
+{"at": "2026-11-28T09:35:56.075347+00:00", "name": "new clean Wrapper verify admin", "passed": true, "case": null, "segment": null, "detail": null}
+{"at": "2026-11-28T09:36:00.115415+00:00", "name": "private MySQL initialize", "passed": true, "case": null, "segment": null, "detail": null}
+{"at": "2026-11-28T09:36:01.206206+00:00", "name": "private MySQL identity", "passed": true, "case": null, "segment": null, "detail": null}
+{"at": "2026-11-28T09:36:02.083364+00:00", "name": "fresh SQL02 demo 10 table seed counts", "passed": true, "case": null, "segment": null, "detail": {"order": ["store_user", "category", "product", "product_image", "cart_item", "sales_order", "sales_order_item", "user_address", "product_favorite", "product_review"], "counts": [4, 15, 60, 100, 10, 10, 20, 4, 5, 4]}}
+{"at": "2026-11-28T09:36:02.158145+00:00", "name": "42 enforced CHECK definitions", "passed": true, "case": null, "segment": null, "detail": null}
+{"at": "2026-11-28T09:36:02.224138+00:00", "name": "C/D own isolated MySQL UUID and port", "passed": true, "case": null, "segment": null, "detail": null}
+{"at": "2026-11-28T09:36:02.567216+00:00", "name": "C/D own isolated MySQL UUID and port", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:07.594422+00:00", "name": "created listener owner u", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:12.538705+00:00", "name": "created listener owner a", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:12.719855+00:00", "name": "raw response no credential/hash 1", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:12.720285+00:00", "name": "no URL session tracking 1", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:12.860062+00:00", "name": "/login?returnUrl=%2F ten-table zero write", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 1}}
+{"at": "2026-11-28T09:36:12.860391+00:00", "name": "GET /login?returnUrl=%2F", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 1, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:13.324529+00:00", "name": "raw response no credential/hash 2", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:13.324881+00:00", "name": "no URL session tracking 2", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:13.462275+00:00", "name": "/login ten-table zero write", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 2}}
+{"at": "2026-11-28T09:36:13.462636+00:00", "name": "POST /login", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 2, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:13.463074+00:00", "name": "login changes session ID without exposing it", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:13.762582+00:00", "name": "raw response no credential/hash 3", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:13.762988+00:00", "name": "no URL session tracking 3", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:13.882629+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 3}}
+{"at": "2026-11-28T09:36:13.882992+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 3, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:14.032083+00:00", "name": "raw response no credential/hash 4", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:14.032536+00:00", "name": "no URL session tracking 4", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:14.136226+00:00", "name": "POST /cart/items/1/remove", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 4, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:14.331862+00:00", "name": "raw response no credential/hash 5", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:14.332288+00:00", "name": "no URL session tracking 5", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:14.435591+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 5}}
+{"at": "2026-11-28T09:36:14.435924+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 5, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:14.591933+00:00", "name": "raw response no credential/hash 6", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:14.592449+00:00", "name": "no URL session tracking 6", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:14.697741+00:00", "name": "POST /cart/items/2/remove", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 6, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:14.855198+00:00", "name": "raw response no credential/hash 7", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:14.855705+00:00", "name": "no URL session tracking 7", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:14.987346+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 7}}
+{"at": "2026-11-28T09:36:14.987776+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 7, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:15.133900+00:00", "name": "raw response no credential/hash 8", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:15.134269+00:00", "name": "no URL session tracking 8", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:15.250912+00:00", "name": "POST /cart/items/3/remove", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 8, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:15.414011+00:00", "name": "raw response no credential/hash 9", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:15.414427+00:00", "name": "no URL session tracking 9", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:15.516880+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 9}}
+{"at": "2026-11-28T09:36:15.517198+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 9, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:15.664098+00:00", "name": "raw response no credential/hash 10", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:15.664569+00:00", "name": "no URL session tracking 10", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:15.828518+00:00", "name": "POST /cart/items/4/remove", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 10, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:15.957781+00:00", "name": "raw response no credential/hash 11", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:15.958244+00:00", "name": "no URL session tracking 11", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:16.075087+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 11}}
+{"at": "2026-11-28T09:36:16.075444+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 11, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:16.242146+00:00", "name": "raw response no credential/hash 12", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:16.242615+00:00", "name": "no URL session tracking 12", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:16.359922+00:00", "name": "POST /cart/items/5/remove", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 12, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:16.549184+00:00", "name": "raw response no credential/hash 13", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:16.549658+00:00", "name": "no URL session tracking 13", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:16.699610+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 13}}
+{"at": "2026-11-28T09:36:16.700373+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 13, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:16.907922+00:00", "name": "raw response no credential/hash 14", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:16.908523+00:00", "name": "no URL session tracking 14", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:17.078549+00:00", "name": "POST /cart/items/6/remove", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 14, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:17.244613+00:00", "name": "raw response no credential/hash 15", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:17.245027+00:00", "name": "no URL session tracking 15", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:17.384948+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 15}}
+{"at": "2026-11-28T09:36:17.385398+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 15, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:17.557174+00:00", "name": "raw response no credential/hash 16", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:17.557672+00:00", "name": "no URL session tracking 16", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:17.688110+00:00", "name": "POST /cart/items", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 16, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:17.844809+00:00", "name": "raw response no credential/hash 17", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:17.845261+00:00", "name": "no URL session tracking 17", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:17.953926+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 17}}
+{"at": "2026-11-28T09:36:17.954495+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 17, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:18.132919+00:00", "name": "raw response no credential/hash 18", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:18.133368+00:00", "name": "no URL session tracking 18", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:18.250845+00:00", "name": "POST /cart/items", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 18, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:18.450999+00:00", "name": "raw response no credential/hash 19", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:18.451812+00:00", "name": "no URL session tracking 19", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:18.588514+00:00", "name": "/checkout ten-table zero write", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 19}}
+{"at": "2026-11-28T09:36:18.588882+00:00", "name": "GET /checkout", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 19, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:18.654917+00:00", "name": "C/D own isolated MySQL UUID and port", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:18.791626+00:00", "name": "D1 isolated conditional trigger created", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:19.352608+00:00", "name": "raw response no credential/hash 20", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:19.353228+00:00", "name": "no URL session tracking 20", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:19.511656+00:00", "name": "/orders ten-table zero write", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 20}}
+{"at": "2026-11-28T09:36:19.512138+00:00", "name": "POST /orders", "passed": true, "case": "TST-16", "segment": "D1", "detail": {"http": 20, "expected": 500, "observed": 500}}
+{"at": "2026-11-28T09:36:19.513267+00:00", "name": "D1 technical fault details hidden from page", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:19.669663+00:00", "name": "D1 complete ten-table rollback", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:19.737067+00:00", "name": "D1 actual database SIGNAL1644 observed", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:19.808921+00:00", "name": "D1 master insert actually executed before fault", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:19.953711+00:00", "name": "D1 trigger removed with no residue", "passed": true, "case": "TST-16", "segment": "D1", "detail": null}
+{"at": "2026-11-28T09:36:20.023253+00:00", "name": "C/D own isolated MySQL UUID and port", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:26.758302+00:00", "name": "created listener owner u", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:31.872334+00:00", "name": "created listener owner a", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:32.091197+00:00", "name": "raw response no credential/hash 21", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:32.091613+00:00", "name": "no URL session tracking 21", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:32.217566+00:00", "name": "/login?returnUrl=%2F ten-table zero write", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 21}}
+{"at": "2026-11-28T09:36:32.218042+00:00", "name": "GET /login?returnUrl=%2F", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 21, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:32.651144+00:00", "name": "raw response no credential/hash 22", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:32.651599+00:00", "name": "no URL session tracking 22", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:32.765536+00:00", "name": "/login ten-table zero write", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 22}}
+{"at": "2026-11-28T09:36:32.765854+00:00", "name": "POST /login", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 22, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:32.766202+00:00", "name": "login changes session ID without exposing it", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:33.129170+00:00", "name": "raw response no credential/hash 23", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:33.129742+00:00", "name": "no URL session tracking 23", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:33.271527+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 23}}
+{"at": "2026-11-28T09:36:33.271838+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 23, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:33.425095+00:00", "name": "raw response no credential/hash 24", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:33.425532+00:00", "name": "no URL session tracking 24", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:33.542223+00:00", "name": "POST /cart/items/1/remove", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 24, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:33.689519+00:00", "name": "raw response no credential/hash 25", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:33.690158+00:00", "name": "no URL session tracking 25", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:33.821507+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 25}}
+{"at": "2026-11-28T09:36:33.821912+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 25, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:33.967553+00:00", "name": "raw response no credential/hash 26", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:33.967949+00:00", "name": "no URL session tracking 26", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:34.075109+00:00", "name": "POST /cart/items/2/remove", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 26, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:34.207229+00:00", "name": "raw response no credential/hash 27", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:34.207616+00:00", "name": "no URL session tracking 27", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:34.311040+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 27}}
+{"at": "2026-11-28T09:36:34.311376+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 27, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:34.486894+00:00", "name": "raw response no credential/hash 28", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:34.487367+00:00", "name": "no URL session tracking 28", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:34.616557+00:00", "name": "POST /cart/items/3/remove", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 28, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:34.747890+00:00", "name": "raw response no credential/hash 29", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:34.748293+00:00", "name": "no URL session tracking 29", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:34.864362+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 29}}
+{"at": "2026-11-28T09:36:34.864803+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 29, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:35.007846+00:00", "name": "raw response no credential/hash 30", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:35.008303+00:00", "name": "no URL session tracking 30", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:35.117452+00:00", "name": "POST /cart/items/4/remove", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 30, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:35.248705+00:00", "name": "raw response no credential/hash 31", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:35.249105+00:00", "name": "no URL session tracking 31", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:35.391064+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 31}}
+{"at": "2026-11-28T09:36:35.391405+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 31, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:35.568439+00:00", "name": "raw response no credential/hash 32", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:35.568899+00:00", "name": "no URL session tracking 32", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:35.678551+00:00", "name": "POST /cart/items/5/remove", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 32, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:35.816367+00:00", "name": "raw response no credential/hash 33", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:35.817314+00:00", "name": "no URL session tracking 33", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:35.927025+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 33}}
+{"at": "2026-11-28T09:36:35.927527+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 33, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:36.059428+00:00", "name": "raw response no credential/hash 34", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:36.059844+00:00", "name": "no URL session tracking 34", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:36.163919+00:00", "name": "POST /cart/items/6/remove", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 34, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:36.269946+00:00", "name": "raw response no credential/hash 35", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:36.270313+00:00", "name": "no URL session tracking 35", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:36.392404+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 35}}
+{"at": "2026-11-28T09:36:36.392786+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 35, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:36.572889+00:00", "name": "raw response no credential/hash 36", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:36.573292+00:00", "name": "no URL session tracking 36", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:36.690540+00:00", "name": "POST /cart/items", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 36, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:36.835180+00:00", "name": "raw response no credential/hash 37", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:36.835595+00:00", "name": "no URL session tracking 37", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:36.953348+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 37}}
+{"at": "2026-11-28T09:36:36.954294+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 37, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:37.137604+00:00", "name": "raw response no credential/hash 38", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:37.138021+00:00", "name": "no URL session tracking 38", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:37.234718+00:00", "name": "POST /cart/items", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 38, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:37.355392+00:00", "name": "raw response no credential/hash 39", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:37.355761+00:00", "name": "no URL session tracking 39", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:37.481796+00:00", "name": "/checkout ten-table zero write", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 39}}
+{"at": "2026-11-28T09:36:37.482158+00:00", "name": "GET /checkout", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 39, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:37.531936+00:00", "name": "C/D own isolated MySQL UUID and port", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:37.835807+00:00", "name": "D2 isolated conditional trigger created", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:38.269179+00:00", "name": "raw response no credential/hash 40", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:38.269606+00:00", "name": "no URL session tracking 40", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:38.387588+00:00", "name": "/orders ten-table zero write", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 40}}
+{"at": "2026-11-28T09:36:38.387905+00:00", "name": "POST /orders", "passed": true, "case": "TST-16", "segment": "D2", "detail": {"http": 40, "expected": 500, "observed": 500}}
+{"at": "2026-11-28T09:36:38.388602+00:00", "name": "D2 technical fault details hidden from page", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:38.489611+00:00", "name": "D2 complete ten-table rollback", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:38.541926+00:00", "name": "D2 actual database SIGNAL1644 observed", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:38.594887+00:00", "name": "D2 master insert actually executed before fault", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:38.595366+00:00", "name": "D2 two immutable line inserts executed before fault", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:38.595918+00:00", "name": "D2 first product deduction executed before second failure", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:38.696739+00:00", "name": "D2 trigger removed with no residue", "passed": true, "case": "TST-16", "segment": "D2", "detail": null}
+{"at": "2026-11-28T09:36:38.743940+00:00", "name": "C/D own isolated MySQL UUID and port", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:45.126824+00:00", "name": "created listener owner u", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:50.453019+00:00", "name": "created listener owner a", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:50.660074+00:00", "name": "raw response no credential/hash 41", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:50.660618+00:00", "name": "no URL session tracking 41", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:50.793085+00:00", "name": "/login?returnUrl=%2F ten-table zero write", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 41}}
+{"at": "2026-11-28T09:36:50.793427+00:00", "name": "GET /login?returnUrl=%2F", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 41, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:51.227854+00:00", "name": "raw response no credential/hash 42", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:51.228234+00:00", "name": "no URL session tracking 42", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:51.356910+00:00", "name": "/login ten-table zero write", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 42}}
+{"at": "2026-11-28T09:36:51.357279+00:00", "name": "POST /login", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 42, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:51.357604+00:00", "name": "login changes session ID without exposing it", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:51.717957+00:00", "name": "raw response no credential/hash 43", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:51.718367+00:00", "name": "no URL session tracking 43", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:51.856113+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 43}}
+{"at": "2026-11-28T09:36:51.856498+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 43, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:52.007835+00:00", "name": "raw response no credential/hash 44", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:52.008309+00:00", "name": "no URL session tracking 44", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:52.138391+00:00", "name": "POST /cart/items/1/remove", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 44, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:52.260330+00:00", "name": "raw response no credential/hash 45", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:52.260724+00:00", "name": "no URL session tracking 45", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:52.368991+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 45}}
+{"at": "2026-11-28T09:36:52.369365+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 45, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:52.525645+00:00", "name": "raw response no credential/hash 46", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:52.526016+00:00", "name": "no URL session tracking 46", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:52.647129+00:00", "name": "POST /cart/items/2/remove", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 46, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:52.776928+00:00", "name": "raw response no credential/hash 47", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:52.777365+00:00", "name": "no URL session tracking 47", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:52.873698+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 47}}
+{"at": "2026-11-28T09:36:52.874044+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 47, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:53.013661+00:00", "name": "raw response no credential/hash 48", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:53.014250+00:00", "name": "no URL session tracking 48", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:53.110447+00:00", "name": "POST /cart/items/3/remove", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 48, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:53.233701+00:00", "name": "raw response no credential/hash 49", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:53.234134+00:00", "name": "no URL session tracking 49", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:53.359937+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 49}}
+{"at": "2026-11-28T09:36:53.360272+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 49, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:53.491620+00:00", "name": "raw response no credential/hash 50", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:53.491995+00:00", "name": "no URL session tracking 50", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:53.623592+00:00", "name": "POST /cart/items/4/remove", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 50, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:53.770348+00:00", "name": "raw response no credential/hash 51", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:53.770738+00:00", "name": "no URL session tracking 51", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:53.877170+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 51}}
+{"at": "2026-11-28T09:36:53.877499+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 51, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:54.050596+00:00", "name": "raw response no credential/hash 52", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:54.050982+00:00", "name": "no URL session tracking 52", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:54.168266+00:00", "name": "POST /cart/items/5/remove", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 52, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:54.277329+00:00", "name": "raw response no credential/hash 53", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:54.277718+00:00", "name": "no URL session tracking 53", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:54.372840+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 53}}
+{"at": "2026-11-28T09:36:54.373244+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 53, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:54.510698+00:00", "name": "raw response no credential/hash 54", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:54.511149+00:00", "name": "no URL session tracking 54", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:54.603618+00:00", "name": "POST /cart/items/6/remove", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 54, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:54.707468+00:00", "name": "raw response no credential/hash 55", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:54.707903+00:00", "name": "no URL session tracking 55", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:54.850605+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 55}}
+{"at": "2026-11-28T09:36:54.851006+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 55, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:55.051017+00:00", "name": "raw response no credential/hash 56", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:55.051624+00:00", "name": "no URL session tracking 56", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:55.164933+00:00", "name": "POST /cart/items", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 56, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:55.292065+00:00", "name": "raw response no credential/hash 57", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:55.292498+00:00", "name": "no URL session tracking 57", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:55.411290+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 57}}
+{"at": "2026-11-28T09:36:55.411635+00:00", "name": "GET /cart", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 57, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:55.578810+00:00", "name": "raw response no credential/hash 58", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:55.579279+00:00", "name": "no URL session tracking 58", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:55.711289+00:00", "name": "POST /cart/items", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 58, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:36:55.865602+00:00", "name": "raw response no credential/hash 59", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:55.866051+00:00", "name": "no URL session tracking 59", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:55.981134+00:00", "name": "/checkout ten-table zero write", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 59}}
+{"at": "2026-11-28T09:36:55.981611+00:00", "name": "GET /checkout", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 59, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:36:56.085270+00:00", "name": "C/D own isolated MySQL UUID and port", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:56.332610+00:00", "name": "D3 isolated conditional trigger created", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:56.758249+00:00", "name": "raw response no credential/hash 60", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:56.758764+00:00", "name": "no URL session tracking 60", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:56.857667+00:00", "name": "/orders ten-table zero write", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 60}}
+{"at": "2026-11-28T09:36:56.858062+00:00", "name": "POST /orders", "passed": true, "case": "TST-16", "segment": "D3", "detail": {"http": 60, "expected": 500, "observed": 500}}
+{"at": "2026-11-28T09:36:56.859974+00:00", "name": "D3 technical fault details hidden from page", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:56.975597+00:00", "name": "D3 complete ten-table rollback", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:57.033438+00:00", "name": "D3 actual database SIGNAL1644 observed", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:57.090821+00:00", "name": "D3 master insert actually executed before fault", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:57.091191+00:00", "name": "D3 two immutable line inserts executed before fault", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:57.091600+00:00", "name": "D3 both product deductions executed before cart failure", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:57.092084+00:00", "name": "D3 first cart delete executed before second failure", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:57.201123+00:00", "name": "D3 trigger removed with no residue", "passed": true, "case": "TST-16", "segment": "D3", "detail": null}
+{"at": "2026-11-28T09:36:57.262885+00:00", "name": "C/D own isolated MySQL UUID and port", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:04.072647+00:00", "name": "created listener owner u", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:10.481042+00:00", "name": "created listener owner a", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:10.694124+00:00", "name": "raw response no credential/hash 61", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:10.694513+00:00", "name": "no URL session tracking 61", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:10.818822+00:00", "name": "/login?returnUrl=%2F ten-table zero write", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 61}}
+{"at": "2026-11-28T09:37:10.819243+00:00", "name": "GET /login?returnUrl=%2F", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 61, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:11.280143+00:00", "name": "raw response no credential/hash 62", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:11.280635+00:00", "name": "no URL session tracking 62", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:11.403389+00:00", "name": "/login ten-table zero write", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 62}}
+{"at": "2026-11-28T09:37:11.403822+00:00", "name": "POST /login", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 62, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:11.404175+00:00", "name": "login changes session ID without exposing it", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:11.656034+00:00", "name": "raw response no credential/hash 63", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:11.656639+00:00", "name": "no URL session tracking 63", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:11.773245+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 63}}
+{"at": "2026-11-28T09:37:11.773691+00:00", "name": "GET /cart", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 63, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:11.937087+00:00", "name": "raw response no credential/hash 64", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:11.937468+00:00", "name": "no URL session tracking 64", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:12.043914+00:00", "name": "POST /cart/items/1/remove", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 64, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:12.204773+00:00", "name": "raw response no credential/hash 65", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:12.205315+00:00", "name": "no URL session tracking 65", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:12.315030+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 65}}
+{"at": "2026-11-28T09:37:12.315454+00:00", "name": "GET /cart", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 65, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:12.470916+00:00", "name": "raw response no credential/hash 66", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:12.471336+00:00", "name": "no URL session tracking 66", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:12.621519+00:00", "name": "POST /cart/items/2/remove", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 66, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:12.755735+00:00", "name": "raw response no credential/hash 67", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:12.756160+00:00", "name": "no URL session tracking 67", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:12.870055+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 67}}
+{"at": "2026-11-28T09:37:12.870452+00:00", "name": "GET /cart", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 67, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:13.014837+00:00", "name": "raw response no credential/hash 68", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:13.015361+00:00", "name": "no URL session tracking 68", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:13.144154+00:00", "name": "POST /cart/items/3/remove", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 68, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:13.289334+00:00", "name": "raw response no credential/hash 69", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:13.289749+00:00", "name": "no URL session tracking 69", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:13.400474+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 69}}
+{"at": "2026-11-28T09:37:13.400980+00:00", "name": "GET /cart", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 69, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:13.532089+00:00", "name": "raw response no credential/hash 70", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:13.532604+00:00", "name": "no URL session tracking 70", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:13.636985+00:00", "name": "POST /cart/items/4/remove", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 70, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:13.742619+00:00", "name": "raw response no credential/hash 71", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:13.743014+00:00", "name": "no URL session tracking 71", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:13.864772+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 71}}
+{"at": "2026-11-28T09:37:13.865282+00:00", "name": "GET /cart", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 71, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:14.022632+00:00", "name": "raw response no credential/hash 72", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:14.023020+00:00", "name": "no URL session tracking 72", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:14.138062+00:00", "name": "POST /cart/items/5/remove", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 72, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:14.314939+00:00", "name": "raw response no credential/hash 73", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:14.315351+00:00", "name": "no URL session tracking 73", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:14.439030+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 73}}
+{"at": "2026-11-28T09:37:14.439469+00:00", "name": "GET /cart", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 73, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:14.594572+00:00", "name": "raw response no credential/hash 74", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:14.595156+00:00", "name": "no URL session tracking 74", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:14.729136+00:00", "name": "POST /cart/items/6/remove", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 74, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:14.887769+00:00", "name": "raw response no credential/hash 75", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:14.888154+00:00", "name": "no URL session tracking 75", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:14.995726+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 75}}
+{"at": "2026-11-28T09:37:14.996056+00:00", "name": "GET /cart", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 75, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:15.156867+00:00", "name": "raw response no credential/hash 76", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:15.157447+00:00", "name": "no URL session tracking 76", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:15.255050+00:00", "name": "POST /cart/items", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 76, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:15.429426+00:00", "name": "raw response no credential/hash 77", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:15.429873+00:00", "name": "no URL session tracking 77", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:15.539025+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 77}}
+{"at": "2026-11-28T09:37:15.539381+00:00", "name": "GET /cart", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 77, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:15.691875+00:00", "name": "raw response no credential/hash 78", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:15.692366+00:00", "name": "no URL session tracking 78", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:15.794160+00:00", "name": "POST /cart/items", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 78, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:15.953846+00:00", "name": "raw response no credential/hash 79", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:15.954398+00:00", "name": "no URL session tracking 79", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:16.081180+00:00", "name": "/checkout ten-table zero write", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 79}}
+{"at": "2026-11-28T09:37:16.081592+00:00", "name": "GET /checkout", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 79, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:16.081985+00:00", "name": "fresh confirmation is 85", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:16.220575+00:00", "name": "raw response no credential/hash 80", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:16.221119+00:00", "name": "no URL session tracking 80", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:16.342676+00:00", "name": "POST /orders", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 80, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:16.418115+00:00", "name": "fresh order amount85", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:16.520621+00:00", "name": "C/D own isolated MySQL UUID and port", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:16.641307+00:00", "name": "D4 isolated conditional trigger created", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:16.997525+00:00", "name": "raw response no credential/hash 81", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:16.997975+00:00", "name": "no URL session tracking 81", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:17.133111+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 81}}
+{"at": "2026-11-28T09:37:17.133547+00:00", "name": "GET /cart", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 81, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:17.445928+00:00", "name": "raw response no credential/hash 82", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:17.446457+00:00", "name": "no URL session tracking 82", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:17.582263+00:00", "name": "/orders/CSU-8ece477673c60da546c90a9cd8346cad/cancel ten-table zero write", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 82}}
+{"at": "2026-11-28T09:37:17.582626+00:00", "name": "POST /orders/CSU-8ece477673c60da546c90a9cd8346cad/cancel", "passed": true, "case": "TST-23", "segment": "D4", "detail": {"http": 82, "expected": 500, "observed": 500}}
+{"at": "2026-11-28T09:37:17.583344+00:00", "name": "D4 technical fault details hidden from page", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:17.699622+00:00", "name": "D4 complete ten-table rollback", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:17.776618+00:00", "name": "D4 actual database SIGNAL1644 observed", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:17.852377+00:00", "name": "D4 first product refund executed before second failure", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:17.922306+00:00", "name": "D4 pending state and payment/cancel times remain empty", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:18.044298+00:00", "name": "D4 trigger removed with no residue", "passed": true, "case": "TST-23", "segment": "D4", "detail": null}
+{"at": "2026-11-28T09:37:18.123582+00:00", "name": "C/D own isolated MySQL UUID and port", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:26.510279+00:00", "name": "created listener owner u", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:33.519845+00:00", "name": "created listener owner a", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:33.717059+00:00", "name": "raw response no credential/hash 83", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:33.717496+00:00", "name": "no URL session tracking 83", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:33.844687+00:00", "name": "/login?returnUrl=%2F ten-table zero write", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 83}}
+{"at": "2026-11-28T09:37:33.845010+00:00", "name": "GET /login?returnUrl=%2F", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 83, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:34.287224+00:00", "name": "raw response no credential/hash 84", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:34.287649+00:00", "name": "no URL session tracking 84", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:34.395637+00:00", "name": "/login ten-table zero write", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 84}}
+{"at": "2026-11-28T09:37:34.396040+00:00", "name": "POST /login", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 84, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:34.396460+00:00", "name": "login changes session ID without exposing it", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:34.663094+00:00", "name": "raw response no credential/hash 85", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:34.663506+00:00", "name": "no URL session tracking 85", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:34.786845+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 85}}
+{"at": "2026-11-28T09:37:34.787200+00:00", "name": "GET /cart", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 85, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:34.933872+00:00", "name": "raw response no credential/hash 86", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:34.934316+00:00", "name": "no URL session tracking 86", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:35.064621+00:00", "name": "POST /cart/items/1/remove", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 86, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:35.229353+00:00", "name": "raw response no credential/hash 87", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:35.229827+00:00", "name": "no URL session tracking 87", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:35.361370+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 87}}
+{"at": "2026-11-28T09:37:35.361766+00:00", "name": "GET /cart", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 87, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:35.520733+00:00", "name": "raw response no credential/hash 88", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:35.521211+00:00", "name": "no URL session tracking 88", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:35.652148+00:00", "name": "POST /cart/items/2/remove", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 88, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:35.803518+00:00", "name": "raw response no credential/hash 89", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:35.803926+00:00", "name": "no URL session tracking 89", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:35.919217+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 89}}
+{"at": "2026-11-28T09:37:35.919561+00:00", "name": "GET /cart", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 89, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:36.040465+00:00", "name": "raw response no credential/hash 90", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:36.040883+00:00", "name": "no URL session tracking 90", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:36.168219+00:00", "name": "POST /cart/items/3/remove", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 90, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:36.309177+00:00", "name": "raw response no credential/hash 91", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:36.309590+00:00", "name": "no URL session tracking 91", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:36.426067+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 91}}
+{"at": "2026-11-28T09:37:36.426495+00:00", "name": "GET /cart", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 91, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:36.624503+00:00", "name": "raw response no credential/hash 92", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:36.624955+00:00", "name": "no URL session tracking 92", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:36.766749+00:00", "name": "POST /cart/items/4/remove", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 92, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:36.911610+00:00", "name": "raw response no credential/hash 93", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:36.912182+00:00", "name": "no URL session tracking 93", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:37.027634+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 93}}
+{"at": "2026-11-28T09:37:37.028094+00:00", "name": "GET /cart", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 93, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:37.193351+00:00", "name": "raw response no credential/hash 94", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:37.193858+00:00", "name": "no URL session tracking 94", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:37.324568+00:00", "name": "POST /cart/items/5/remove", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 94, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:37.473100+00:00", "name": "raw response no credential/hash 95", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:37.473550+00:00", "name": "no URL session tracking 95", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:37.598528+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 95}}
+{"at": "2026-11-28T09:37:37.599018+00:00", "name": "GET /cart", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 95, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:38.022552+00:00", "name": "raw response no credential/hash 96", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:38.023024+00:00", "name": "no URL session tracking 96", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:38.164101+00:00", "name": "POST /cart/items/6/remove", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 96, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:38.337218+00:00", "name": "raw response no credential/hash 97", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:38.338298+00:00", "name": "no URL session tracking 97", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:38.491836+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 97}}
+{"at": "2026-11-28T09:37:38.492194+00:00", "name": "GET /cart", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 97, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:38.682972+00:00", "name": "raw response no credential/hash 98", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:38.683420+00:00", "name": "no URL session tracking 98", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:38.816689+00:00", "name": "POST /cart/items", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 98, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:38.999292+00:00", "name": "raw response no credential/hash 99", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:38.999801+00:00", "name": "no URL session tracking 99", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:39.142957+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 99}}
+{"at": "2026-11-28T09:37:39.143336+00:00", "name": "GET /cart", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 99, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:39.294707+00:00", "name": "raw response no credential/hash 100", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:39.295105+00:00", "name": "no URL session tracking 100", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:39.410205+00:00", "name": "POST /cart/items", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 100, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:39.567056+00:00", "name": "raw response no credential/hash 101", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:39.567581+00:00", "name": "no URL session tracking 101", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:39.685020+00:00", "name": "/checkout ten-table zero write", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 101}}
+{"at": "2026-11-28T09:37:39.685407+00:00", "name": "GET /checkout", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 101, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:39.685816+00:00", "name": "fresh confirmation is 85", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:39.831289+00:00", "name": "raw response no credential/hash 102", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:39.831702+00:00", "name": "no URL session tracking 102", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:39.934026+00:00", "name": "POST /orders", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 102, "expected": 303, "observed": 303}}
+{"at": "2026-11-28T09:37:39.996668+00:00", "name": "fresh order amount85", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:40.045640+00:00", "name": "C/D own isolated MySQL UUID and port", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:40.178561+00:00", "name": "D5 isolated conditional trigger created", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:40.563622+00:00", "name": "raw response no credential/hash 103", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:40.564037+00:00", "name": "no URL session tracking 103", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:40.687437+00:00", "name": "/cart ten-table zero write", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 103}}
+{"at": "2026-11-28T09:37:40.687827+00:00", "name": "GET /cart", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 103, "expected": 200, "observed": 200}}
+{"at": "2026-11-28T09:37:40.946158+00:00", "name": "raw response no credential/hash 104", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:40.946766+00:00", "name": "no URL session tracking 104", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:41.076036+00:00", "name": "/orders/CSU-2bf355089efdda495b86abd0ea8bb3aa/payment ten-table zero write", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 104}}
+{"at": "2026-11-28T09:37:41.076478+00:00", "name": "POST /orders/CSU-2bf355089efdda495b86abd0ea8bb3aa/payment", "passed": true, "case": "TST-20", "segment": "D5", "detail": {"http": 104, "expected": 500, "observed": 500}}
+{"at": "2026-11-28T09:37:41.077343+00:00", "name": "D5 technical fault details hidden from page", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:41.198710+00:00", "name": "D5 complete ten-table rollback", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:41.255734+00:00", "name": "D5 actual database SIGNAL1644 observed", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:41.396067+00:00", "name": "D5 pending state and payment/cancel times remain empty", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:41.555634+00:00", "name": "D5 trigger removed with no residue", "passed": true, "case": "TST-20", "segment": "D5", "detail": null}
+{"at": "2026-11-28T09:37:41.809895+00:00", "name": "all D cases preserve original main schema", "passed": true, "case": null, "segment": null, "detail": null}
+{"at": "2026-11-28T09:37:41.810332+00:00", "name": "all fresh scenarios in selected D4 group passed", "passed": true, "case": null, "segment": null, "detail": null}

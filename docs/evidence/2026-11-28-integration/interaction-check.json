@@ -1,0 +1,80 @@
+{
+  "testedSha": "853f663b728c6fb683ce6646e0b82c53a7e0cfc9",
+  "scope": "Local intercepted HTML fixture in headless Edge, using unchanged integrated app.js, theme.js and motion.js scripts. No business server, database, external requests or credential submissions.",
+  "checks": [
+    {
+      "name": "user: prepaint calm",
+      "pass": true
+    },
+    {
+      "name": "user: login chip fills username and focuses empty password",
+      "pass": true
+    },
+    {
+      "name": "address label chip sets label and focuses receiverName",
+      "pass": true
+    },
+    {
+      "name": "saved address chip delegated click fills all three fields without navigation",
+      "pass": true
+    },
+    {
+      "name": "gallery thumbnail click switches image and alt as one selection",
+      "pass": true
+    },
+    {
+      "name": "gallery keyboard Enter selects thumbnail",
+      "pass": true
+    },
+    {
+      "name": "user: original runTheme dark state/storage/aria",
+      "pass": true
+    },
+    {
+      "name": "user: localStorage dark restored before reload content",
+      "pass": true
+    },
+    {
+      "name": "user: hook failure uses original light theme",
+      "pass": true
+    },
+    {
+      "name": "user: no uncaught browser errors",
+      "pass": true
+    },
+    {
+      "name": "admin: prepaint calm",
+      "pass": true
+    },
+    {
+      "name": "admin: login chip fills username and focuses empty password",
+      "pass": true
+    },
+    {
+      "name": "admin: original runTheme dark state/storage/aria",
+      "pass": true
+    },
+    {
+      "name": "admin: localStorage dark restored before reload content",
+      "pass": true
+    },
+    {
+      "name": "admin: hook failure uses original light theme",
+      "pass": true
+    },
+    {
+      "name": "admin: no uncaught browser errors",
+      "pass": true
+    }
+  ],
+  "inputs": {
+    "csucampuscraft-user/src/main/resources/static/js/app.js": "a339fe54c6a2d72e212727fa7aaa086e69263242b619bf9250b1cb47ff22ed53",
+    "csucampuscraft-user/src/main/resources/static/js/theme.js": "48b0853a8e637c63a81b2ac5da7f0d105dd16cb4ad163583d23e77e4f4678c62",
+    "csucampuscraft-user/src/main/resources/static/js/motion.js": "652cc893606930774b76629d3687c9c49cd9ab261cb63a33752edb4135a8d152",
+    "csucampuscraft-admin/src/main/resources/static/js/app.js": "a339fe54c6a2d72e212727fa7aaa086e69263242b619bf9250b1cb47ff22ed53",
+    "csucampuscraft-admin/src/main/resources/static/js/theme.js": "48b0853a8e637c63a81b2ac5da7f0d105dd16cb4ad163583d23e77e4f4678c62",
+    "csucampuscraft-admin/src/main/resources/static/js/motion.js": "652cc893606930774b76629d3687c9c49cd9ab261cb63a33752edb4135a8d152"
+  },
+  "browser": "158.0.4370.33",
+  "overall": "PASS"
+}

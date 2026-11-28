@@ -1,0 +1,43 @@
+{
+  "baseGitSha": "9344c9f3b4195846ab0f0b05410b3901b13cee65",
+  "changedSourceSha256": {},
+  "jarsSha256": {
+    "user": "5ada66bc42842090ac45ce6e3dcebe1ab428c51c23b7322911189adf8cda4ed1",
+    "admin": "408afb8a1395112fe5ebc06fa7825d38c0b3204d8d2ef5de5380a9573ffd848e"
+  },
+  "schemaSQLSha256": "f559da473d0ccd297351a8e2756b228bae887dfed7df612c4e745d84da820114",
+  "database": {
+    "uuid": "c9f87fdd-eb0f-11f1-8d26-005056c00001",
+    "version": "8.4.9",
+    "privateDataDir": "C:\\Users\\Starmetor\\.codex\\visualizations\\2026\\11\\10\\01a1c2de-c7a6-7290-8ee3-510d0f746abe\\d4-20261128\\runtime\\edge\\datadir"
+  },
+  "ports": {
+    "database": 55785,
+    "edge-user": 53991,
+    "edge-admin": 53993
+  },
+  "pids": {
+    "mysql": 67200,
+    "edge-user": 86804,
+    "edge-admin": 84112
+  },
+  "seedCountByTable": {
+    "store_user": 4,
+    "category": 15,
+    "product": 60,
+    "product_image": 100,
+    "cart_item": 10,
+    "sales_order": 10,
+    "sales_order_item": 20,
+    "user_address": 4,
+    "product_favorite": 5,
+    "product_review": 4
+  },
+  "enforcedChecksExpected": 42,
+  "tools": {
+    "mavenWrapper": "3.9.16",
+    "jdk": "21.0.12.1"
+  },
+  "builtAtAndFixtureStarted": "2026-11-28T17:40:55.223+08:00",
+  "sqlSessionZone": "UTC"
+}

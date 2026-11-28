@@ -52,7 +52,7 @@ public final class PaymentController {
             } else {
                 feedback.addFlashAttribute("globalMessage", "模拟支付成功，订单待发货。此操作未进行真实付款。");
             }
-            return redirect(orderNo);
+            return redirect("/orders/" + orderNo);
         } catch (BusinessException failure) {
             return conflict(orderNo, failure);
         }
@@ -66,7 +66,43 @@ public final class PaymentController {
             feedback.addFlashAttribute("globalMessage", result == OrderActionResult.ORDER_ALREADY_CANCELLED
                     ? "该订单已取消，保留首次取消结果，未重复返还库存。"
                     : "订单已取消，库存已返还，商品不会放回购物车。");
-            return redirect(orderNo);
+            return redirect("/orders/" + orderNo);
+        } catch (BusinessException failure) {
+            return conflict(orderNo, failure);
+        }
+    }
+
+    @PostMapping("/orders/{orderNo}/receipt")
+    public ModelAndView confirmReceipt(@PathVariable("orderNo") String orderNo, HttpServletRequest request,
+                                       RedirectAttributes feedback) {
+        try {
+            OrderActionResult result = payments.confirmReceipt(actor(request), orderNo);
+            feedback.addFlashAttribute("globalMessage", result == OrderActionResult.ORDER_ALREADY_COMPLETED
+                    ? "该订单已完成确认收货，保留首次完成时间。"
+                    : "已确认收货，订单状态已更新为已完成，现在可以对本单商品发表评价。");
+            return redirect("/orders/" + orderNo);
+        } catch (BusinessException failure) {
+            return conflict(orderNo, failure);
+        }
+    }
+
+    @PostMapping("/orders/{orderNo}/reorder")
+    public ModelAndView reorder(@PathVariable("orderNo") String orderNo, HttpServletRequest request,
+                                RedirectAttributes feedback) {
+        try {
+            ReorderSummary summary = payments.reorder(actor(request), orderNo);
+            if (summary.addedKinds() == 0) {
+                feedback.addFlashAttribute("globalError",
+                        "原订单中的商品当前暂不可加购（可能已下架、售罄或购物车已达上限），请核对购物车。");
+            } else if (summary.skippedKinds() > 0) {
+                feedback.addFlashAttribute("globalMessage",
+                        "已将 " + summary.addedKinds() + " 种可售商品加入购物车；另有 "
+                                + summary.skippedKinds() + " 种因下架、库存或上限跳过。");
+            } else {
+                feedback.addFlashAttribute("globalMessage",
+                        "已将本单全部 " + summary.addedKinds() + " 种商品重新加入购物车。");
+            }
+            return redirect("/cart");
         } catch (BusinessException failure) {
             return conflict(orderNo, failure);
         }
@@ -77,8 +113,8 @@ public final class PaymentController {
         if (identity == null) throw new SessionExpiredException();
         return identity;
     }
-    private static ModelAndView redirect(String orderNo) {
-        RedirectView redirect = new RedirectView("/orders/" + orderNo, true);
+    private static ModelAndView redirect(String target) {
+        RedirectView redirect = new RedirectView(target, true);
         redirect.setStatusCode(HttpStatus.SEE_OTHER);
         redirect.setExposeModelAttributes(false);
         return new ModelAndView(redirect);

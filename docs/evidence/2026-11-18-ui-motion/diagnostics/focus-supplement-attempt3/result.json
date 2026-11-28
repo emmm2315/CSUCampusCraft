@@ -1,0 +1,201 @@
+{
+  "testedSha": "4031e435460fa04fbcba3508be0406d697f9cd2f",
+  "scope": "Independent actual keyboard focus visual supplement, public homepage GET only",
+  "checks": [
+    {
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "passed": true
+    }
+  ],
+  "samples": [
+    {
+      "theme": "light",
+      "focusVisible": true,
+      "text": "搜索",
+      "visualLabel": "搜索",
+      "outer": {
+        "outline": "rgb(255, 255, 255) solid 2px",
+        "outlineOffset": "-5px",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(22, 22, 22)"
+      },
+      "overlay": {
+        "content": "\"搜索\" / \"\"",
+        "clipPath": "inset(0px 100% 0px 0px)",
+        "color": "rgb(22, 22, 22)",
+        "background": "rgb(255, 250, 0)",
+        "outline": "rgb(22, 22, 22) solid 2px",
+        "outlineOffset": "-7px"
+      },
+      "activeAnimations": [
+        {
+          "duration": 280,
+          "name": "WAAPI"
+        }
+      ],
+      "targetMs": 0,
+      "sampledAtMs": 4,
+      "file": "light-focus-0.png",
+      "capturedAtMs": 47,
+      "sha256": "5f4d098e86278682a1bc8e3d2e5ea09cf2b293dd10d66e7172b1e2543582f5a2"
+    },
+    {
+      "theme": "light",
+      "focusVisible": true,
+      "text": "搜索",
+      "visualLabel": "搜索",
+      "outer": {
+        "outline": "rgb(255, 255, 255) solid 2px",
+        "outlineOffset": "-5px",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(22, 22, 22)"
+      },
+      "overlay": {
+        "content": "\"搜索\" / \"\"",
+        "clipPath": "inset(0px 26.9473% 0px 0px)",
+        "color": "rgb(22, 22, 22)",
+        "background": "rgb(255, 250, 0)",
+        "outline": "rgb(22, 22, 22) solid 2px",
+        "outlineOffset": "-7px"
+      },
+      "activeAnimations": [
+        {
+          "duration": 280,
+          "name": "WAAPI"
+        }
+      ],
+      "targetMs": 140,
+      "sampledAtMs": 156,
+      "file": "light-focus-140.png",
+      "capturedAtMs": 199,
+      "sha256": "1597e73b2c5be1cbf094d8d13fd159fe9d821bb3d25f8d3968ac9df086f24812"
+    },
+    {
+      "theme": "light",
+      "focusVisible": true,
+      "text": "搜索",
+      "visualLabel": "搜索",
+      "outer": {
+        "outline": "rgb(255, 255, 255) solid 2px",
+        "outlineOffset": "-5px",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(22, 22, 22)"
+      },
+      "overlay": {
+        "content": "\"搜索\" / \"\"",
+        "clipPath": "inset(0px)",
+        "color": "rgb(22, 22, 22)",
+        "background": "rgb(255, 250, 0)",
+        "outline": "rgb(22, 22, 22) solid 2px",
+        "outlineOffset": "-7px"
+      },
+      "activeAnimations": [],
+      "targetMs": 320,
+      "sampledAtMs": 327,
+      "file": "light-focus-320.png",
+      "capturedAtMs": 357,
+      "sha256": "76ec5f63f5adb7d162a32e4ceb12a7f32a354d90e804e94c5f741cb36faf6053"
+    },
+    {
+      "theme": "dark",
+      "focusVisible": true,
+      "text": "搜索",
+      "visualLabel": "搜索",
+      "outer": {
+        "outline": "rgb(34, 34, 34) solid 2px",
+        "outlineOffset": "-5px",
+        "color": "rgb(34, 34, 34)",
+        "background": "rgb(237, 237, 237)"
+      },
+      "overlay": {
+        "content": "\"搜索\" / \"\"",
+        "clipPath": "inset(0px 100% 0px 0px)",
+        "color": "rgb(22, 22, 22)",
+        "background": "rgb(255, 250, 0)",
+        "outline": "rgb(22, 22, 22) solid 2px",
+        "outlineOffset": "-7px"
+      },
+      "activeAnimations": [
+        {
+          "duration": 203.0974891516142,
+          "name": "WAAPI"
+        },
+        {
+          "duration": 280,
+          "name": "WAAPI"
+        }
+      ],
+      "targetMs": 0,
+      "sampledAtMs": 5,
+      "file": "dark-focus-0.png",
+      "capturedAtMs": 51,
+      "sha256": "e15b93b4bbba65c982dbd215135614bf948ea8e1e7960ddbc72667bdbed769ff"
+    },
+    {
+      "theme": "dark",
+      "focusVisible": true,
+      "text": "搜索",
+      "visualLabel": "搜索",
+      "outer": {
+        "outline": "rgb(34, 34, 34) solid 2px",
+        "outlineOffset": "-5px",
+        "color": "rgb(34, 34, 34)",
+        "background": "rgb(237, 237, 237)"
+      },
+      "overlay": {
+        "content": "\"搜索\" / \"\"",
+        "clipPath": "inset(0px 44.5637% 0px 0px)",
+        "color": "rgb(22, 22, 22)",
+        "background": "rgb(255, 250, 0)",
+        "outline": "rgb(22, 22, 22) solid 2px",
+        "outlineOffset": "-7px"
+      },
+      "activeAnimations": [
+        {
+          "duration": 203.0974891516142,
+          "name": "WAAPI"
+        },
+        {
+          "duration": 280,
+          "name": "WAAPI"
+        }
+      ],
+      "targetMs": 140,
+      "sampledAtMs": 145,
+      "file": "dark-focus-140.png",
+      "capturedAtMs": 188,
+      "sha256": "007491f73927735932a0f9285d71bc066b89507c53e3ea1176d290eb0123e65d"
+    },
+    {
+      "theme": "dark",
+      "focusVisible": true,
+      "text": "搜索",
+      "visualLabel": "搜索",
+      "outer": {
+        "outline": "rgb(34, 34, 34) solid 2px",
+        "outlineOffset": "-5px",
+        "color": "rgb(34, 34, 34)",
+        "background": "rgb(237, 237, 237)"
+      },
+      "overlay": {
+        "content": "\"搜索\" / \"\"",
+        "clipPath": "inset(0px)",
+        "color": "rgb(22, 22, 22)",
+        "background": "rgb(255, 250, 0)",
+        "outline": "rgb(22, 22, 22) solid 2px",
+        "outlineOffset": "-7px"
+      },
+      "activeAnimations": [],
+      "targetMs": 320,
+      "sampledAtMs": 329,
+      "file": "dark-focus-320.png",
+      "capturedAtMs": 372,
+      "sha256": "97c134bd1a55071868974e159997e1123ff6308e84ceb30a09ff01839614ada2"
+    }
+  ],
+  "overall": "PASS"
+}

@@ -7,6 +7,7 @@ import org.csucampuscraft.storefront.auth.SessionExpiredException;
 import org.csucampuscraft.storefront.auth.SessionIdentity;
 import org.csucampuscraft.storefront.auth.SessionSupport;
 import org.csucampuscraft.storefront.foundation.web.BusinessException;
+import org.csucampuscraft.storefront.review.ReviewService;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.util.MultiValueMap;
@@ -18,11 +19,15 @@ import org.springframework.web.servlet.ModelAndView;
 @Controller
 public final class OrderController {
     private final OrderService orders;
+    private final ReviewService reviews;
     private final SessionSupport sessions;
-    public OrderController(OrderService orders, SessionSupport sessions) {
+
+    public OrderController(OrderService orders, ReviewService reviews, SessionSupport sessions) {
         this.orders = orders;
+        this.reviews = reviews;
         this.sessions = sessions;
     }
+
     @GetMapping("/orders")
     public ModelAndView list(@RequestParam MultiValueMap<String, String> parameters,
                              HttpServletRequest request) {
@@ -40,12 +45,17 @@ public final class OrderController {
         view.addObject("orderStatuses", OrderStatus.values());
         return view;
     }
+
     @GetMapping("/orders/{orderNo}")
     public ModelAndView detail(@PathVariable("orderNo") String orderNo, HttpServletRequest request) {
+        long userId = actor(request).userId();
+        OrderDetail detail = orders.detail(userId, orderNo);
         ModelAndView view = new ModelAndView("orders/detail");
-        view.addObject("orderDetail", orders.detail(actor(request).userId(), orderNo));
+        view.addObject("orderDetail", detail);
+        view.addObject("itemReviews", reviews.mapByOrderItemSafe(detail.getOrder().getId(), userId));
         return view;
     }
+
     private SessionIdentity actor(HttpServletRequest request) {
         SessionIdentity actor = sessions.identity(request);
         if (actor == null) throw new SessionExpiredException();

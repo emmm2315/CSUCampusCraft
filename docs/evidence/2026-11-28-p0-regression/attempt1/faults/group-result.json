@@ -1,0 +1,79 @@
+{
+  "completed": true,
+  "cases": [
+    {
+      "case": "D1",
+      "schema": "d4_d1",
+      "http_sequence": 20,
+      "observed_status": 500,
+      "seven_p0_tables_identical": true,
+      "ten_tables_identical": true,
+      "actual_signal_events": 2,
+      "rollback_scope": "Committed row data; no claim to undo auto-increment allocator gaps",
+      "tst": "TST-16",
+      "result": "PASS",
+      "finished_at_utc": "2026-11-28T09:36:19.953843+00:00"
+    },
+    {
+      "case": "D2",
+      "schema": "d4_d2",
+      "http_sequence": 40,
+      "observed_status": 500,
+      "seven_p0_tables_identical": true,
+      "ten_tables_identical": true,
+      "actual_signal_events": 2,
+      "rollback_scope": "Committed row data; no claim to undo auto-increment allocator gaps",
+      "tst": "TST-16",
+      "result": "PASS",
+      "finished_at_utc": "2026-11-28T09:36:38.696835+00:00"
+    },
+    {
+      "case": "D3",
+      "schema": "d4_d3",
+      "http_sequence": 60,
+      "observed_status": 500,
+      "seven_p0_tables_identical": true,
+      "ten_tables_identical": true,
+      "actual_signal_events": 2,
+      "rollback_scope": "Committed row data; no claim to undo auto-increment allocator gaps",
+      "tst": "TST-16",
+      "result": "PASS",
+      "finished_at_utc": "2026-11-28T09:36:57.201212+00:00"
+    },
+    {
+      "case": "D4",
+      "schema": "d4_d4",
+      "http_sequence": 82,
+      "observed_status": 500,
+      "seven_p0_tables_identical": true,
+      "ten_tables_identical": true,
+      "actual_signal_events": 2,
+      "rollback_scope": "Committed row data; no claim to undo auto-increment allocator gaps",
+      "tst": "TST-23",
+      "result": "PASS",
+      "finished_at_utc": "2026-11-28T09:37:18.044404+00:00"
+    },
+    {
+      "case": "D5",
+      "schema": "d4_d5",
+      "http_sequence": 104,
+      "observed_status": 500,
+      "seven_p0_tables_identical": true,
+      "ten_tables_identical": true,
+      "actual_signal_events": 2,
+      "rollback_scope": "Committed row data; no claim to undo auto-increment allocator gaps",
+      "tst": "TST-20",
+      "result": "PASS",
+      "finished_at_utc": "2026-11-28T09:37:41.556427+00:00"
+    }
+  ],
+  "independent_schemas": [
+    "d4_d1",
+    "d4_d2",
+    "d4_d3",
+    "d4_d4",
+    "d4_d5"
+  ],
+  "mechanism": "Owned isolated MySQL BEFORE triggers SIGNAL SQLSTATE45000; no production hooks",
+  "HTTP_failure_status": "Actual HTTP 500 required for each simulated technical fault"
+}

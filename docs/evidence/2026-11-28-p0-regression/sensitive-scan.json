@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "scanned": 759,
+  "decompressedPayloads": 547,
+  "findings": [],
+  "additionalRuntimeSensitiveScans": [
+    {
+      "record": "attempt1/concurrency/sensitive-scan.json",
+      "files": 35,
+      "known_values": 76
+    },
+    {
+      "record": "attempt1/faults/sensitive-scan.json",
+      "files": 32,
+      "known_values": 38
+    },
+    {
+      "record": "attempt1/serial/attempt1/sensitive-scan.json",
+      "files": 203,
+      "known_values": 146
+    },
+    {
+      "record": "attempt1/serial/attempt2/sensitive-scan.json",
+      "files": 53,
+      "known_values": 31
+    },
+    {
+      "record": "attempt1/serial/attempt3/sensitive-scan.json",
+      "files": 379,
+      "known_values": 233
+    }
+  ],
+  "scope": "Literal demo credential, BCrypt, unredacted session and CSRF query assignments. The HTTP tools also scan known run-specific session tokens and redact shipping fields before write. Browser evidence contains navigation metadata and assertions only."
+}

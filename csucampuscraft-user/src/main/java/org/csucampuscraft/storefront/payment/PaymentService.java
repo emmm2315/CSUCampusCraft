@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.Map;
 import org.csucampuscraft.storefront.auth.CustomerWriteGuard;
 import org.csucampuscraft.storefront.auth.SessionIdentity;
+import org.csucampuscraft.storefront.cart.CartItem;
+import org.csucampuscraft.storefront.cart.CartItemMapper;
 import org.csucampuscraft.storefront.catalog.Product;
 import org.csucampuscraft.storefront.foundation.validation.InputChecks;
 import org.csucampuscraft.storefront.foundation.web.BusinessException;
@@ -32,13 +34,15 @@ public class PaymentService {
     private final OrderActionMapper actions;
     private final OrderItemMapper items;
     private final OrderService orders;
+    private final CartItemMapper cartItems;
 
     public PaymentService(CustomerWriteGuard customers, OrderActionMapper actions,
-                          OrderItemMapper items, OrderService orders) {
+                          OrderItemMapper items, OrderService orders, CartItemMapper cartItems) {
         this.customers = customers;
         this.actions = actions;
         this.items = items;
         this.orders = orders;
+        this.cartItems = cartItems;
     }
 
     @Transactional(readOnly = true)
@@ -115,6 +119,84 @@ public class PaymentService {
         }
     }
 
+    /** STEP14 / P1: owner confirms receipt for a SHIPPED order; idempotent on COMPLETED. */
+    @Transactional(isolation = Isolation.READ_COMMITTED)
+    public OrderActionResult confirmReceipt(SessionIdentity actor, String orderNo) {
+        try {
+            long userId = customers.lock(actor).getId();
+            SalesOrder order = ownLocked(userId, orderNo);
+            if ("COMPLETED".equals(order.getStatus())) return OrderActionResult.ORDER_ALREADY_COMPLETED;
+            if (!"SHIPPED".equals(order.getStatus())) throw receiptConflict();
+            if (actions.markCompleted(userId, order.getId()) != 1) throw writeConflict();
+            return OrderActionResult.ORDER_COMPLETED;
+        } catch (DataIntegrityViolationException | ConcurrencyFailureException conflict) {
+            throw writeConflict();
+        }
+    }
+
+    /** Quick reorder: merges currently available ON_SALE items from an owned order into the cart. */
+    @Transactional(isolation = Isolation.READ_COMMITTED)
+    public ReorderSummary reorder(SessionIdentity actor, String orderNo) {
+        try {
+            long userId = customers.lock(actor).getId();
+            OrderDetail detail = orders.detail(userId, orderNo);
+            List<CartItem> currentCart = cartItems.selectByUser(userId);
+            Map<Long, CartItem> byProduct = new LinkedHashMap<>();
+            for (CartItem item : currentCart) byProduct.put(item.getProductId(), item);
+
+            int added = 0;
+            int skipped = 0;
+            int kindCount = byProduct.size();
+            for (SalesOrderItem line : detail.getItems()) {
+                Product product = cartItems.selectProduct(line.getProductId());
+                if (product == null || !"ON_SALE".equals(product.getStatus())
+                        || product.getStock() == null || product.getStock() <= 0) {
+                    skipped++;
+                    continue;
+                }
+                CartItem existing = byProduct.get(line.getProductId());
+                if (existing == null) {
+                    if (kindCount >= 20) {
+                        skipped++;
+                        continue;
+                    }
+                    int qty = Math.min(line.getQuantity(), Math.min(99, product.getStock()));
+                    if (qty <= 0) {
+                        skipped++;
+                        continue;
+                    }
+                    CartItem created = new CartItem();
+                    created.setUserId(userId);
+                    created.setProductId(line.getProductId());
+                    created.setQuantity(qty);
+                    created.setVersion(0L);
+                    if (cartItems.insertItem(created) != 1) throw writeConflict();
+                    byProduct.put(line.getProductId(), created);
+                    kindCount++;
+                    added++;
+                } else {
+                    if (existing.getVersion() == Long.MAX_VALUE) {
+                        skipped++;
+                        continue;
+                    }
+                    int maxAllowed = Math.min(99, product.getStock());
+                    int target = Math.min(maxAllowed, existing.getQuantity() + line.getQuantity());
+                    if (target <= existing.getQuantity()) {
+                        skipped++;
+                        continue;
+                    }
+                    if (cartItems.updateQuantity(userId, existing.getId(), target, existing.getVersion()) != 1) {
+                        throw writeConflict();
+                    }
+                    added++;
+                }
+            }
+            return new ReorderSummary(added, skipped);
+        } catch (DataIntegrityViolationException | ConcurrencyFailureException conflict) {
+            throw writeConflict();
+        }
+    }
+
     private SalesOrder ownLocked(long userId, String orderNo) {
         if (orderNo == null || !orderNo.matches("[A-Za-z0-9_-]{1,40}")) throw missing();
         SalesOrder order = actions.selectOwnForUpdate(userId, orderNo);
@@ -140,6 +222,10 @@ public class PaymentService {
     private static BusinessException cancelConflict() {
         return new BusinessException(HttpStatus.CONFLICT, "CANCELLATION_STATE_CONFLICT",
                 "当前订单状态不允许取消，请查看订单详情。");
+    }
+    private static BusinessException receiptConflict() {
+        return new BusinessException(HttpStatus.CONFLICT, "RECEIPT_STATE_CONFLICT",
+                "当前订单状态不允许确认收货，仅已发货订单可执行此操作。");
     }
     private static BusinessException inventoryConflict() {
         return new BusinessException(HttpStatus.CONFLICT, "CANCELLATION_INVENTORY_CONFLICT",

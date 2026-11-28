@@ -1,0 +1,73 @@
+{
+  "completed": true,
+  "scenarios": [
+    {
+      "case": "C1",
+      "tst": "TST-35",
+      "result": "PASS",
+      "schema": "d4_c1",
+      "finished_at_utc": "2026-11-28T09:36:17.320189+00:00"
+    },
+    {
+      "case": "C2",
+      "tst": "TST-28",
+      "result": "PASS",
+      "schema": "d4_c2",
+      "finished_at_utc": "2026-11-28T09:36:37.993092+00:00"
+    },
+    {
+      "case": "C3",
+      "tst": "TST-17",
+      "result": "PASS",
+      "schema": "d4_c3",
+      "finished_at_utc": "2026-11-28T09:36:57.528807+00:00"
+    },
+    {
+      "case": "C4",
+      "tst": "TST-24",
+      "result": "PASS",
+      "schema": "d4_c4",
+      "finished_at_utc": "2026-11-28T09:37:19.732470+00:00"
+    },
+    {
+      "case": "C5",
+      "tst": "TST-29",
+      "result": "PASS",
+      "schema": "d4_c5",
+      "finished_at_utc": "2026-11-28T09:37:44.784705+00:00"
+    },
+    {
+      "case": "C6",
+      "tst": "TST-40",
+      "result": "PASS",
+      "schema": "d4_c6",
+      "finished_at_utc": "2026-11-28T09:38:03.258553+00:00"
+    },
+    {
+      "case": "C7",
+      "tst": "TST-39",
+      "result": "PASS",
+      "schema": "d4_c7",
+      "finished_at_utc": "2026-11-28T09:38:27.866234+00:00"
+    },
+    {
+      "case": "C8",
+      "tst": "TST-17",
+      "result": "PASS",
+      "schema": "d4_c8",
+      "finished_at_utc": "2026-11-28T09:38:53.622380+00:00"
+    }
+  ],
+  "independent_schemas": [
+    "d4_c1",
+    "d4_c2",
+    "d4_c3",
+    "d4_c4",
+    "d4_c5",
+    "d4_c6",
+    "d4_c7",
+    "d4_c8"
+  ],
+  "C3_scope": "Concurrent HTTP, same-session application monitor serializes business transaction entry",
+  "C8_scope": "Two separately synchronized phases within one independent fixture: same-SKU adds then add/versioned quantity edit"
+}

@@ -58,4 +58,15 @@ public interface ProductMapper {
              WHERE p.id = #{productId} AND p.status = 'ON_SALE'
             """)
     Product selectPublicById(@Param("productId") long productId);
+
+    @Select("SELECT " + COLUMNS + PUBLIC_FROM + """
+             WHERE t.id = #{themeId} AND p.status = 'ON_SALE'
+             ORDER BY p.sort_order ASC, p.id ASC LIMIT #{limit}
+            """)
+    List<Product> selectPublicByTheme(@Param("themeId") long themeId, @Param("limit") int limit);
+
+    @Select("SELECT " + COLUMNS + PUBLIC_FROM + """
+             WHERE p.sku = #{sku} AND p.status = 'ON_SALE' LIMIT 1
+            """)
+    Product selectPublicBySku(@Param("sku") String sku);
 }

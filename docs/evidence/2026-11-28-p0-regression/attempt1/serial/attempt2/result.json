@@ -1,0 +1,111 @@
+{
+  "started_at_utc": "2026-11-28T09:37:10.557308+00:00",
+  "started_at_local": "2026-11-28T17:37:10.557319+08:00",
+  "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65",
+  "attempt": "attempt2",
+  "executor": "Codex, D4 new execution",
+  "scope": "D4 extra serial checks on exact integrated version in new demo schema",
+  "branch": "feat/integration-final",
+  "runtime_file_count": 378,
+  "runtime_manifest_sha256": "5d0710795ec2e877afae32931b2bbb5d0112b91c4b70bca71e6956261d124bbc",
+  "user_jar_sha256": "5ada66bc42842090ac45ce6e3dcebe1ab428c51c23b7322911189adf8cda4ed1",
+  "admin_jar_sha256": "408afb8a1395112fe5ebc06fa7825d38c0b3204d8d2ef5de5380a9573ffd848e",
+  "mysql_port": 58322,
+  "mysql_uuid": "49849bbe-eb0f-11f1-8963-005056c00001",
+  "mysql_version": "8.4.9",
+  "finished_at_utc": "2026-11-28T09:39:00.547756+00:00",
+  "finished_at_local": "2026-11-28T17:39:00.547767+08:00",
+  "checks": 309,
+  "checks_failed": 0,
+  "p0_matrix": [
+    {
+      "id": "TST-01",
+      "required_segments": [
+        "real-navigation"
+      ],
+      "result": "PASS",
+      "observed_segments": {
+        "real-navigation": {
+          "passed": true,
+          "detail": {
+            "checks": 16
+          },
+          "at": "2026-11-28T09:37:43.543836+00:00"
+        }
+      },
+      "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+    },
+    {
+      "id": "TST-13",
+      "required_segments": [
+        "token-isolation"
+      ],
+      "result": "PASS",
+      "observed_segments": {
+        "token-isolation": {
+          "passed": true,
+          "detail": {
+            "checks": 127
+          },
+          "at": "2026-11-28T09:39:00.441780+00:00"
+        }
+      },
+      "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+    },
+    {
+      "id": "TST-20",
+      "required_segments": [
+        "transport-edges"
+      ],
+      "result": "PASS",
+      "observed_segments": {
+        "transport-edges": {
+          "passed": true,
+          "detail": {
+            "checks": 91
+          },
+          "at": "2026-11-28T09:38:15.159604+00:00"
+        }
+      },
+      "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+    },
+    {
+      "id": "TST-21",
+      "required_segments": [
+        "paid-cancel-edge"
+      ],
+      "result": "PASS",
+      "observed_segments": {
+        "paid-cancel-edge": {
+          "passed": true,
+          "detail": {
+            "checks": 10
+          },
+          "at": "2026-11-28T09:38:17.689605+00:00"
+        }
+      },
+      "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+    },
+    {
+      "id": "TST-32",
+      "required_segments": [
+        "timezone"
+      ],
+      "result": "PASS",
+      "observed_segments": {
+        "timezone": {
+          "passed": true,
+          "detail": {
+            "checks": 25
+          },
+          "at": "2026-11-28T09:37:49.676144+00:00"
+        }
+      },
+      "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+    }
+  ],
+  "tracked_processes_stopped": true,
+  "error": null,
+  "overall": "PASS",
+  "runtime_inputs_stable": true
+}

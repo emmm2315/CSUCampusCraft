@@ -8,7 +8,7 @@ import org.csucampuscraft.storefront.catalog.Product;
 import org.csucampuscraft.storefront.order.OrderMapper;
 import org.csucampuscraft.storefront.order.SalesOrder;
 
-/** Only STEP10 state transitions; the existing order creation mapper remains unchanged. */
+/** Order state transitions (payment, cancellation, and P1 receipt confirmation). */
 @Mapper
 public interface OrderActionMapper {
     @Select("SELECT " + OrderMapper.COLUMNS
@@ -45,4 +45,12 @@ public interface OrderActionMapper {
                    AND cancelled_at IS NULL
             """)
     int markCancelled(@Param("userId") long userId, @Param("orderId") long orderId);
+
+    @Update("""
+            UPDATE sales_order
+               SET status='COMPLETED',completed_at=GREATEST(CURRENT_TIMESTAMP(6),shipped_at)
+             WHERE id=#{orderId} AND user_id=#{userId} AND status='SHIPPED'
+                   AND shipped_at IS NOT NULL AND completed_at IS NULL
+            """)
+    int markCompleted(@Param("userId") long userId, @Param("orderId") long orderId);
 }

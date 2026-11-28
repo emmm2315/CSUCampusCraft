@@ -9,17 +9,40 @@ CSUCampusCraft 是《软件开发架构平台》实验一的双端商城项目�
 
 ## 当前阶段
 
-M0–M3 已完成。STEP13 最终受测 `d577179e4468354552d3f5f48d624a4296ee3cfb`（干净源码）在新隔离 MySQL 上按同 SHA/JAR 分组完成 39/39 P0 技术验收、8/8 真实并发与 5/5 触发器回滚；结构空库、ADMIN-only 空业务库、演示库、85 元链路、双端重启及成交快照核对通过。主5原整体工具 FAIL 与新6并发/回滚 PASS 各自保留，父矩阵逐片段溯源。两端根 Wrapper `clean verify` 均退出 0。产品源码未改，文档/证据随后独立提交；提交身份以 Git 历史与交付说明为准。[STEP13 证据](docs/evidence/2026-11-15-step13/README.md)、[全 P0 矩阵](docs/evidence/2026-11-15-step13/p0-matrix.json)、[实验报告](docs/实验报告.md)、[答辩演示脚本](docs/答辩演示脚本.md)。
+本地 `feat/integration-final` 已完成课程交付收口。M0–M3 已完成，P0 39/39 通过。STEP14 确认收货已选做，TST-36 通过，扩展用例 TST-41～49 全部纳入并通过。双端使用十张 InnoDB 业务表和 42 项启用的 CHECK，包含原七张核心表及地址、收藏、评价三张扩展表。外观沿用终末地风格，支持双端深浅色记忆。动效默认 `full`，可用 `?motion=calm`，并尊重系统减少动效。
 
-STEP01–12 的高宇弘本人复核与原签署保留；STEP13 为本人授权的 AI 自动执行，不新增真人签署，不写成组员互评。TST-32 技术复现已新跑。P1 确认收货未选做；真实支付、物流与 REST 未实现，性能未验证。历次失败及修复记录继续保留。[本人抽验与签署](docs/evidence/2026-11-15-review/README.md#本人执行记录2026-11-15)。
+| 验收 | 实际结果与版本 |
+| --- | --- |
+| D1 集成 | P1、扩展和动效合入同一分支。双亲合并 `853f663` 的关键流程冒烟通过。[集成证据](docs/evidence/2026-11-28-integration/README.md) |
+| D2 数据库 | 新库导入 02，既有七表开发库先备份再运行 03。独立备份还原、保留七表数据、重复迁移及两端页面冒烟通过。[数据库路径实测](docs/evidence/2026-11-28-db-migration/README.md) |
+| D3 选做与扩展 | TST-36、TST-41～49 共十项通过。受测基线加四个修复文件的精确内容见证据，对应已归档产品提交 `9344c9f3b4195846ab0f0b05410b3901b13cee65`。[扩展验收](docs/evidence/2026-11-28-extensions/README.md) |
+| D4 最终 P0 回归 | 在 `9344c9f3b4195846ab0f0b05410b3901b13cee65` 重跑 P0 39/39、8 类并发及 5 类故障回滚。结构空库、单管理员空业务、85 元主链和双端重启通过。[P0 回归](docs/evidence/2026-11-28-p0-regression/README.md) |
+| D5 交付界面 | `26134d26655fb7c400a9c4b38ac78354c3ece6f6` 包含九个受测视觉层文件及归档，Java、SQL 和业务行为沿用 D4。该版通过双端构建、关键冒烟、195 张截图、10 段录屏及 277 项可访问性检查。[视觉验收](docs/evidence/2026-11-28-ui-final/README.md) |
+| D6 文档 | 同步范围、需求、页面路由、台账、验收记录、指导书、报告和答辩脚本。产品文件沿用 D5。[实验报告](docs/实验报告.md) · [答辩脚本](docs/答辩演示脚本.md) |
 
-MySQL 8.4（InnoDB）是项目数据库基线。首版范围与交付标准见[项目立项与范围](docs/项目立项与范围.md)。
+历史口径。2026-11-15 的 STEP13 在 `d577179e4468354552d3f5f48d624a4296ee3cfb` 验收当时的七表 P0，保留其工具失败、复测和当时的 P1 范围。高宇弘本人复核限于原签署范围。D1–D5 的自动验收由本人授权，组员互评未实施。[历史 STEP13](docs/evidence/2026-11-15-step13/README.md) · [本人签署](docs/evidence/2026-11-15-review/README.md#本人执行记录2026-11-15)
+
+## P1 与扩展功能
+
+| 主要页面 | 功能与编号 |
+| --- | --- |
+| U08 订单详情 | 本人确认收货 `REQ-13 / FR-O-05`，TST-36。SHIPPED 转 COMPLETED，重复确认保留首次完成时间 |
+| U10 专题与 U11 心愿单 | `REQ-17 / TST-41` 公开五大专题、礼盒拆解。`REQ-18 / TST-42` 本人收藏、最多 100 项及一键加购 |
+| U12、U13、U14 | `REQ-19 / FR-U-03 / TST-43` 本人资料，`REQ-20 / TST-44` 地址簿及结算预填，`REQ-21 / FR-U-04 / TST-45` 本人改密 |
+| U08、U03、A11 | `REQ-22 / TST-46` 已完成单明细评价，`REQ-23 / TST-47` 后台显隐及官方回复，`REQ-24 / TST-48` 再来一单 |
+| A02 及 A04 | `REQ-25 / TST-49` 五项基础读数保留，六项运营读数使用对应筛选。A04 的 LOW 为 1–5 件，SOLD_OUT 为 0 件 |
+
+商品详情支持键盘切换相册。校园主题封面、礼盒海报、双端深浅主题与移动端布局见 [UI 设计规范](docs/UI设计规范.md)。正式定义以[需求与业务规则](docs/需求与业务规则.md)及[系统设计与路由](docs/系统设计与路由.md)为准。
 
 ## 准备环境
 
-准备 JDK 21、MySQL 8.4 和 `mysql` 客户端。仓库根目录的 Maven Wrapper 固定 Maven 3.9.16，无需先安装 Maven 或把它加入 PATH。Wrapper 只解决 Maven，不包含 JDK，仍需将 `JAVA_HOME` 指向自己的 JDK 21；本机示例为 `C:/Users/Starmetor/.jdks/ms-21.0.12.1`，其他组员按自己的安装路径替换。代码继续按 Java 17 编译。两个工程都使用 Spring Boot 3.5.15、Spring MVC、Thymeleaf 和 MyBatis-Plus 3.5.7。两个 POM 显式加入 spring-security-crypto，由 Spring Boot 管理版本，供登录模块用 BCryptPasswordEncoder(10) 校验种子散列。可在 IntelliJ IDEA 中分别导入两个 `pom.xml`，或在命令行独立构建。在仓库根目录用 `.\mvnw.cmd -v`（PowerShell）或 `./mvnw -v`（bash）确认 Maven 3.9.16 与预期 JDK。
+准备 JDK 21、MySQL 8.4 和 `mysql` 客户端。已有库升级还需要同版本的 `mysqldump` 备份工具。仓库根目录的 Maven Wrapper 固定 Maven 3.9.16，无需先安装 Maven 或把它加入 PATH。Wrapper 只解决 Maven，不包含 JDK，仍需将 `JAVA_HOME` 指向自己的 JDK 21；本机示例为 `C:/Users/Starmetor/.jdks/ms-21.0.12.1`，其他组员按自己的安装路径替换。代码继续按 Java 17 编译。两个工程都使用 Spring Boot 3.5.15、Spring MVC、Thymeleaf 和 MyBatis-Plus 3.5.7。两个 POM 显式加入 spring-security-crypto，由 Spring Boot 管理版本，供登录模块用 BCryptPasswordEncoder(10) 校验种子散列。可在 IntelliJ IDEA 中分别导入两个 `pom.xml`，或在命令行独立构建。在仓库根目录用 `.\mvnw.cmd -v`（PowerShell）或 `./mvnw -v`（bash）确认 Maven 3.9.16 与预期 JDK。
 
 ## 初始化共享数据库
+
+用户端和管理端共用一个 MySQL 8.4 数据库。最终结构为七张核心表加三张扩展表，共十张表、42 项启用的 CHECK。新库按路径 A 初始化，已有七表开发库按路径 B 升级。旧库完成迁移后再启用心愿单、地址簿、评价与治理。
+
+### 路径 A · 从空库导入演示数据
 
 启动本机 MySQL。在 PowerShell 用具备建库、建表和授权权限的账号连接。示例使用本机 `root`，客户端以提示方式读取密码。
 
@@ -41,7 +64,38 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON csucampuscraft.* TO 'csucampuscraft'@'12
 mysql --host=127.0.0.1 --port=3306 --user=root --password --default-character-set=utf8mb4 --batch --database=csucampuscraft --execute="SOURCE database/02-schema-with-demo.sql"
 ```
 
-仅验证表结构时将路径换为 `database/01-schema.sql`。两个脚本各自在预先创建的空库执行一次。导入出错时检查客户端错误，确认目标库状态，并在新的空库重试。建表语句分别提交，演示数据在一个事务内提交。应用正常启动关闭自动 SQL 初始化。
+导入成功时，脚本末尾按下表输出实际行数。只需要十张空表时，可在另一全新空库单独执行 `database/01-schema.sql`。MySQL 分别提交各条建表语句，演示数据在同一个事务中提交。新库初始化中途出错时，检查错误并在新的空库重试。
+
+| 表 | 演示行数 | 表 | 演示行数 |
+| --- | ---: | --- | ---: |
+| store_user | 4 | sales_order | 10 |
+| category | 15 | sales_order_item | 20 |
+| product | 60 | user_address | 4 |
+| product_image | 100 | product_favorite | 5 |
+| cart_item | 10 | product_review | 4 |
+
+### 路径 B · 保留已有七表开发数据
+
+1. 停止使用该库的两端应用，核对主机、端口和库名。使用具备备份权限的 MySQL 账号运行下面的命令。文件保存在个人文档目录，包含原库数据。等待备份成功，再执行下一步。
+
+```powershell
+$backupDir = [Environment]::GetFolderPath('MyDocuments')
+$backupFile = Join-Path $backupDir ('csucampuscraft-before-d2-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff') + '.sql')
+mysqldump --host=127.0.0.1 --port=3306 --user=root --password --single-transaction --no-tablespaces --set-gtid-purged=OFF --default-character-set=utf8mb4 --result-file="$backupFile" csucampuscraft
+if ($LASTEXITCODE -ne 0 -or (Get-Item -LiteralPath $backupFile).Length -eq 0) { throw '备份失败，请检查后再迁移' }
+```
+
+2. 在仓库根目录执行迁移。首次升级仅创建 `user_address`、`product_favorite`、`product_review`，三张表初始均为 0 行。旧订单、商品、账号与购物车保留原数据。已有库请使用 03，01 和 02 仅用于空库。
+
+```powershell
+mysql --host=127.0.0.1 --port=3306 --user=root --password --default-character-set=utf8mb4 --batch --database=csucampuscraft --execute="SOURCE database/03-migration-extension-tables.sql"
+if ($LASTEXITCODE -ne 0) { throw '数据库迁移失败，请检查客户端错误' }
+mysql --host=127.0.0.1 --port=3306 --user=root --password --database=csucampuscraft --execute="SHOW TABLES; SELECT COUNT(*) AS check_count FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE CONSTRAINT_SCHEMA = DATABASE() AND CONSTRAINT_TYPE = 'CHECK';"
+```
+
+3. 项目专用库应列出 10 张表、42 项 CHECK。03 使用 `IF NOT EXISTS`，再次运行会保留已有行；同名表若是手工创建的旧定义，请先按数据库设计核对 `SHOW CREATE TABLE`。确认两端 JDBC 指向这一库后，按下节命令重新启动两端。应用启动时不会自动执行迁移。[数据库设计](docs/数据库设计.md) · [两条路径的实测记录](docs/evidence/2026-11-28-db-migration/README.md)
+
+### 双端连接配置
 
 两端读取同一组环境变量。分别启动时，在两个终端或两个 IDEA 运行配置里使用同一套连接信息。
 
@@ -58,24 +112,24 @@ mysql --host=127.0.0.1 --port=3306 --user=root --password --default-character-se
 在仓库根目录分别构建。PowerShell 使用：
 
 ```powershell
-.\mvnw.cmd -f csucampuscraft-user/pom.xml verify
-.\mvnw.cmd -f csucampuscraft-admin/pom.xml verify
+.\mvnw.cmd -f csucampuscraft-user/pom.xml clean verify
+.\mvnw.cmd -f csucampuscraft-admin/pom.xml clean verify
 ```
 
 bash 使用：
 
 ```bash
-./mvnw -f csucampuscraft-user/pom.xml verify
-./mvnw -f csucampuscraft-admin/pom.xml verify
+./mvnw -f csucampuscraft-user/pom.xml clean verify
+./mvnw -f csucampuscraft-admin/pom.xml clean verify
 ```
 
-已安装 Maven 3.9.16 也可直接用 `mvn -f <模块>/pom.xml verify`。首次运行 Wrapper 会从 Apache Maven 官方仓库取得固定版本，后续复用 `~/.m2/wrapper/dists` 下的缓存。仓库根没有聚合 POM，两个模块仍各自构建。若下载不可达，保留失败输出；本机已验证的 Maven 绝对路径回退为：
+已安装 Maven 3.9.16 也可直接用 `mvn -f <模块>/pom.xml clean verify`。首次运行 Wrapper 会从 Apache Maven 官方仓库取得固定版本，后续复用 `~/.m2/wrapper/dists` 下的缓存。仓库根没有聚合 POM，两个模块仍各自构建。若下载不可达，保留失败输出；本机已验证的 Maven 绝对路径回退为：
 
 ```powershell
-& 'C:/Users/Starmetor/.m2/wrapper/dists/apache-maven-3.9.16/0daed3be3ebd1c706f0e69e8b07c6b73f5cc4ea3dfce72a8d0ec2e849ca2ddb0/bin/mvn.cmd' -f csucampuscraft-user/pom.xml verify
+& 'C:/Users/Starmetor/.m2/wrapper/dists/apache-maven-3.9.16/0daed3be3ebd1c706f0e69e8b07c6b73f5cc4ea3dfce72a8d0ec2e849ca2ddb0/bin/mvn.cmd' -f csucampuscraft-user/pom.xml clean verify
 ```
 
-其他成员应替换成自己的 Maven 3.9.16 路径。Wrapper 的缓存复用与本轮实际结果见 STEP03 验收记录。
+其他成员应替换成自己的 Maven 3.9.16 路径。Wrapper 缓存复用见 STEP03 历史记录。最终构建命令、退出结果与两端 JAR 详情见 [D5 受测环境](docs/evidence/2026-11-28-ui-final/README.md)。
 
 分别打开用户端和管理端两个 PowerShell 终端，在两个终端中各执行一次以下连接设置，再执行各端启动命令。需要改端口或库名时修改 URL；账号与口令须对应前面创建的 MySQL 应用账号。口令从交互输入读取，不写进配置文件或命令历史。
 
@@ -99,7 +153,7 @@ java -jar csucampuscraft-user/target/csucampuscraft-user-0.0.1-SNAPSHOT.jar
 java -jar csucampuscraft-admin/target/csucampuscraft-admin-0.0.1-SNAPSHOT.jar
 ```
 
-打开上表两个首页。当前用户端为 U01 公开目录首页，提供主题、新品、精选和毕业专区；管理端未登录先进入登录页，用本端管理员教学账号登录后进入 A02 真实控制台。M0 双端主题初始化页的历史行为见原始实测证据。仅结构库没有种子账号：用户端公开页展示空态，管理端可打开登录页但没有可用教学账号；日常身份联调应使用演示库。用户端可从首页主题或毕业专区进入列表和详情；双端登录、购物车、结算、订单、支付取消及后台管理已按 STEP01–12 交付，当前复核与 STEP13 进度见本页「当前阶段」。
+打开上表两个首页。当前用户端为 U01 公开目录首页，提供主题、新品、精选和毕业专区；管理端未登录先进入登录页，用本端管理员教学账号登录后进入 A02 真实控制台。M0 双端主题初始化页的历史行为见原始实测证据。仅结构库没有种子账号：用户端公开页展示空态，管理端可打开登录页但没有可用教学账号；日常身份联调应使用演示库。用户端还可打开公开专题 `/topics` 和当前账号的心愿单、个人中心及地址簿。管理端评价治理入口为 8081 上的 `/reviews`。同一浏览器可同时登录两端，分别使用各自的会话。建议用独立演示库走[答辩脚本](docs/答辩演示脚本.md)中的 85 元交易链路。
 
 两端构建都从 `assets/` 打包共享素材。可以分别打开两端的 `/images/catalog-placeholder.svg`，检查占位图是否加载。MySQL 与双端初始化实测结果见[初始化实测记录](docs/测试与验收用例.md#初始化实测记录)。
 
@@ -110,14 +164,16 @@ java -jar csucampuscraft-admin/target/csucampuscraft-admin-0.0.1-SNAPSHOT.jar
 | [项目立项与范围](docs/项目立项与范围.md) | 目标、范围和阶段验收口径。 |
 | [需求与业务规则](docs/需求与业务规则.md) | REQ、BR 和可测试的通过标准。 |
 | [页面清单与原型](docs/页面清单与原型.md) | 双端页面、空态和错误态、低保真线框与界面变量。 |
-| [数据库设计](docs/数据库设计.md) | ER 图、七表字典、约束、索引与写入边界。 |
+| [数据库设计](docs/数据库设计.md) | ER 图、十表字典、约束、索引、升级路径与写入边界。 |
 | [系统设计与路由](docs/系统设计与路由.md) | 分层、模块、SSR 路由与未来 REST 映射。 |
 | [开发计划与任务](docs/开发计划与任务.md) | 按 STEP01 至 STEP14 推进的工作顺序、前置条件、具体任务、交付与核对。 |
 | [测试与验收用例](docs/测试与验收用例.md) | INIT 实测、TST 计划、取证和交付门槛。 |
 
-配套材料为[实验一 CSUCampusCraft 校园文创商店实验指导书](<docs/实验一 CSUCampusCraft 校园文创商店实验指导书.docx>)。指导书与开发计划共用 STEP01 至 STEP14，并引用 INIT/TST 用例。先按《开发计划与任务》找到当前步骤，再按指导书完成操作，用《测试与验收用例》记录结果；已有初始化通过不代表待开发业务通过。
+配套材料为[实验一 CSUCampusCraft 校园文创商店实验指导书](<docs/实验一 CSUCampusCraft 校园文创商店实验指导书.docx>)。STEP01 至 STEP14 保留为教学操作指引，最终交付结论按本页和[验收记录](docs/测试与验收用例.md)核对。
 
 ## 本轮文档与初始化核对
+
+以下是原 P0 的历史交接，从初始化到 STEP12 按当时的源码、测试范围和签署状态记录。原 M0 的七表、35 项 CHECK、早期「待开发／待复核」及当时的 P1 范围仅供追溯。现行十表、P1 通过及扩展结论见[当前阶段](#当前阶段)。
 
 需求新增 REQ-14 至 REQ-16、规则新增 BR-16 至 BR-18；管理端页面扩展至 A10。TST-37 至 TST-40 对应控制台、顾客查询、顾客启停与相册维护。一级分类编码上限为 21 字符，生成二级编码后最长 32；加购失败状态、全车数量徽标及全部 35 个命名 CHECK 的判定在对应需求、页面、路由、数据库与测试文档中保持一致。
 

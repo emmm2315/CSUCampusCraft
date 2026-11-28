@@ -8,7 +8,7 @@ import org.csucampuscraft.admin.catalog.ProductQuery;
 
 /** Business return context only. A fixed list path plus validated filters is never an arbitrary redirect. */
 public final class ProductReturnUrls {
-    private static final Set<String> KEYS = Set.of("categoryId", "q", "status", "page", "size");
+    private static final Set<String> KEYS = Set.of("categoryId", "q", "status", "stockAlert", "page", "size");
     private ProductReturnUrls() { }
 
     public static String resolve(String raw) {
@@ -29,7 +29,8 @@ public final class ProductReturnUrls {
                 }
             }
             ProductQuery bound = ProductQuery.bind(parameters.get("categoryId"), parameters.get("q"),
-                    parameters.get("status"), parameters.get("page"), parameters.get("size"));
+                    parameters.get("status"), parameters.get("stockAlert"),
+                    parameters.get("page"), parameters.get("size"));
             return bound.path(bound.page());
         } catch (Exception invalid) {
             return fallback;

@@ -4,10 +4,11 @@
 <head><title>结算确认</title></head>
 <body>
 <div th:fragment="mainContent" class="checkout-page" data-page-id="U06"
-     th:attr="data-checkout-item-count=${checkout.itemCount},data-checkout-quantity=${checkout.quantity},data-checkout-total=${checkout.total},data-error-status=${errorStatus},data-error-code=${errorCode}">
-    <header class="page-heading checkout-heading">
+     th:attr="data-checkout-item-count=${checkout.itemCount},data-checkout-quantity=${checkout.quantity},data-checkout-total=${checkout.total},data-error-status=${errorStatus},data-error-code=${errorCode}" data-ef-page="reading">
+    <header class="page-heading checkout-heading ef-page-head">
         <div>
             <p class="eyebrow">CSUCampusCraft</p>
+            <p class="ef-eyebrow">CHECKOUT CONFIRMATION</p>
             <h1>结算确认</h1>
             <p class="muted">核对整车商品与收货信息，金额由当前商品价格计算。</p>
         </div>
@@ -17,18 +18,18 @@
     <th:block th:replace="~{fragments/alerts :: summary(${errorAnchors})}"></th:block>
 
     <div class="checkout-grid">
-        <section class="checkout-overview" aria-labelledby="checkout-items-title">
+        <section class="checkout-overview" aria-labelledby="checkout-items-title" data-ef-reveal>
             <div class="checkout-section-heading">
                 <h2 id="checkout-items-title">整车商品</h2>
                 <span class="muted" th:text="${checkout.itemCount + ' 种 · ' + checkout.quantity + ' 件'}">0 种 · 0 件</span>
             </div>
-            <div class="table-container">
-                <table class="checkout-table">
+            <div class="table-container ef-table-wrap" tabindex="0" role="region" aria-label="商品与订单数据表，可横向滚动">
+                <table class="checkout-table" role="table">
                     <caption class="small">本次确认的全部购物车条目</caption>
                     <thead>
                     <tr><th scope="col">商品</th><th scope="col">当前单价</th><th scope="col">数量</th><th scope="col">小计</th></tr>
                     </thead>
-                    <tbody>
+                    <tbody data-ef-stagger>
                     <tr th:each="line : ${checkout.items}"
                         th:attr="data-checkout-item-id=${line.itemId},data-product-id=${line.productId},data-quantity=${line.quantity},data-item-version=${line.itemVersion},data-unit-price=${line.unitPrice},data-line-subtotal=${line.subtotal}">
                         <td>
@@ -42,21 +43,21 @@
                                 </div>
                             </div>
                         </td>
-                        <td class="checkout-money" th:text="${'¥' + #numbers.formatDecimal(line.unitPrice,1,'NONE',2,'POINT')}">¥0.00</td>
+                        <td class="checkout-money" th:text="${'¥' + #numbers.formatDecimal(line.unitPrice,1,'NONE',2,'POINT')}" data-ef-number>¥0.00</td>
                         <td th:text="${line.quantity}">0</td>
-                        <td class="checkout-money"><strong th:text="${'¥' + #numbers.formatDecimal(line.subtotal,1,'NONE',2,'POINT')}">¥0.00</strong></td>
+                        <td class="checkout-money" data-ef-number><strong th:text="${'¥' + #numbers.formatDecimal(line.subtotal,1,'NONE',2,'POINT')}">¥0.00</strong></td>
                     </tr>
                     </tbody>
                 </table>
             </div>
 
-            <div class="panel checkout-total-panel" aria-labelledby="checkout-total-title">
+            <div class="panel checkout-total-panel ef-summary" aria-labelledby="checkout-total-title">
                 <div>
                     <h2 id="checkout-total-title">商品金额合计</h2>
                     <p class="field-help">人民币，包含整车全部商品；模拟配送不另计运费。</p>
                 </div>
                 <strong class="product-price checkout-total" data-checkout-amount
-                        th:text="${'¥' + #numbers.formatDecimal(checkout.total,1,'NONE',2,'POINT')}">¥0.00</strong>
+                        th:text="${'¥' + #numbers.formatDecimal(checkout.total,1,'NONE',2,'POINT')}" data-ef-number>¥0.00</strong>
             </div>
             <div class="checkout-confirmation-help field-help">
                 <p>确认不预留库存。购物车内容、价格或可购状态变化后，需要重新确认。</p>
@@ -66,9 +67,25 @@
             </div>
         </section>
 
-        <section class="panel checkout-shipping" aria-labelledby="checkout-shipping-title">
-            <h2 id="checkout-shipping-title">收货信息</h2>
+        <section class="panel checkout-shipping" aria-labelledby="checkout-shipping-title" data-ef-reveal>
+            <div class="ef-shipping-head">
+                <h2 id="checkout-shipping-title">收货信息</h2>
+                <a class="small" th:href="@{/account/addresses}">管理地址簿 →</a>
+            </div>
             <p id="checkout-delivery-help" class="field-help">使用收货地址进行教学模拟配送。以下三项均为必填，去除首尾空白后核对长度。</p>
+
+            <div class="ef-saved-addresses ef-js-fill" hidden th:if="${savedAddresses != null and !#lists.isEmpty(savedAddresses)}" data-saved-addresses>
+                <p class="field-help">点击常用地址快捷填入：</p>
+                <div class="ef-address-chips">
+                    <button type="button" class="button-secondary ef-chip-btn"
+                            th:each="addr : ${savedAddresses}"
+                            th:attr="data-fill-receiver-name=${addr.receiverName},data-fill-receiver-phone=${addr.receiverPhone},data-fill-receiver-address=${addr.receiverAddress}">
+                        <span th:text="${addr.label + ' · ' + addr.receiverName}">常用地址</span>
+                        <span th:if="${addr.defaultAddress}" class="ef-badge-inline">默认</span>
+                    </button>
+                </div>
+            </div>
+
             <form method="post" th:action="@{/orders}" data-submit-state data-checkout-form aria-describedby="checkout-delivery-help checkout-stage-help">
                 <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
                 <input type="hidden" name="confirmationToken" th:value="${confirmationToken}">
@@ -76,7 +93,7 @@
                 <th:block th:replace="~{fragments/fields :: text('receiverPhone','receiverPhone','联系电话（1–30 字符）',${checkoutForm.receiverPhone},${fieldErrors})}"></th:block>
                 <th:block th:replace="~{fragments/fields :: textarea('receiverAddress','receiverAddress','完整收货地址（1–255 字符）',${checkoutForm.receiverAddress},${fieldErrors})}"></th:block>
                 <p id="checkout-stage-help" class="field-help">提交后生成待支付订单，并扣减本次商品库存。提交前请再次核对收货信息。</p>
-                <div class="button-row">
+                <div class="button-row ef-actions">
                     <button type="submit" data-submit-order data-submit-label="提交中…">提交订单</button>
                 </div>
             </form>

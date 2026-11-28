@@ -1,0 +1,9 @@
+{"at": "2026-11-28T18:31:36.301+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:31:36.672+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:31:36.712+08:00", "case": "admin GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:31:37.089+08:00", "case": "admin POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:31:37.471+08:00", "case": "user GET /products/1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:31:37.495+08:00", "case": "user POST /cart/items status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:31:37.520+08:00", "case": "user GET /products/56 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T18:31:37.539+08:00", "case": "user POST /cart/items status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T18:33:00.221+08:00", "case": "ten tables unchanged by motion verification", "passed": true, "facts": {}}

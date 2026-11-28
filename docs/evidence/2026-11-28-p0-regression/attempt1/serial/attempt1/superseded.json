@@ -1,0 +1,18 @@
+{
+  "replacement": "attempt3",
+  "classification": "SUPERSEDED_SLOW_TOOL_RUN",
+  "stoppedOwnedListeners": [
+    {
+      "application": "csucampuscraft-user",
+      "ownedPid": 38876,
+      "listenerPort": 8080
+    },
+    {
+      "application": "csucampuscraft-admin",
+      "ownedPid": 85908,
+      "listenerPort": 8081
+    }
+  ],
+  "at": "2026-11-28T17:45:42.6039460+08:00",
+  "reason": "The same full serial suite completed on the same JARs and source in fresh optimized attempt3. Ending this independent duplicate invokes its finally cleanup."
+}

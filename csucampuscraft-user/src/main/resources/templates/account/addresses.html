@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('收货地址簿 · CSUCampusCraft', ~{::mainContent})}">
+<head><title>收货地址簿</title></head>
+<body>
+<div th:fragment="mainContent" class="addresses-page" data-page-id="U13"
+     th:attr="data-address-count=${#lists.size(addresses)}" data-ef-page="reading">
+    <nav class="catalog-breadcrumb ef-metadata" aria-label="当前位置">
+        <a th:href="@{/}">首页</a><span aria-hidden="true">/</span><a th:href="@{/account}">个人中心</a><span aria-hidden="true">/</span><span aria-current="page">收货地址簿</span>
+    </nav>
+    <header class="page-heading ef-page-head">
+        <div>
+            <p class="eyebrow">CSUCampusCraft 顾客账户</p>
+            <p class="ef-eyebrow">CAMPUS ADDRESS BOOK</p>
+            <h1>收货地址簿</h1>
+            <p class="muted">最多保存 10 条常用校区或宿舍收货地址，结算确认时可一键带入。</p>
+        </div>
+        <nav class="catalog-type-tabs" aria-label="个人中心子导航">
+            <a th:href="@{/account}">个人资料</a>
+            <a th:href="@{/account/addresses}" aria-current="page">收货地址簿</a>
+            <a th:href="@{/account/password}">修改密码</a>
+        </nav>
+    </header>
+
+    <th:block th:replace="~{fragments/alerts :: summary(${errorAnchors})}"></th:block>
+
+    <div class="ef-editor-grid">
+        <section aria-labelledby="saved-addresses-title" data-ef-reveal>
+            <h2 id="saved-addresses-title" class="ef-section-head"><span>已保存地址（<span th:text="${#lists.size(addresses)}">0</span> / 10）</span></h2>
+            <div class="empty-state ef-empty" th:if="${#lists.isEmpty(addresses)}">
+                <p>尚未添加常用收货地址，可在右侧新增第一条地址。</p>
+            </div>
+            <div class="ef-address-list" th:unless="${#lists.isEmpty(addresses)}" data-ef-stagger>
+                <article class="panel ef-address-card" th:each="addr : ${addresses}"
+                         th:attr="data-address-id=${addr.id},data-default=${addr.defaultAddress}">
+                    <div class="ef-address-card-head">
+                        <div>
+                            <span class="ef-meta-pill" th:text="${addr.label}">潇湘宿舍</span>
+                            <span class="ef-badge-inline" th:if="${addr.defaultAddress}">默认地址</span>
+                        </div>
+                        <strong th:text="${addr.receiverName + ' · ' + addr.receiverPhone}">收货人</strong>
+                    </div>
+                    <p class="ef-address-line" th:text="${addr.receiverAddress}">详细地址</p>
+                    <div class="button-row ef-actions">
+                        <a class="button button-secondary" th:href="@{/checkout(addressId=${addr.id})}">带入结算页</a>
+                        <form th:unless="${addr.defaultAddress}" method="post"
+                              th:action="@{/account/addresses/{id}/default(id=${addr.id})}" data-submit-state>
+                            <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
+                            <button type="submit" class="button-secondary">设为默认</button>
+                        </form>
+                        <form method="post" th:action="@{/account/addresses/{id}/remove(id=${addr.id})}" data-submit-state>
+                            <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
+                            <button type="submit" class="ef-delete">删除</button>
+                        </form>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel" aria-labelledby="new-address-title" data-ef-reveal>
+            <h2 id="new-address-title" class="ef-section-head">新增收货地址</h2>
+            <div class="ef-quick-accounts ef-js-fill" hidden>
+                <span class="field-help">校区标签快捷选择：</span>
+                <button type="button" class="button-secondary ef-chip-btn" data-fill-label="潇湘宿舍">潇湘宿舍</button>
+                <button type="button" class="button-secondary ef-chip-btn" data-fill-label="铁道宿舍">铁道宿舍</button>
+                <button type="button" class="button-secondary ef-chip-btn" data-fill-label="杏林校区">杏林校区</button>
+                <button type="button" class="button-secondary ef-chip-btn" data-fill-label="图书馆驿站">图书馆驿站</button>
+            </div>
+            <form method="post" th:action="@{/account/addresses}" data-submit-state>
+                <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
+                <th:block th:replace="~{fragments/fields :: text('label','label','地址标签（如：潇湘宿舍，1–20 字符）',${addressForm.label},${fieldErrors})}"></th:block>
+                <th:block th:replace="~{fragments/fields :: text('receiverName','receiverName','收货人（必填，1–50 字符）',${addressForm.receiverName},${fieldErrors})}"></th:block>
+                <th:block th:replace="~{fragments/fields :: text('receiverPhone','receiverPhone','联系电话（必填，5–30 字符）',${addressForm.receiverPhone},${fieldErrors})}"></th:block>
+                <th:block th:replace="~{fragments/fields :: textarea('receiverAddress','receiverAddress','完整收货地址（必填，1–255 字符）',${addressForm.receiverAddress},${fieldErrors})}"></th:block>
+                <label class="ef-checkbox-row" for="defaultAddress">
+                    <input type="checkbox" id="defaultAddress" name="defaultAddress" value="true"
+                           th:checked="${addressForm.defaultAddress}">
+                    <span>设为默认收货地址</span>
+                </label>
+                <div class="button-row ef-actions">
+                    <button type="submit" data-submit-label="保存中…">保存收货地址</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+</body>
+</html>

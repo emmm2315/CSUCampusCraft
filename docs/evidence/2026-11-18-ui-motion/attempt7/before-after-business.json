@@ -1,0 +1,145 @@
+{
+  "overall": "PASS",
+  "before": {
+    "status": "SHIPPED",
+    "total": "85.00",
+    "paymentMethod": "MOCK",
+    "items": [
+      {
+        "quantity": 2,
+        "productId": 1,
+        "unitPrice": "18.00",
+        "lineAmount": "36.00",
+        "skuSnapshot": "CSU-LMK-NOTE-01",
+        "coverImageSnapshot": "images/catalog-placeholder.svg",
+        "productNameSnapshot": "\u6f47\u6e58\u6821\u533a\u56fe\u4e66\u9986\u65b9\u683c\u672c"
+      },
+      {
+        "quantity": 1,
+        "productId": 56,
+        "unitPrice": "49.00",
+        "lineAmount": "49.00",
+        "skuSnapshot": "CSU-GRAD-BOX-01",
+        "coverImageSnapshot": "images/catalog-placeholder.svg",
+        "productNameSnapshot": "\u4e2d\u5357\u6bd5\u4e1a\u7eaa\u5ff5\u793c\u76d2"
+      }
+    ],
+    "products": {
+      "1": {
+        "sku": "CSU-LMK-NOTE-01",
+        "stock": 8,
+        "version": 1,
+        "price": "18.00",
+        "status": "ON_SALE"
+      },
+      "56": {
+        "sku": "CSU-GRAD-BOX-01",
+        "stock": 11,
+        "version": 2,
+        "price": "49.00",
+        "status": "ON_SALE"
+      }
+    },
+    "cart": [
+      {
+        "userId": 1,
+        "productId": 1,
+        "quantity": 2,
+        "version": 0
+      },
+      {
+        "userId": 1,
+        "productId": 56,
+        "quantity": 1,
+        "version": 0
+      }
+    ],
+    "dashboard": {
+      "paid": 2,
+      "draft": 6,
+      "onSale": 54,
+      "enabled": 2,
+      "disabled": 1
+    },
+    "sevenCounts": [
+      4,
+      15,
+      60,
+      100,
+      6,
+      11,
+      22
+    ]
+  },
+  "after": {
+    "status": "SHIPPED",
+    "total": "85.00",
+    "paymentMethod": "MOCK",
+    "items": [
+      {
+        "quantity": 2,
+        "productId": 1,
+        "unitPrice": "18.00",
+        "lineAmount": "36.00",
+        "skuSnapshot": "CSU-LMK-NOTE-01",
+        "coverImageSnapshot": "images/catalog-placeholder.svg",
+        "productNameSnapshot": "\u6f47\u6e58\u6821\u533a\u56fe\u4e66\u9986\u65b9\u683c\u672c"
+      },
+      {
+        "quantity": 1,
+        "productId": 56,
+        "unitPrice": "49.00",
+        "lineAmount": "49.00",
+        "skuSnapshot": "CSU-GRAD-BOX-01",
+        "coverImageSnapshot": "images/catalog-placeholder.svg",
+        "productNameSnapshot": "\u4e2d\u5357\u6bd5\u4e1a\u7eaa\u5ff5\u793c\u76d2"
+      }
+    ],
+    "products": {
+      "1": {
+        "sku": "CSU-LMK-NOTE-01",
+        "stock": 8,
+        "version": 1,
+        "price": "18.00",
+        "status": "ON_SALE"
+      },
+      "56": {
+        "sku": "CSU-GRAD-BOX-01",
+        "stock": 11,
+        "version": 2,
+        "price": "49.00",
+        "status": "ON_SALE"
+      }
+    },
+    "cart": [
+      {
+        "userId": 1,
+        "productId": 1,
+        "quantity": 2,
+        "version": 0
+      },
+      {
+        "userId": 1,
+        "productId": 56,
+        "quantity": 1,
+        "version": 0
+      }
+    ],
+    "dashboard": {
+      "paid": 2,
+      "draft": 6,
+      "onSale": 54,
+      "enabled": 2,
+      "disabled": 1
+    },
+    "sevenCounts": [
+      4,
+      15,
+      60,
+      100,
+      6,
+      11,
+      22
+    ]
+  }
+}

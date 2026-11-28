@@ -1,0 +1,511 @@
+[
+  {
+    "id": "TST-01",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Fresh public home/theme/product list/detail values match current SQL.",
+    "result": "PASS",
+    "observed_segments": {
+      "serial": {
+        "passed": true,
+        "detail": {
+          "checks": 19
+        },
+        "at": "2026-11-28T09:37:33.168499+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-02",
+    "required_segments": [
+      "serial",
+      "home-edges"
+    ],
+    "assertion_plan": "Home newest3/featured4 exact ON_SALE ordering including zero stock and ties.",
+    "result": "PASS",
+    "observed_segments": {
+      "home-edges": {
+        "passed": true,
+        "detail": {
+          "checks": 38
+        },
+        "at": "2026-11-28T09:36:51.785905+00:00"
+      },
+      "serial": {
+        "passed": true,
+        "detail": {
+          "checks": 6
+        },
+        "at": "2026-11-28T09:37:34.491563+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-03",
+    "required_segments": [
+      "serial",
+      "combined-filters"
+    ],
+    "assertion_plan": "Theme/type/literal q/four whitelisted sorts/page/count/retained filters and invalid cases.",
+    "result": "PASS",
+    "observed_segments": {
+      "combined-filters": {
+        "passed": true,
+        "detail": {
+          "checks": 32
+        },
+        "at": "2026-11-28T09:36:57.241757+00:00"
+      },
+      "serial": {
+        "passed": true,
+        "detail": {
+          "checks": 286
+        },
+        "at": "2026-11-28T09:38:27.863027+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-04",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Unknown/DRAFT404, soldout browse409add, no-album cover and actual browser image fallback/shared resource.",
+    "result": "PASS",
+    "observed_segments": {
+      "serial": {
+        "passed": true,
+        "detail": {
+          "checks": 40
+        },
+        "at": "2026-11-28T09:38:39.562961+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-05",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Dual-end enabled/disabled/wrong-role/unknown/wrong-password login; no usable failed session or raw credentials.",
+    "result": "PASS",
+    "observed_segments": {
+      "serial": {
+        "passed": true,
+        "detail": {
+          "checks": 126
+        },
+        "at": "2026-11-28T09:39:22.067720+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-06",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "One CookieJar independently logs both applications; each logout only ends own identity.",
+    "result": "PASS",
+    "observed_segments": {
+      "serial": {
+        "passed": true,
+        "detail": {
+          "checks": 58
+        },
+        "at": "2026-11-28T09:39:39.954043+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-07",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Logout/disabled/stale identity redirects before CSRF and refuses with zero DB changes.",
+    "result": "PASS",
+    "observed_segments": {
+      "serial": {
+        "passed": true,
+        "detail": {
+          "checks": 17
+        },
+        "at": "2026-11-28T09:39:47.802203+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-08",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Add merge and full400/403/404/409 matrix,1-99 and20/21SKU boundaries.",
+    "result": "PASS",
+    "observed_segments": {
+      "serial": {
+        "passed": true,
+        "detail": {
+          "checks": 445
+        },
+        "at": "2026-11-28T09:42:46.541720+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-09",
+    "required_segments": [
+      "serial",
+      "restart",
+      "invalid-badges"
+    ],
+    "assertion_plan": "Cart and SUM badge per account/public/errors; logout/relogin/both-JAR restart persistence.",
+    "result": "NOT_RUN",
+    "observed_segments": {
+      "invalid-badges": {
+        "passed": true,
+        "detail": {
+          "checks": 70
+        },
+        "at": "2026-11-28T09:37:21.966253+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-10",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Foreign row403, missing404, old version409, same quantity valid-version no-op.",
+    "result": "PASS",
+    "observed_segments": {
+      "serial": {
+        "passed": true,
+        "detail": {
+          "checks": 70
+        },
+        "at": "2026-11-28T09:43:09.640837+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-11",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "DRAFT/soldout/lowstock invalid lines remain and block whole checkout, still removable, badge includes quantities.",
+    "result": "PASS",
+    "observed_segments": {
+      "serial": {
+        "passed": true,
+        "detail": {
+          "checks": 124
+        },
+        "at": "2026-11-28T09:44:00.867567+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-12",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Receiver bounds and script text400; valid fields plus tampered amounts/owner still server85.",
+    "result": "PASS",
+    "observed_segments": {
+      "serial": {
+        "passed": true,
+        "detail": {
+          "checks": 52
+        },
+        "at": "2026-11-28T09:44:21.734780+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-13",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Token replacement/expiry/other-session and cart/price/quantity changes409 retaining all rows.",
+    "result": "PASS",
+    "observed_segments": {
+      "serial": {
+        "passed": true,
+        "detail": {
+          "checks": 122
+        },
+        "at": "2026-11-28T09:45:40.643600+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-14",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Actual fresh85 POST:1master2items,10/12→8/11,versions+1,confirmed cart cleared/badge0.",
+    "result": "NOT_RUN",
+    "observed_segments": {},
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-15",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Confirmed stock shortage or DRAFT fails entire order with ten-table equality and cart retained.",
+    "result": "FAIL",
+    "observed_segments": {
+      "serial": {
+        "passed": false,
+        "detail": {
+          "exception": "URLError",
+          "message": "<urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>",
+          "checks": 0
+        },
+        "at": "2026-11-28T09:45:43.938798+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-18",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Other owner detail/payment/cancel404 despite forged user_id; no original detail exposure or writes.",
+    "result": "NOT_RUN",
+    "observed_segments": {},
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-19",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "After actual85 change product name/price/cover/DRAFT; both details and later payment retain transaction snapshots.",
+    "result": "NOT_RUN",
+    "observed_segments": {},
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-20",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "FAILURE→SUCCESS→SUCCESS replay preserves first MOCK receipt/time; payment fault leaves no partial fields.",
+    "result": "NOT_RUN",
+    "observed_segments": {},
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-21",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Two-line cancellation refunds exact quantities/version once, does not modify current cart, duplicate no-op.",
+    "result": "NOT_RUN",
+    "observed_segments": {},
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-22",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "DRAFT products still refunded as DRAFT; cancelled payment/shipment conflict409 and no writes.",
+    "result": "NOT_RUN",
+    "observed_segments": {},
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-25",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Real category/child/SKU create, generated ID readback,21+suffix32 and22rejection, bad hierarchy/duplicate conflicts.",
+    "result": "NOT_RUN",
+    "observed_segments": {},
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-26",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Child or any product reference blocks deletion409; empty category can be deleted.",
+    "result": "NOT_RUN",
+    "observed_segments": {},
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-27",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Old product edit after order/refund version changes409, sku/stock cannot be overwritten.",
+    "result": "NOT_RUN",
+    "observed_segments": {},
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-28",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Restock parameter/overflow zero writes; buy2+restock3 concurrent from10ends11 and versions+2.",
+    "result": "NOT_RUN",
+    "observed_segments": {},
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-29",
+    "required_segments": [
+      "serial",
+      "completed-compat"
+    ],
+    "assertion_plan": "Pending/cancelled409, paid→shipped firsttime/replay stable; pay/ship race only legal ordering.",
+    "result": "NOT_RUN",
+    "observed_segments": {},
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-30",
+    "required_segments": [
+      "serial",
+      "completed-compat"
+    ],
+    "assertion_plan": "Both order lists exactCI/status/page; CUSTOMER userId AND, unknown/admin404 and no owner leak.",
+    "result": "NOT_RUN",
+    "observed_segments": {},
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-31",
+    "required_segments": [
+      "serial",
+      "admin-security"
+    ],
+    "assertion_plan": "Text escaping plus missing/wrong/valid CSRF across cart/order/customer/album with statuses/no partial write.",
+    "result": "NOT_RUN",
+    "observed_segments": {
+      "serial": {
+        "passed": true,
+        "detail": {
+          "checks": 25
+        },
+        "at": "2026-11-28T09:44:29.224881+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-32",
+    "required_segments": [
+      "empty-demo",
+      "restart"
+    ],
+    "assertion_plan": "New empty/demo bootstrap,actual85payment/shipping,other-account cart and both-JAR restart",
+    "result": "NOT_RUN",
+    "observed_segments": {
+      "empty-demo": {
+        "passed": true,
+        "detail": {
+          "checks": 87
+        },
+        "at": "2026-11-28T09:36:31.972478+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-33",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Graduation entry by code, type/search/page keep theme; independent gift SKU theme/type.",
+    "result": "PASS",
+    "observed_segments": {
+      "serial": {
+        "passed": true,
+        "detail": {
+          "checks": 51
+        },
+        "at": "2026-11-28T09:38:46.340537+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-34",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Actual2gift98 order and cancel changes only gift inventory; component SKU quantities unaffected.",
+    "result": "NOT_RUN",
+    "observed_segments": {},
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-37",
+    "required_segments": [
+      "serial",
+      "empty-demo"
+    ],
+    "assertion_plan": "Five SQL/card/list counts match after publish/pay/ship/status; zero-sale included; ADMIN-only empty=0; natural denied-query error not zero.",
+    "result": "NOT_RUN",
+    "observed_segments": {
+      "empty-demo": {
+        "passed": true,
+        "detail": {
+          "checks": 48
+        },
+        "at": "2026-11-28T09:36:20.844308+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-38",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "CUSTOMER-only q literals/status/pages/profile/linked orders; no-order valid and invalid/admin boundaries.",
+    "result": "NOT_RUN",
+    "observed_segments": {},
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-39",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Status+monotonic microstamp/same-state no-op,old sessions clear incl silent disable-enable; concurrent disable/write legal outcome.",
+    "result": "NOT_RUN",
+    "observed_segments": {},
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-40",
+    "required_segments": [
+      "serial"
+    ],
+    "assertion_plan": "Real album add/edit/order/noop/remove/fallback/version/path/ownership constraints+same-path bytes; concurrent edit/album one winner.",
+    "result": "NOT_RUN",
+    "observed_segments": {},
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  }
+]

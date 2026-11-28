@@ -31,7 +31,8 @@ public final class ProductController {
     @GetMapping("/products")
     public String list(@RequestParam MultiValueMap<String, String> parameters, Model model) {
         ProductQuery query = ProductQuery.bind(single(parameters, "categoryId"), single(parameters, "q"),
-                single(parameters, "status"), single(parameters, "page"), single(parameters, "size"));
+                single(parameters, "status"), single(parameters, "stockAlert"),
+                single(parameters, "page"), single(parameters, "size"));
         ProductPage page = products.list(query);
         model.addAttribute("query", query);
         model.addAttribute("products", page.products());

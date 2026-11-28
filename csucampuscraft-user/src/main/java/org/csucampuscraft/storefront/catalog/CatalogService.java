@@ -63,6 +63,43 @@ public class CatalogService {
         return new ProductDetail(product, theme, category, images.selectForProduct(productId));
     }
 
+    public TopicShowcase topics() {
+        List<Category> themes = categories.listTopLevelThemes();
+        List<TopicSection> sections = new java.util.ArrayList<>();
+        for (Category theme : themes) {
+            String code = theme.getCode() == null ? "" : theme.getCode().toUpperCase();
+            String badge = switch (code) {
+                case "LANDMARK" -> "ARCHIVE 01 // LANDMARK";
+                case "COLLEGE" -> "ARCHIVE 02 // ACADEMY";
+                case "CLUB" -> "ARCHIVE 03 // YOUTH CLUB";
+                case "SPORTS" -> "ARCHIVE 04 // STADIUM";
+                case "GRADUATION" -> "ARCHIVE 05 // COMMENCEMENT";
+                default -> "ARCHIVE // THEME";
+            };
+            String subtitle = switch (code) {
+                case "LANDMARK" -> "岳麓山麓与玉带河畔的校园建筑记忆";
+                case "COLLEGE" -> "知行合一、经世致用的学科精神符号";
+                case "CLUB" -> "镜头、舞台与青年创作者的课余现场";
+                case "SPORTS" -> "潇湘体育场跑道上的汗水与荣誉记录";
+                case "GRADUATION" -> "致敬求学岁月的独立礼盒与同窗寄语";
+                default -> "探索校园主题文具与纪念周边";
+            };
+            String story = switch (code) {
+                case "LANDMARK" -> "从潇湘校区新图书馆的几何立面到校史馆与玉带河石桥，将校园日常穿行的坐标浓缩进方格本、书签与桌面纪念贴。";
+                case "COLLEGE" -> "融合计算机代码终端、材料科学晶格与建筑线稿美学，为不同专业背景的同学打造兼具实用度与身份认同的学习装备。";
+                case "CLUB" -> "记录摄影采风、校园乐队排练与志愿服务点滴，以高辨识度的胶片取景框、舞台徽章和手账本定格社团时光。";
+                case "SPORTS" -> "围绕田径赛场与校运会传统设计训练便利贴、赛事记录册与金属纪念章，陪伴每一次晨跑与团队竞技。";
+                case "GRADUATION" -> "毕业季限定企划，涵盖留言册、祝福卡与独立成品礼盒，支持整套收藏或单品自由选购。";
+                default -> "围绕校园文化企划的原创主题系列。";
+            };
+            sections.add(new TopicSection(theme, badge, subtitle, story,
+                    products.selectPublicByTheme(theme.getId(), 3)));
+        }
+        return new TopicShowcase(List.copyOf(sections),
+                products.selectPublicBySku("CSU-GRAD-BOX-01"),
+                categoryMapper.selectRootByCode("GRADUATION"));
+    }
+
     private Category requireTheme(long categoryId) {
         if (categoryId <= 0) throw notFound("THEME_NOT_FOUND", "未找到请求的校园主题。");
         Category theme = categoryMapper.selectById(categoryId);

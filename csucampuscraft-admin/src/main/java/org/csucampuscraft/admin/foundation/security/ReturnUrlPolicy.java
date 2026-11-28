@@ -16,7 +16,8 @@ public final class ReturnUrlPolicy {
             Pattern.compile("/categories(?:/new|/[1-9][0-9]*/edit)?"),
             Pattern.compile("/products(?:/new|/[1-9][0-9]*/(?:edit|images))?"),
             Pattern.compile("/orders(?:/[A-Za-z0-9_-]{1,40})?"),
-            Pattern.compile("/customers(?:/[1-9][0-9]*)?")
+            Pattern.compile("/customers(?:/[1-9][0-9]*)?"),
+            Pattern.compile("/reviews")
     );
 
     public String resolve(String returnUrl, String defaultPath) {

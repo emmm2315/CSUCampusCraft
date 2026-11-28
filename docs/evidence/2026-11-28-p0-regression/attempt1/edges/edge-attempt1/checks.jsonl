@@ -1,0 +1,32 @@
+{"at": "2026-11-28T17:41:52.330+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:41:52.652+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:41:52.736+08:00", "case": "user GET /cart status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:41:53.833+08:00", "case": "user POST /cart/items status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:41:53.834+08:00", "case": "TST-08 empty quantity expected error code", "passed": false, "facts": {"status": 400, "code": []}}
+{"at": "2026-11-28T17:41:53.863+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:41:53.909+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:41:53.921+08:00", "case": "user GET /cart status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:41:54.036+08:00", "case": "user POST /cart/items status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:41:54.036+08:00", "case": "TST-10 actual add redirects to cart", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:41:54.099+08:00", "case": "user POST /cart/items/16/quantity status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:41:54.147+08:00", "case": "TST-10 changed quantity increments version", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:41:55.105+08:00", "case": "user POST /cart/items/16/remove status", "passed": true, "facts": {"actual": 409, "expected": 409}}
+{"at": "2026-11-28T17:41:55.106+08:00", "case": "TST-10 stale remove expected error code", "passed": false, "facts": {"status": 409, "code": []}}
+{"at": "2026-11-28T17:41:55.125+08:00", "case": "admin GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:41:55.418+08:00", "case": "admin POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:41:55.470+08:00", "case": "admin GET /customers/1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:41:55.561+08:00", "case": "admin GET /orders?userId=1&status=ALL&size=1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:41:55.562+08:00", "case": "TST-38 linked page2 unchanged customer filter", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:41:55.579+08:00", "case": "admin GET /orders?orderNo=&status=ALL&userId=1&page=2&size=1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:41:55.634+08:00", "case": "TST-38 actual filtered second page matches independent SQL", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:41:55.654+08:00", "case": "admin GET /orders?userId=1&status=PENDING_PAYMENT&orderNo=demo-202611-al-01&size=1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:41:55.655+08:00", "case": "TST-38 combined valid user status exact number one match", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:41:55.666+08:00", "case": "admin GET /orders?userId=2&status=PENDING_PAYMENT&orderNo=demo-202611-al-01&size=1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:41:55.667+08:00", "case": "TST-38 combined same order other customer empty", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:41:55.673+08:00", "case": "admin GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:41:55.720+08:00", "case": "admin POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:41:55.728+08:00", "case": "admin GET /customers/1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:41:57.752+08:00", "case": "admin POST /customers/1/status status", "passed": true, "facts": {"actual": 403, "expected": 403}}
+{"at": "2026-11-28T17:41:57.753+08:00", "case": "TST-39 active wrong-role session expected error code", "passed": true, "facts": {"status": 403, "code": ["AUTH_ROLE_FORBIDDEN"]}}
+{"at": "2026-11-28T17:41:58.885+08:00", "case": "TST-39 active wrong-role session ten-table zero write", "passed": true, "facts": {"status": 403}}
+{"at": "2026-11-28T17:42:00.058+08:00", "case": "TST-39 all ten tables restored from role-only fixture", "passed": true, "facts": {}}
