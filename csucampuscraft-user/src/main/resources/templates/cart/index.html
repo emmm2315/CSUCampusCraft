@@ -44,6 +44,14 @@
     </section>
 
     <th:block th:if="${!cart.empty}">
+        <div class="panel ef-mobile-summary-bar" aria-label="购物车金额与状态速览">
+            <div class="ef-mobile-summary-copy">
+                <span class="field-help" th:text="${cart.itemCount + ' 种 · ' + cart.quantity + ' 件' + (cart.hasInvalidItems ? '（含 ' + cart.invalidCount + ' 种失效）' : ' · 有效小计')}">有效小计</span>
+                <strong class="ef-number" th:text="${'¥' + #numbers.formatDecimal(cart.validSubtotal,1,'NONE',2,'POINT')}">¥0.00</strong>
+            </div>
+            <a class="button button-secondary ef-jump-btn" href="#cart-summary-title"
+               th:text="${cart.hasInvalidItems ? '查看结算要求 ↓' : '前往结算区 ↓'}">前往结算区 ↓</a>
+        </div>
         <div class="alert alert-warning" th:if="${cart.hasInvalidItems}" role="status" data-cart-invalid-notice data-ef-notice>
             <p>购物车中有 <strong th:text="${cart.invalidCount}">0</strong> 种失效商品，请调整数量或移除后再结算。</p>
             <p>下架、售罄和超库存条目仍保留在车中，也计入导航件数。</p>

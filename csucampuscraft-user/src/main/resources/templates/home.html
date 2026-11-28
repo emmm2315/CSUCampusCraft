@@ -17,7 +17,22 @@
             </div>
         </div>
         <div class="ef-hero-aside">
-            <!-- 首屏精选文创速览，消除右侧空白并直达真实单品 -->
+            <form class="catalog-search ef-hero-search" method="get" th:action="@{/products}" role="search">
+                <label for="home-query">搜索校园文创</label>
+                <div class="catalog-search-controls">
+                    <input id="home-query" type="search" name="q" placeholder="输入商品名称（如：方格本、礼盒）" aria-describedby="home-query-help">
+                    <button type="submit">搜索</button>
+                </div>
+                <p id="home-query-help" class="field-help">支持名称字面匹配，最多 120 个字符</p>
+                <div class="ef-hero-tags" aria-label="常用搜索词">
+                    <span class="field-help">常用搜索：</span>
+                    <a class="ef-tag-link" th:href="@{/products(q='方格本')}">方格本</a>
+                    <a class="ef-tag-link" th:href="@{/products(q='徽章')}">徽章</a>
+                    <a class="ef-tag-link" th:href="@{/products(q='礼盒')}">毕业礼盒</a>
+                    <a class="ef-tag-link" th:href="@{/products(q='书签')}">书签</a>
+                </div>
+            </form>
+            <!-- 首屏精选文创速览：置于搜索之后，兼顾移动端检索可达性与桌面端单品直达 -->
             <div class="ef-hero-showcase" th:if="${!#lists.isEmpty(featuredProducts)}" aria-label="精选文创速览">
                 <div class="ef-hero-showcase-head">
                     <span class="ef-eyebrow">CURATED SPECIMENS</span>
@@ -34,26 +49,11 @@
                     </a>
                 </div>
             </div>
-            <form class="catalog-search ef-hero-search" method="get" th:action="@{/products}" role="search">
-                <label for="home-query">搜索校园文创</label>
-                <div class="catalog-search-controls">
-                    <input id="home-query" type="search" name="q" placeholder="输入商品名称（如：方格本、礼盒）" aria-describedby="home-query-help">
-                    <button type="submit">搜索</button>
-                </div>
-                <p id="home-query-help" class="field-help">支持名称字面匹配，最多 120 个字符</p>
-                <div class="ef-hero-tags" aria-label="常用检索词">
-                    <span class="field-help">热搜：</span>
-                    <a class="ef-tag-link" th:href="@{/products(q='方格本')}">方格本</a>
-                    <a class="ef-tag-link" th:href="@{/products(q='徽章')}">徽章</a>
-                    <a class="ef-tag-link" th:href="@{/products(q='礼盒')}">毕业礼盒</a>
-                    <a class="ef-tag-link" th:href="@{/products(q='书签')}">书签</a>
-                </div>
-            </form>
         </div>
     </header>
 
     <section class="graduation-banner ef-graduation" th:if="${graduationTheme != null}"
-             aria-labelledby="graduation-heading" data-graduation-section data-ef-reveal>
+             aria-labelledby="graduation-heading" data-graduation-section data-ef-reveal data-ef-scroll-reveal>
         <div>
             <p class="eyebrow">毕业专区 · COMMENCEMENT SPECIAL</p>
             <h2 id="graduation-heading" th:text="${graduationTheme.name + '专区'}">毕业纪念专区</h2>
@@ -67,7 +67,7 @@
         </div>
     </section>
 
-    <section class="panel catalog-section" aria-labelledby="themes-heading">
+    <section class="panel catalog-section" aria-labelledby="themes-heading" data-ef-scroll-reveal>
         <div class="section-heading ef-section-head">
             <div>
                 <p class="ef-eyebrow">CAMPUS THEMES</p><h2 id="themes-heading">校园主题</h2>
@@ -93,7 +93,7 @@
         </ul>
     </section>
 
-    <section class="catalog-section" aria-labelledby="newest-heading" data-section="newest">
+    <section class="catalog-section" aria-labelledby="newest-heading" data-section="newest" data-ef-scroll-reveal>
         <div class="section-heading ef-section-head">
             <div><p class="eyebrow">校园新品</p><p class="ef-eyebrow">NEW ARRIVALS</p><h2 id="newest-heading">新品上架</h2></div>
             <a th:href="@{/products(type='ALL',sort='NEWEST',page=1,size=6)}">查看全部新品</a>
@@ -104,7 +104,7 @@
         </div>
     </section>
 
-    <section class="catalog-section" aria-labelledby="featured-heading" data-section="featured">
+    <section class="catalog-section" aria-labelledby="featured-heading" data-section="featured" data-ef-scroll-reveal>
         <div class="section-heading ef-section-head">
             <div><p class="eyebrow">日常文创</p><p class="ef-eyebrow">FEATURED COLLECTION</p><h2 id="featured-heading">精选推荐</h2></div>
             <a th:href="@{/products(type='ALL',sort='DEFAULT',page=1,size=6)}">浏览全部商品</a>

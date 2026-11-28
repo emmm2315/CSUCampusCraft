@@ -6,13 +6,18 @@
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const introClasses = ["ef-enter-strip", "ef-enter-kicker", "ef-enter-title", "ef-enter-title-secondary", "ef-enter-panel", "ef-enter-row", "ef-enter-number"];
     const owned = new Set();
+    const scrollPending = new Set();
     const detailStates = new Set();
     let initialized = false;
     let introExpired = false;
     let themeGeneration = 0;
     let themeRun = null;
     let parallaxFrame = 0;
+    let scrollFrame = 0;
+    let scrollObserver = null;
+    let lastScrollY = 0;
     let hero = null;
+    let siteHeader = null;
     let pointer = { x: 0, y: 0 };
 
     const enabled = () => !reduce.matches && root.classList.contains("ef-motion");
@@ -214,8 +219,8 @@
         // A pseudo-element paints both fill and its contrasting text at the same edge.
         // Original DOM text remains the only label consumed by submit-state logic.
         if (typeof MutationObserver !== "function" || typeof CSS === "undefined" || !CSS.supports("content", 'attr(data-ef-label) / ""')) return;
-        // Summary keeps its native label/caret geometry and immediate contrast feedback.
-        const selector = "button, a.button, .ef-btn:not(summary)";
+        // Summary and compact inline micro-controls keep immediate contrast feedback.
+        const selector = "button:not(.ef-copy-btn):not(.ef-step-btn):not(.ef-zoom-trigger):not(.ef-lightbox-btn), a.button, .ef-btn:not(summary)";
         const sync = (button) => {
             if (!(button instanceof HTMLElement)) return;
             const text = button.textContent.replace(/\s+/g, " ").trim();
@@ -239,6 +244,97 @@
         pointer = { x: 0, y: 0 };
         root.style.removeProperty("--ef-parallax-x");
         root.style.removeProperty("--ef-parallax-y");
+        root.style.removeProperty("--ef-contour-a-y");
+        root.style.removeProperty("--ef-contour-b-y");
+        root.style.removeProperty("--ef-hero-scroll-y");
+    }
+
+    function clearScrollSection(section) {
+        if (!(section instanceof HTMLElement)) return;
+        if (scrollObserver) scrollObserver.unobserve(section);
+        section.classList.remove("ef-scroll-pending", "ef-scroll-in");
+        scrollPending.delete(section);
+    }
+
+    function settleAllScrollReveals() {
+        if (scrollObserver) { scrollObserver.disconnect(); scrollObserver = null; }
+        Array.from(scrollPending).forEach(clearScrollSection);
+    }
+
+    function updateScrollState() {
+        scrollFrame = 0;
+        const y = Math.max(0, window.scrollY || 0);
+        const delta = y - lastScrollY;
+        lastScrollY = y;
+
+        root.classList.toggle("ef-scrolled", y > 18);
+
+        const maxScroll = Math.max(0, root.scrollHeight - window.innerHeight);
+        const progress = maxScroll > 8 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+        root.style.setProperty("--ef-scroll-progress", progress.toFixed(4));
+
+        const headerHasFocus = siteHeader instanceof HTMLElement && siteHeader.contains(document.activeElement);
+        if (window.innerWidth <= 760 && !headerHasFocus) {
+            if (y <= 132 || delta < -6) root.classList.remove("ef-header-tucked");
+            else if (delta > 10 && y > 148) root.classList.add("ef-header-tucked");
+        } else {
+            root.classList.remove("ef-header-tucked");
+        }
+
+        if (!enabled()) {
+            root.style.removeProperty("--ef-contour-a-y");
+            root.style.removeProperty("--ef-contour-b-y");
+            root.style.removeProperty("--ef-hero-scroll-y");
+            return;
+        }
+        const scale = factor();
+        const contourAY = Math.max(-76, -y * 0.075) * scale;
+        const contourBY = Math.min(52, y * 0.05) * scale;
+        const heroShiftY = Math.min(24, y * 0.08) * scale;
+        root.style.setProperty("--ef-contour-a-y", contourAY.toFixed(2) + "px");
+        root.style.setProperty("--ef-contour-b-y", contourBY.toFixed(2) + "px");
+        root.style.setProperty("--ef-hero-scroll-y", heroShiftY.toFixed(2) + "px");
+    }
+
+    function wireScrollMotion() {
+        siteHeader = document.querySelector(".site-header");
+        lastScrollY = Math.max(0, window.scrollY || 0);
+        const schedule = () => {
+            if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollState);
+        };
+        window.addEventListener("scroll", schedule, { passive: true });
+        window.addEventListener("resize", schedule, { passive: true });
+        updateScrollState();
+    }
+
+    function wireScrollReveal() {
+        if (!enabled() || typeof IntersectionObserver !== "function") return;
+        const main = document.getElementById("main-content");
+        if (!main) return;
+        const candidates = Array.from(main.querySelectorAll("[data-ef-scroll-reveal]")).filter((section) => {
+            if (!(section instanceof HTMLElement) || !section.getClientRects().length) return false;
+            if (section.matches(".error-summary") || section.querySelector(".error-summary")) return false;
+            return section.getBoundingClientRect().top > window.innerHeight * 0.98;
+        });
+        if (!candidates.length) return;
+        let userScrolled = (window.scrollY || 0) > 4;
+        window.addEventListener("scroll", () => { if ((window.scrollY || 0) > 4) userScrolled = true; }, { passive: true });
+        scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const section = entry.target;
+                if (!(section instanceof HTMLElement)) return;
+                if (scrollObserver) scrollObserver.unobserve(section);
+                if (!enabled() || !userScrolled || (section.contains(document.activeElement) && document.activeElement !== document.body)) {
+                    clearScrollSection(section);
+                    return;
+                }
+                section.classList.add("ef-scroll-in");
+                scrollPending.add(section);
+                window.setTimeout(() => clearScrollSection(section), duration("--ef-dur-scroll-reveal", 380) + 60);
+            });
+        }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+        candidates.forEach((section) => scrollObserver.observe(section));
     }
 
     function wireParallax() {
@@ -263,6 +359,7 @@
 
     function stopMotion() {
         finishIntro();
+        settleAllScrollReveals();
         cancelTheme();
         resetParallax();
         detailStates.forEach((state) => {
@@ -287,10 +384,14 @@
             wireDetails();
             wireParallax();
             if (!reduce.matches) root.classList.add("ef-motion");
+            wireScrollMotion();
             entrance();
+            wireScrollReveal();
             document.addEventListener("focusin", (event) => {
                 if (!(event.target instanceof Element)) return;
+                if (siteHeader && siteHeader.contains(event.target)) root.classList.remove("ef-header-tucked");
                 Array.from(owned).forEach((element) => { if (element.contains(event.target)) clearIntro(element); });
+                Array.from(scrollPending).forEach((section) => { if (section.contains(event.target)) clearScrollSection(section); });
             });
             document.addEventListener("pointerover", (event) => {
                 if (!(event.target instanceof Element)) return;

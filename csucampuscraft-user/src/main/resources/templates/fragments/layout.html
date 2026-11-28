@@ -35,17 +35,18 @@
             </a>
             <a th:if="${appId == 'user'}" th:href="@{/orders}" data-orders-link>我的订单</a>
             <a th:if="${appId == 'user' and currentUser != null}" th:href="@{/account}" data-account-link>个人中心</a>
-            <span class="app-label" th:text="${appId == 'admin' ? '管理端' : '用户端'}">用户端</span>
-            <a th:if="${currentUser == null}" th:href="@{/login}">登录</a>
-            <span th:if="${currentUser != null}" class="app-label" data-current-user
+            <span class="app-label ef-nav-aux" th:text="${appId == 'admin' ? '管理端' : '用户端'}">用户端</span>
+            <a th:if="${currentUser == null}" class="ef-nav-auth" th:href="@{/login}">登录</a>
+            <span th:if="${currentUser != null}" class="app-label ef-nav-aux" data-current-user
                   th:text="${currentUser.displayName}">当前用户</span>
-            <form th:if="${currentUser != null}" method="post" th:action="@{/logout}" data-submit-state data-logout-form>
+            <form class="ef-nav-aux" th:if="${currentUser != null}" method="post" th:action="@{/logout}" data-submit-state data-logout-form>
                 <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
                 <button type="submit" class="button-secondary">退出</button>
             </form>
-            <button class="button-secondary ef-theme-toggle" type="button" hidden aria-pressed="false" aria-label="切换为深色外观"><span class="ef-theme-label">深色外观</span></button>
+            <button class="button-secondary ef-theme-toggle ef-nav-aux" type="button" hidden aria-pressed="false" aria-label="切换为深色外观"><span class="ef-theme-label">深色外观</span></button>
         </nav>
     </div>
+    <div class="ef-scroll-bar" aria-hidden="true"><i></i></div>
 </header>
 <div class="container global-alerts" aria-label="全局提示区">
     <th:block th:replace="~{fragments/alerts :: global}"></th:block>

@@ -2142,3 +2142,764 @@ html:not(.ef-motion) *, html:not(.ef-motion) *::before, html:not(.ef-motion) *::
 @media (prefers-reduced-motion: reduce) {
     :is(button, .button, input[type="submit"], .ef-btn, summary.button):active { transform: none !important; }
 }
+
+/* === Round 2: Sticky Command Nav, Scroll Parallax & Reveal, and Mobile Task-First Hierarchy === */
+
+/* 1) Sticky Tri-Strip + Tactical Command Header + Live Scroll Telemetry Bar */
+.ef-tri {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+}
+.site-header {
+    position: sticky;
+    top: 3px;
+    z-index: 59;
+    background: var(--ef-command);
+}
+.ef-scroll-bar {
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, .07);
+    overflow: hidden;
+    pointer-events: none;
+}
+.ef-scroll-bar > i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--ef-signal);
+    transform: scaleX(var(--ef-scroll-progress, 0));
+    transform-origin: left center;
+}
+@media (min-width: 761px) {
+    html.ef-scrolled .site-header {
+        background: rgba(22, 22, 22, .96);
+        border-bottom-color: #4D4D46;
+    }
+    html.ef-scrolled .site-header-inner {
+        min-height: 56px;
+        padding-block: 6px;
+    }
+    html.ef-scrolled .brand-mark {
+        width: 38px;
+        min-width: 38px;
+        height: 38px;
+        font-size: 14px;
+    }
+    html.ef-scrolled .ef-brand-caption {
+        display: none;
+    }
+    html.ef-scrolled .site-nav > a,
+    html.ef-scrolled .site-nav button {
+        min-height: 38px;
+        padding-block: 6px;
+    }
+}
+@media (max-width: 760px) {
+    html {
+        scroll-padding-top: 120px;
+    }
+    .site-header-inner {
+        min-height: 0;
+        padding-block: 8px;
+        gap: 6px 10px;
+    }
+    .brand-mark {
+        width: 36px;
+        min-width: 36px;
+        height: 36px;
+        font-size: 13px;
+    }
+    .ef-brand-name {
+        font-size: 17px;
+    }
+    .ef-brand-caption {
+        display: none;
+    }
+    .site-nav {
+        gap: 4px;
+    }
+    .site-nav > a {
+        min-height: 36px;
+        padding: 5px 9px;
+        font-size: 13px;
+    }
+    .site-nav button {
+        min-height: 36px;
+        padding: 5px 10px;
+        font-size: 12.5px;
+    }
+    .site-nav .quantity-badge {
+        min-width: 20px;
+        min-height: 20px;
+        font-size: 11px;
+    }
+    .site-nav .app-label:not([data-current-user]) {
+        font-size: 11px;
+        padding: 2px 6px;
+    }
+    .site-nav [data-current-user] {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+    html.ef-header-tucked .ef-tri {
+        transform: translateY(-100%);
+    }
+    html.ef-header-tucked .site-header {
+        transform: translateY(calc(-100% - 4px));
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .ef-tri,
+    .site-header {
+        transition: transform 220ms var(--ef-snap), background-color 180ms var(--ef-mech), border-color 180ms var(--ef-mech);
+    }
+    .site-header-inner,
+    .brand-mark {
+        transition: min-height 180ms var(--ef-snap), padding 180ms var(--ef-snap), width 180ms var(--ef-snap), height 180ms var(--ef-snap);
+    }
+}
+
+/* 2) U04 / A01 Login: Form-First on Mobile, Balanced Dual-Column on Desktop */
+@media (min-width: 901px) {
+    .auth-panel.ef-auth {
+        grid-template-columns: minmax(0, 1fr) minmax(360px, .9fr);
+        column-gap: clamp(32px, 5vw, 84px);
+        row-gap: 16px;
+        align-items: start;
+    }
+    .ef-auth > .page-heading {
+        grid-column: 1;
+        grid-row: 1;
+        padding-bottom: 0;
+    }
+    .ef-auth > .ef-auth-highlights {
+        grid-column: 1;
+        grid-row: 2;
+        margin-top: 0;
+    }
+    .ef-auth > .ef-auth-body {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+    }
+}
+@media (max-width: 900px) {
+    .main-content:has(> .ef-auth) {
+        padding-top: 16px;
+    }
+    .auth-panel.ef-auth {
+        gap: 16px;
+        margin: 0 auto;
+    }
+    .ef-auth > .page-heading {
+        gap: 6px;
+        margin-bottom: 0;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--ef-rule);
+    }
+    .ef-auth .ef-auth-title {
+        font-size: clamp(28px, 7vw, 36px);
+    }
+    .ef-auth > .page-heading .muted {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .ef-auth-body {
+        padding: 18px 16px;
+    }
+    .ef-auth-body > .field-help:first-child {
+        margin-top: 0;
+        margin-bottom: 10px;
+        font-size: 13px;
+    }
+    .ef-auth .ef-quick-accounts {
+        margin-bottom: 12px;
+        padding: 8px 10px;
+        gap: 6px;
+    }
+    .ef-auth .form-field {
+        margin-bottom: 14px;
+        gap: 6px;
+    }
+    .ef-auth-body > form {
+        margin-block: 12px 14px;
+    }
+    .ef-auth > .ef-auth-highlights {
+        padding: 14px 16px;
+        margin-top: 4px;
+        background: var(--ef-panel);
+        border: 1px solid var(--ef-rule);
+    }
+}
+
+/* 3) U01 Home Hero: Search First, Calmer 3-Card Specimen Strip & 2-Line Titles */
+.ef-hero-showcase {
+    border-top: 1px solid var(--ef-rule);
+    background: var(--ef-paper);
+    padding: 12px 14px;
+}
+.ef-hero-mini-card {
+    background: var(--ef-panel);
+}
+.ef-hero-mini-title {
+    -webkit-line-clamp: 2;
+    min-height: calc(2 * 1.35em);
+}
+.ef-hero-tags {
+    gap: 8px;
+    padding-top: 4px;
+}
+.ef-tag-link {
+    min-height: 32px;
+    padding: 4px 11px;
+}
+@media (max-width: 600px) {
+    .catalog-home-heading.ef-hero {
+        gap: 18px;
+        padding-bottom: 22px;
+    }
+    .ef-wordmark {
+        margin: 4px 0 8px;
+        font-size: clamp(42px, 12vw, 56px);
+    }
+    .ef-hero .ef-actions {
+        margin-top: 12px;
+    }
+    .ef-hero-search {
+        padding: 14px 16px;
+    }
+    .ef-hero-search .catalog-search-controls {
+        flex-wrap: nowrap;
+    }
+    .ef-hero-search .catalog-search-controls > input {
+        flex: 1 1 auto;
+    }
+    .ef-hero-search .catalog-search-controls > button {
+        width: auto;
+        flex: 0 0 auto;
+        padding-inline: 16px 22px;
+    }
+}
+
+/* 4) U02 & Admin Filter Forms: Compact 2-Column Mobile Pairing + Scrollable Table Cue */
+@media (max-width: 600px) {
+    .catalog-filter-panel,
+    [data-page-id="U07"] .orders-filter-panel,
+    .panel.ef-form-section {
+        padding: 14px 16px;
+    }
+    .catalog-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 12px;
+        margin-top: 10px;
+    }
+    .catalog-filter-form .catalog-query-field {
+        grid-column: 1 / -1;
+    }
+    .catalog-filter-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+    .ef-app-admin [data-page-id="A04"] .admin-filter-form > .ef-product-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 12px;
+    }
+    .ef-app-admin [data-page-id="A04"] .admin-filter-form > .ef-product-filter-grid > .form-field:nth-child(1),
+    .ef-app-admin [data-page-id="A04"] .admin-filter-form > .ef-product-filter-grid > .form-field:nth-child(2) {
+        grid-column: 1 / -1;
+    }
+    [data-page-id="A06"] .admin-order-filter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 12px;
+    }
+    [data-page-id="A06"] .admin-order-number-field {
+        grid-column: 1 / -1;
+    }
+    [data-page-id="A08"] .customer-filter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 12px;
+    }
+    [data-page-id="A08"] .customer-filter > .form-field:first-child {
+        grid-column: 1 / -1;
+    }
+}
+@media (max-width: 900px) {
+    .ef-app-admin .table-container caption::after {
+        content: " · ⇄ 可左右滑动查看完整列";
+        font-weight: 500;
+        font-size: 12px;
+        color: var(--ef-ink-2);
+    }
+}
+[data-page-id="A11"] .ef-review-details[open] {
+    flex: 1 1 100%;
+    width: 100%;
+}
+[data-page-id="A11"] .ef-inline-review-form {
+    max-width: 100%;
+    width: 100%;
+}
+
+/* 5) U03 Product Detail: Single Unified Gallery & Mobile Decision-First Order */
+.ef-detail-gallery {
+    margin-top: 0;
+}
+.ef-detail-gallery-head {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+}
+.ef-detail-gallery-head h2 {
+    font-size: 16px;
+}
+.ef-detail-gallery-head .muted {
+    font-size: 13px;
+}
+.ef-detail-gallery .catalog-gallery {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+.ef-detail-gallery .ef-gallery-item {
+    padding: 5px;
+}
+.ef-detail-gallery .ef-gallery-item figcaption {
+    font-size: 11px;
+    line-height: 1.3;
+    padding-top: 4px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+}
+.ef-detail-header,
+.ef-detail-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+.ef-detail-price-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+}
+@media (max-width: 800px) {
+    [data-page-id="U03"] .catalog-breadcrumb {
+        margin-bottom: 14px;
+    }
+    .catalog-detail-main.ef-feature {
+        gap: 16px;
+    }
+    .catalog-detail-info {
+        display: contents;
+    }
+    .ef-detail-header {
+        order: 1;
+        gap: 8px;
+    }
+    .ef-detail-media {
+        order: 2;
+        gap: 10px;
+    }
+    .ef-detail-actions {
+        order: 3;
+        gap: 12px;
+    }
+    .ef-detail-media [data-cover-image] {
+        padding: 10px;
+    }
+    .ef-detail-media [data-cover-image] .catalog-image {
+        max-height: 248px;
+    }
+    [data-page-id="U03"] .detail-price {
+        font-size: 32px;
+    }
+    [data-page-id="U03"] .purchase-controls {
+        flex-direction: row;
+        align-items: flex-end;
+    }
+    [data-page-id="U03"] .purchase-controls .form-field {
+        width: 96px;
+        flex: 0 0 96px;
+    }
+    [data-page-id="U03"] .purchase-controls > button {
+        width: auto;
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+
+/* 6) A02 Admin Console: Priority Queue Strip & Compact 2-Column Mobile Grids */
+.ef-priority-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+.ef-priority-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 14px 18px;
+    text-decoration: none;
+    border-left: 4px solid var(--ef-ink);
+    transition: background-color 160ms var(--ef-snap), border-color 160ms var(--ef-snap);
+}
+.ef-priority-card:hover {
+    background: var(--ef-chip);
+    text-decoration: none;
+}
+.ef-priority-card.is-attention {
+    border-left-width: 5px;
+    border-left-color: var(--ef-signal);
+}
+.ef-priority-meta {
+    grid-column: 1;
+    display: grid;
+    gap: 2px;
+}
+.ef-priority-value {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    font-size: 30px;
+    line-height: 1;
+    font-weight: 800;
+    padding: 4px 8px;
+}
+.ef-priority-card.is-attention .ef-priority-value {
+    background: var(--ef-signal);
+    color: var(--ef-on-signal);
+}
+.ef-priority-card > .small {
+    grid-column: 1;
+    color: var(--ef-ink-2);
+}
+.ef-stat-tile.is-attention {
+    border-top-color: var(--ef-signal);
+    outline: 1px solid var(--ef-ink);
+    outline-offset: -1px;
+}
+@media (max-width: 900px) {
+    .ef-priority-strip {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
+@media (max-width: 600px) {
+    .ef-dashboard.dashboard-count-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .ef-dashboard .ef-dashboard-stat:nth-child(n) {
+        padding: 16px;
+    }
+    .ef-dashboard .ef-dashboard-stat:nth-child(1) {
+        grid-column: 1 / -1;
+    }
+    .ef-dashboard .ef-dashboard-primary .dashboard-count-value {
+        font-size: 64px;
+    }
+    .ef-dashboard .dashboard-count-value {
+        font-size: 42px;
+    }
+    .ef-account-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .ef-stat-tile {
+        padding: 16px;
+    }
+}
+
+/* 7) U05 Cart & U06 Checkout: Mobile Top Summary Bar & Compact Checkout Rows */
+.ef-mobile-summary-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border-top: 3px solid var(--ef-ink);
+    border-left: 4px solid var(--ef-signal);
+}
+.ef-mobile-summary-copy {
+    display: grid;
+    gap: 2px;
+}
+.ef-mobile-summary-copy strong {
+    font-size: 22px;
+    line-height: 1.15;
+}
+.ef-jump-btn {
+    min-height: 38px;
+    padding: 6px 14px 6px 12px;
+    font-size: 13px;
+}
+@media (min-width: 1080px) {
+    [data-page-id="U05"] .ef-mobile-summary-bar {
+        display: none;
+    }
+    html.ef-scrolled [data-page-id="U05"]:has(.cart-table-container) > .cart-summary {
+        top: 78px;
+    }
+}
+@media (min-width: 961px) {
+    [data-page-id="U06"] .ef-mobile-summary-bar {
+        display: none;
+    }
+}
+@media (max-width: 600px) {
+    .ef-app-user .checkout-table tbody tr {
+        padding: 12px 14px;
+    }
+    .ef-app-user .checkout-table td {
+        padding: 4px 0;
+    }
+}
+
+/* 8) Scroll Parallax (Topographic Contours + Showcase Depth) & Progressive Scroll Reveal */
+:root {
+    --ef-dur-scroll-reveal: 380ms;
+    --ef-scroll-reveal-distance: 16px;
+}
+:root[data-ef-motion="calm"] {
+    --ef-scroll-reveal-distance: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+    .ef-motion body::before {
+        transform: translate3d(var(--ef-parallax-x, 0px), calc(var(--ef-parallax-y, 0px) + var(--ef-contour-a-y, 0px)), 0);
+        transition: transform 220ms ease-out;
+    }
+    .ef-motion body::after {
+        transform: translate3d(var(--ef-parallax-x, 0px), calc(var(--ef-parallax-y, 0px) + var(--ef-contour-b-y, 0px)), 0);
+        transition: transform 220ms ease-out;
+    }
+    .ef-motion .ef-hero .ef-wordmark {
+        transform: translate3d(0, calc(var(--ef-hero-scroll-y, 0px) * -0.45), 0);
+    }
+    .ef-motion .ef-giftbox-media {
+        transform: translate3d(0, calc(var(--ef-hero-scroll-y, 0px) * -0.35), 0);
+    }
+    .ef-motion .ef-scroll-in {
+        animation: ef-scroll-enter calc(var(--ef-dur-scroll-reveal) * var(--ef-motion-factor)) var(--ef-snap) both;
+    }
+    @keyframes ef-scroll-enter {
+        from {
+            opacity: .22;
+            transform: translateY(var(--ef-scroll-reveal-distance));
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+/* 9) One-Click Copy Chips (Order No, Payment Receipt, SKU) */
+.ef-copy-anchor {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+.ef-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    min-height: 28px;
+    padding: 2px 10px 2px 8px;
+    margin-left: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    --ef-cut: 5px;
+    border-color: var(--ef-control-rule);
+}
+.ef-copy-anchor + .ef-copy-btn {
+    margin-left: 0;
+}
+.ef-copy-btn.is-copied {
+    --ef-btn-bg: var(--ef-signal);
+    --ef-btn-fg: var(--ef-on-signal);
+    background: var(--ef-signal);
+    color: var(--ef-on-signal);
+    border-color: var(--ef-ink);
+}
+
+/* 10) Tactile Quantity Stepper (− / +) & Unsaved Cart Quantity Cue */
+.ef-qty-stepper {
+    display: grid;
+    grid-template-columns: 38px minmax(52px, 1fr) 38px;
+    align-items: stretch;
+    width: 100%;
+}
+.ef-qty-stepper > input[type="number"],
+.ef-qty-stepper > input[type="text"] {
+    text-align: center;
+    padding-inline: 4px;
+    border-inline: 0;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+.ef-qty-stepper > input::-webkit-outer-spin-button,
+.ef-qty-stepper > input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.ef-step-btn {
+    min-height: 48px;
+    padding: 0;
+    font-size: 18px;
+    font-weight: 800;
+    clip-path: none;
+    border: 1px solid var(--ef-control-rule);
+}
+[data-page-id="U03"] .purchase-controls .form-field {
+    width: 148px;
+}
+[data-page-id="U05"] .cart-table .form-field {
+    max-width: 152px;
+}
+@media (max-width: 800px) {
+    [data-page-id="U03"] .purchase-controls .form-field {
+        width: 138px;
+        flex: 0 0 138px;
+    }
+}
+button.ef-qty-dirty {
+    --ef-btn-bg: var(--ef-ink);
+    --ef-btn-fg: var(--ef-panel);
+    box-shadow: inset 4px 0 0 var(--ef-signal);
+}
+
+/* 11) Native <dialog> Specimen Image Lightbox (U03 / U10) */
+.ef-zoomable-media {
+    position: relative;
+}
+.ef-zoomable-media > img,
+.ef-zoomable-media .catalog-image {
+    cursor: zoom-in;
+}
+.ef-zoom-trigger {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    min-height: 32px;
+    padding: 4px 12px 4px 10px;
+    font-size: 12px;
+    --ef-cut: 6px;
+    background: rgba(22, 22, 22, .88);
+    color: #EDEDED;
+    border-color: #5C5C58;
+}
+.ef-lightbox {
+    width: min(94vw, 1080px);
+    max-width: 1080px;
+    max-height: 92vh;
+    margin: auto;
+    padding: 0;
+    border: 1px solid #4D4D46;
+    border-top: 4px solid var(--ef-signal);
+    background: #161616;
+    color: #EDEDED;
+}
+.ef-lightbox::backdrop {
+    background: rgba(12, 12, 12, .84);
+}
+.ef-lightbox-frame {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    max-height: calc(92vh - 6px);
+}
+.ef-lightbox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #353532;
+    background: #1E1E1C;
+}
+.ef-lightbox-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    min-width: 0;
+}
+.ef-lightbox-meta .ef-eyebrow {
+    color: #B6B6B1;
+}
+.ef-lightbox-counter {
+    padding: 2px 8px;
+    background: var(--ef-signal);
+    color: var(--ef-on-signal);
+    font-size: 12px;
+}
+.ef-lightbox-caption {
+    font-size: 13px;
+    color: #D9D9D4;
+    overflow-wrap: anywhere;
+}
+.ef-lightbox-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    min-height: 280px;
+    overflow: hidden;
+}
+.ef-lightbox-img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(92vh - 110px);
+    width: auto;
+    height: auto;
+    margin-inline: auto;
+    object-fit: contain;
+    background: #F4F4F2;
+    border: 1px solid #353532;
+}
+:root[data-theme="dark"] .ef-lightbox-img {
+    background: #222222;
+}
+.ef-lightbox-btn {
+    --ef-btn-bg: #2A2A27;
+    --ef-btn-fg: #EDEDED;
+    border-color: #55554F;
+    min-height: 38px;
+    padding: 6px 14px;
+    font-size: 13px;
+}
+.ef-lightbox-nav {
+    min-width: 44px;
+    min-height: 48px;
+    padding-inline: 12px;
+    font-size: 22px;
+    clip-path: none;
+}
+@media (max-width: 600px) {
+    .ef-lightbox-stage {
+        grid-template-columns: 1fr 1fr;
+        padding: 12px;
+    }
+    .ef-lightbox-img {
+        grid-column: 1 / -1;
+        order: -1;
+        max-height: 62vh;
+    }
+    .ef-lightbox-nav {
+        width: 100%;
+    }
+}

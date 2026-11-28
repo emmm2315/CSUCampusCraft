@@ -39,7 +39,7 @@
     </section>
 
     <section class="catalog-section ef-topic-block" th:each="sec : ${sections}"
-             th:attr="data-topic-code=${sec.theme.code}" data-ef-reveal>
+             th:attr="data-topic-code=${sec.theme.code}" data-ef-reveal data-ef-scroll-reveal>
         <div class="section-heading ef-section-head">
             <div>
                 <p class="ef-eyebrow" th:text="${sec.badge}">ARCHIVE</p>

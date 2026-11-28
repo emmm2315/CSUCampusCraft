@@ -154,6 +154,14 @@ java -jar csucampuscraft-user/target/csucampuscraft-user-0.0.1-SNAPSHOT.jar
 java -jar csucampuscraft-admin/target/csucampuscraft-admin-0.0.1-SNAPSHOT.jar
 ```
 
+日常演示或答辩联调时，也可直接在仓库根目录使用一键辅助脚本完成按需打包、安全口令输入、双端并行拉起与停止（不改变数据库任何内容）：
+
+```powershell
+.\start-demo.ps1 -OpenBrowser
+# 演示结束后一键停止双端进程：
+.\start-demo.ps1 -Stop
+```
+
 打开上表两个首页。当前用户端为 U01 公开目录首页，提供主题、新品、精选和毕业专区；管理端未登录先进入登录页，用本端管理员教学账号登录后进入 A02 真实控制台。M0 双端主题初始化页的历史行为见原始实测证据。仅结构库没有种子账号：用户端公开页展示空态，管理端可打开登录页但没有可用教学账号；日常身份联调应使用演示库。用户端还可打开公开专题 `/topics` 和当前账号的心愿单、个人中心及地址簿。管理端评价治理入口为 8081 上的 `/reviews`。同一浏览器可同时登录两端，分别使用各自的会话。建议用独立演示库走[答辩脚本](docs/答辩演示脚本.md)中的 85 元交易链路。
 
 两端构建都从 `assets/` 打包共享素材。可以分别打开两端的 `/images/catalog-placeholder.svg`，检查占位图是否加载。MySQL 与双端初始化实测结果见[初始化实测记录](docs/测试与验收用例.md#初始化实测记录)。

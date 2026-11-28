@@ -8,13 +8,7 @@
         <p class="eyebrow">CSUCampusCraft 用户端</p>
         <p class="ef-eyebrow">CUSTOMER SIGN IN</p>
         <h1 class="ef-auth-title">用户登录</h1>
-        <p class="muted">使用本项目的普通顾客教学账号登录，跨会话持久保存本人购物车、心愿单、地址簿与历史订单。</p>
-        <!-- 登录页功能要点说明 -->
-        <ul class="ef-auth-highlights">
-            <li><strong>01</strong> 跨会话同步购物车有效库存与心愿单收藏</li>
-            <li><strong>02</strong> 校区常用收货地址簿管理与整车结算一键带入</li>
-            <li><strong>03</strong> 完整体验模拟支付、确认收货、评价与再来一单</li>
-        </ul>
+        <p class="muted">使用普通顾客教学账号登录，持久保存本人购物车、心愿单、地址簿与订单记录。</p>
     </header>
     <div class="ef-auth-body">
         <p class="field-help">会话过期或退出后，请重新登录。</p>
@@ -36,6 +30,11 @@
         </form>
         <p><a th:href="@{/}">返回首页浏览商品</a></p>
     </div>
+    <ul class="ef-auth-highlights" aria-label="登录可用功能">
+        <li><strong>01</strong> 跨会话同步购物车有效库存与心愿单收藏</li>
+        <li><strong>02</strong> 校区常用收货地址簿管理与整车结算一键带入</li>
+        <li><strong>03</strong> 模拟支付、确认收货、成交评价与订单追踪</li>
+    </ul>
 </section>
 </body>
 </html>
