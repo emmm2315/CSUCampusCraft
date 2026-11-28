@@ -1,0 +1,100 @@
+diff --git a/csucampuscraft-admin/src/main/resources/templates/home.html b/csucampuscraft-admin/src/main/resources/templates/home.html
+index 305ebcd..bebaf77 100644
+--- a/csucampuscraft-admin/src/main/resources/templates/home.html
++++ b/csucampuscraft-admin/src/main/resources/templates/home.html
+@@ -36,7 +36,17 @@
+                 <strong class="ef-number" th:text="${operationalStats.shippedOrderCount}">0</strong>
+                 <span class="small">追踪在途订单 →</span>
+             </a>
+-            <a class="panel ef-stat-tile" th:href="@{/reviews(unreplied='true')}">
++            <a class="panel ef-stat-tile" th:href="@{/orders(status='COMPLETED')}">
++                <span class="field-help">已完成订单</span>
++                <strong class="ef-number" th:text="${operationalStats.completedOrderCount}">0</strong>
++                <span class="small">查看已完成订单 →</span>
++            </a>
++            <a class="panel ef-stat-tile" th:href="@{/reviews(status='VISIBLE')}">
++                <span class="field-help">公开展示评价</span>
++                <strong class="ef-number" th:text="${operationalStats.visibleReviewCount}">0</strong>
++                <span class="small">查看公开评价 →</span>
++            </a>
++            <a class="panel ef-stat-tile" th:href="@{/reviews(status='VISIBLE',unreplied='true')}">
+                 <span class="field-help">待回复顾客评价</span>
+                 <strong class="ef-number" th:text="${operationalStats.pendingReplyReviewCount}">0</strong>
+                 <span class="small">进入评价治理 →</span>
+diff --git a/csucampuscraft-user/src/main/java/org/csucampuscraft/storefront/account/AccountService.java b/csucampuscraft-user/src/main/java/org/csucampuscraft/storefront/account/AccountService.java
+index 5984fa7..690a36e 100644
+--- a/csucampuscraft-user/src/main/java/org/csucampuscraft/storefront/account/AccountService.java
++++ b/csucampuscraft-user/src/main/java/org/csucampuscraft/storefront/account/AccountService.java
+@@ -24,6 +24,7 @@ import org.springframework.util.MultiValueMap;
+ @Service
+ public class AccountService {
+     private static final int MAX_ADDRESSES = 10;
++    private static final String CONTACT_PHONE_PATTERN = "^[0-9+()\\s-]{5,30}$";
+     private final CustomerWriteGuard customers;
+     private final AccountMapper accounts;
+     private final PasswordService passwords;
+@@ -60,7 +61,7 @@ public class AccountService {
+                 errors.put("email", "请输入格式正确的电子邮箱，或留空。");
+             }
+             String phone = checkedOptional(parameters, "phone", 30, errors);
+-            if (!phone.isEmpty() && !phone.matches("^[0-9+()\\s-]{5,30}$")) {
++            if (!phone.isEmpty() && !phone.matches(CONTACT_PHONE_PATTERN)) {
+                 errors.put("phone", "请输入合法的联系电话（数字、空格或短横线），或留空。");
+             }
+             if (!errors.isEmpty()) {
+@@ -154,6 +155,9 @@ public class AccountService {
+             if (label.isEmpty()) label = "校园常用";
+             String receiverName = checkedRequired(parameters, "receiverName", 50, errors);
+             String receiverPhone = checkedRequired(parameters, "receiverPhone", 30, errors);
++            if (!receiverPhone.isEmpty() && !receiverPhone.matches(CONTACT_PHONE_PATTERN)) {
++                errors.put("receiverPhone", "请输入 5–30 位合法的联系电话（数字、加号、圆括号、空格或短横线）。");
++            }
+             String receiverAddress = checkedRequired(parameters, "receiverAddress", 255, errors);
+             boolean makeDefault = "true".equalsIgnoreCase(parameters.getFirst("defaultAddress"))
+                     || "on".equalsIgnoreCase(parameters.getFirst("defaultAddress"));
+diff --git a/csucampuscraft-user/src/main/java/org/csucampuscraft/storefront/review/ReviewController.java b/csucampuscraft-user/src/main/java/org/csucampuscraft/storefront/review/ReviewController.java
+index 8ae44ea..9298de3 100644
+--- a/csucampuscraft-user/src/main/java/org/csucampuscraft/storefront/review/ReviewController.java
++++ b/csucampuscraft-user/src/main/java/org/csucampuscraft/storefront/review/ReviewController.java
+@@ -5,7 +5,6 @@ import org.csucampuscraft.storefront.auth.SessionExpiredException;
+ import org.csucampuscraft.storefront.auth.SessionIdentity;
+ import org.csucampuscraft.storefront.auth.SessionSupport;
+ import org.csucampuscraft.storefront.foundation.validation.InputChecks;
+-import org.csucampuscraft.storefront.foundation.web.BusinessException;
+ import org.springframework.http.HttpStatus;
+ import org.springframework.stereotype.Controller;
+ import org.springframework.util.MultiValueMap;
+@@ -33,17 +32,9 @@ public final class ReviewController {
+                                HttpServletRequest request, RedirectAttributes feedback) {
+         SessionIdentity actor = actor(request);
+         long itemId = InputChecks.longInteger("itemId", rawItemId, 1, Long.MAX_VALUE);
+-        try {
+-            reviews.submit(actor, orderNo, itemId, parameters);
+-            feedback.addFlashAttribute("globalMessage", "感谢你的评价！评价已同步展示在该商品详情页。");
+-            return redirect(orderNo);
+-        } catch (BusinessException failure) {
+-            if (failure.getStatus() == HttpStatus.BAD_REQUEST || failure.getStatus() == HttpStatus.CONFLICT) {
+-                feedback.addFlashAttribute("globalError", failure.getMessage());
+-                return redirect(orderNo);
+-            }
+-            throw failure;
+-        }
++        reviews.submit(actor, orderNo, itemId, parameters);
++        feedback.addFlashAttribute("globalMessage", "感谢你的评价！评价已同步展示在该商品详情页。");
++        return redirect(orderNo);
+     }
+ 
+     private SessionIdentity actor(HttpServletRequest request) {
+diff --git a/csucampuscraft-user/src/main/resources/templates/account/addresses.html b/csucampuscraft-user/src/main/resources/templates/account/addresses.html
+index fbe5bad..30b6882 100644
+--- a/csucampuscraft-user/src/main/resources/templates/account/addresses.html
++++ b/csucampuscraft-user/src/main/resources/templates/account/addresses.html
+@@ -70,7 +70,7 @@
+                 <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
+                 <th:block th:replace="~{fragments/fields :: text('label','label','地址标签（如：潇湘宿舍，1–20 字符）',${addressForm.label},${fieldErrors})}"></th:block>
+                 <th:block th:replace="~{fragments/fields :: text('receiverName','receiverName','收货人（必填，1–50 字符）',${addressForm.receiverName},${fieldErrors})}"></th:block>
+-                <th:block th:replace="~{fragments/fields :: text('receiverPhone','receiverPhone','联系电话（必填，1–30 字符）',${addressForm.receiverPhone},${fieldErrors})}"></th:block>
++                <th:block th:replace="~{fragments/fields :: text('receiverPhone','receiverPhone','联系电话（必填，5–30 字符）',${addressForm.receiverPhone},${fieldErrors})}"></th:block>
+                 <th:block th:replace="~{fragments/fields :: textarea('receiverAddress','receiverAddress','完整收货地址（必填，1–255 字符）',${addressForm.receiverAddress},${fieldErrors})}"></th:block>
+                 <label class="ef-checkbox-row" for="defaultAddress">
+                     <input type="checkbox" id="defaultAddress" name="defaultAddress" value="true"

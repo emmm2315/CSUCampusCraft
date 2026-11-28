@@ -24,6 +24,7 @@ import org.springframework.util.MultiValueMap;
 @Service
 public class AccountService {
     private static final int MAX_ADDRESSES = 10;
+    private static final String CONTACT_PHONE_PATTERN = "^[0-9+()\\s-]{5,30}$";
     private final CustomerWriteGuard customers;
     private final AccountMapper accounts;
     private final PasswordService passwords;
@@ -60,7 +61,7 @@ public class AccountService {
                 errors.put("email", "请输入格式正确的电子邮箱，或留空。");
             }
             String phone = checkedOptional(parameters, "phone", 30, errors);
-            if (!phone.isEmpty() && !phone.matches("^[0-9+()\\s-]{5,30}$")) {
+            if (!phone.isEmpty() && !phone.matches(CONTACT_PHONE_PATTERN)) {
                 errors.put("phone", "请输入合法的联系电话（数字、空格或短横线），或留空。");
             }
             if (!errors.isEmpty()) {
@@ -154,6 +155,9 @@ public class AccountService {
             if (label.isEmpty()) label = "校园常用";
             String receiverName = checkedRequired(parameters, "receiverName", 50, errors);
             String receiverPhone = checkedRequired(parameters, "receiverPhone", 30, errors);
+            if (!receiverPhone.isEmpty() && !receiverPhone.matches(CONTACT_PHONE_PATTERN)) {
+                errors.put("receiverPhone", "请输入 5–30 位合法的联系电话（数字、加号、圆括号、空格或短横线）。");
+            }
             String receiverAddress = checkedRequired(parameters, "receiverAddress", 255, errors);
             boolean makeDefault = "true".equalsIgnoreCase(parameters.getFirst("defaultAddress"))
                     || "on".equalsIgnoreCase(parameters.getFirst("defaultAddress"));

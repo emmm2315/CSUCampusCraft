@@ -1,0 +1,45 @@
+{
+  "baseGitSha": "85522681fc11f708915e5fe624615b3a0c0a2ad4",
+  "changedSourceSha256": {},
+  "jarsSha256": {
+    "user": "88091a0abbcf3334e575cb537ffc0cd4347aed490473bd707cc8a6674620e3f6",
+    "admin": "39d2d18293f7fecb2bd1f59e08318bbcbf6b7cf2f12d3ed160906fad39cd0177"
+  },
+  "schemaSQLSha256": "f559da473d0ccd297351a8e2756b228bae887dfed7df612c4e745d84da820114",
+  "database": {
+    "uuid": "8cff844f-eb0c-11f1-affd-005056c00001",
+    "version": "8.4.9",
+    "privateDataDir": "C:\\Users\\Starmetor\\.codex\\visualizations\\2026\\11\\10\\01a1c2de-c7a6-7290-8ee3-510d0f746abe\\d3-20261128\\runtime\\baseline\\datadir"
+  },
+  "ports": {
+    "database": 57255,
+    "accounts_baseline-user": 50314,
+    "social_baseline-user": 50329,
+    "orders_baseline-user": 50344
+  },
+  "pids": {
+    "mysql": 78924,
+    "accounts_baseline-user": 81780,
+    "social_baseline-user": 70680,
+    "orders_baseline-user": 24832
+  },
+  "seedCountByTable": {
+    "store_user": 4,
+    "category": 15,
+    "product": 60,
+    "product_image": 100,
+    "cart_item": 10,
+    "sales_order": 10,
+    "sales_order_item": 20,
+    "user_address": 4,
+    "product_favorite": 5,
+    "product_review": 4
+  },
+  "enforcedChecksExpected": 42,
+  "tools": {
+    "mavenWrapper": "3.9.16",
+    "jdk": "21.0.12.1"
+  },
+  "builtAtAndFixtureStarted": "2026-11-28T17:17:46.680+08:00",
+  "sqlSessionZone": "UTC"
+}

@@ -1,0 +1,110 @@
+{"at": "2026-11-28T17:21:50.198+08:00", "case": "user GET /account status", "passed": true, "facts": {"actual": 302, "expected": 302}}
+{"at": "2026-11-28T17:21:50.200+08:00", "case": "user POST /account/profile status", "passed": true, "facts": {"actual": 302, "expected": 302}}
+{"at": "2026-11-28T17:21:50.233+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:21:50.556+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:50.562+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:21:50.611+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:50.637+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:21:50.685+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:50.898+08:00", "case": "user GET /account?userId=2 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:21:50.899+08:00", "case": "TST-43 client query cannot select another profile", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:50.930+08:00", "case": "user POST /account/profile status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:21:50.931+08:00", "case": "TST-43 malformed input field errors", "passed": true, "facts": {"fields": ["displayName", "email", "phone"]}}
+{"at": "2026-11-28T17:21:50.973+08:00", "case": "user POST /account/profile status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:21:50.974+08:00", "case": "TST-43 excessive length field errors", "passed": true, "facts": {"fields": ["displayName", "email", "phone"]}}
+{"at": "2026-11-28T17:21:50.998+08:00", "case": "user POST /account/profile status", "passed": true, "facts": {"actual": 403, "expected": 403}}
+{"at": "2026-11-28T17:21:51.052+08:00", "case": "TST-43 rejected writes preserve users", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:51.077+08:00", "case": "user POST /account/profile status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:51.078+08:00", "case": "TST-43 profile redirect", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:51.096+08:00", "case": "user GET /account status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:21:51.096+08:00", "case": "TST-43 same session immediately usable with normalized fields", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:51.102+08:00", "case": "user GET /account status", "passed": true, "facts": {"actual": 302, "expected": 302}}
+{"at": "2026-11-28T17:21:51.118+08:00", "case": "user GET /account status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:21:51.119+08:00", "case": "TST-43 other customer page/session preserved", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:51.289+08:00", "case": "TST-43 only actor fields changed and authStamp advanced", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:51.340+08:00", "case": "TST-43 historical order snapshots unchanged", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:51.365+08:00", "case": "user GET /account/addresses status", "passed": true, "facts": {"actual": 302, "expected": 302}}
+{"at": "2026-11-28T17:21:51.383+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:21:51.429+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:51.452+08:00", "case": "user GET /account/addresses status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:21:51.510+08:00", "case": "user POST /account/addresses status", "passed": true, "facts": {"actual": 403, "expected": 403}}
+{"at": "2026-11-28T17:21:51.525+08:00", "case": "user POST /account/addresses status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:21:51.526+08:00", "case": "TST-44 telephone rejected: one-character reproduction", "passed": true, "facts": {"fields": ["receiverPhone"]}}
+{"at": "2026-11-28T17:21:51.564+08:00", "case": "user POST /account/addresses status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:21:51.565+08:00", "case": "TST-44 telephone rejected: four chars", "passed": true, "facts": {"fields": ["receiverPhone"]}}
+{"at": "2026-11-28T17:21:51.580+08:00", "case": "user POST /account/addresses status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:21:51.581+08:00", "case": "TST-44 telephone rejected: letters", "passed": true, "facts": {"fields": ["receiverPhone"]}}
+{"at": "2026-11-28T17:21:51.609+08:00", "case": "user POST /account/addresses status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:21:51.610+08:00", "case": "TST-44 telephone rejected: 31 chars", "passed": true, "facts": {"fields": ["receiverPhone"]}}
+{"at": "2026-11-28T17:21:51.640+08:00", "case": "user POST /account/addresses status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:21:51.641+08:00", "case": "TST-44 telephone rejected: empty", "passed": true, "facts": {"fields": ["receiverPhone"]}}
+{"at": "2026-11-28T17:21:51.671+08:00", "case": "user POST /account/addresses status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:21:51.672+08:00", "case": "TST-44 label/name/address over maxima rejected", "passed": true, "facts": {"fields": ["label", "receiverName", "receiverAddress"]}}
+{"at": "2026-11-28T17:21:51.798+08:00", "case": "user POST /account/addresses/1/default status", "passed": true, "facts": {"actual": 404, "expected": 404}}
+{"at": "2026-11-28T17:21:51.810+08:00", "case": "user POST /account/addresses/1/remove status", "passed": true, "facts": {"actual": 404, "expected": 404}}
+{"at": "2026-11-28T17:21:51.855+08:00", "case": "TST-44 CSRF/validation/foreign-address attempts have no writes", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:51.872+08:00", "case": "user POST /account/addresses status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:51.872+08:00", "case": "TST-44 create at maximum lengths redirects", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:51.978+08:00", "case": "TST-44 exact length boundaries stored and new default unique", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:51.993+08:00", "case": "user POST /account/addresses status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:52.043+08:00", "case": "TST-44 5-char format accepted; omitted label gets default", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:52.059+08:00", "case": "user POST /account/addresses/8/default status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:52.114+08:00", "case": "TST-44 explicit set default", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:52.129+08:00", "case": "user POST /account/addresses/8/remove status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:52.185+08:00", "case": "TST-44 deletion of default elects remaining default in owner scope", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:52.200+08:00", "case": "user POST /account/addresses status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:52.213+08:00", "case": "user POST /account/addresses status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:52.225+08:00", "case": "user POST /account/addresses status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:52.237+08:00", "case": "user POST /account/addresses status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:52.250+08:00", "case": "user POST /account/addresses status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:52.262+08:00", "case": "user POST /account/addresses status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:52.274+08:00", "case": "user POST /account/addresses status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:52.337+08:00", "case": "user POST /account/addresses status", "passed": true, "facts": {"actual": 409, "expected": 409}}
+{"at": "2026-11-28T17:21:52.436+08:00", "case": "TST-44 10 accepted, 11th rejected without changing default/status", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:52.447+08:00", "case": "user GET /account/addresses status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:21:52.448+08:00", "case": "TST-44 UI displays exactly ten addresses", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:52.576+08:00", "case": "user GET /products/1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:21:52.593+08:00", "case": "user POST /cart/items status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:52.616+08:00", "case": "user GET /checkout?addressId=9 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:21:52.619+08:00", "case": "TST-44 owner address prefills checkout", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:52.634+08:00", "case": "user GET /checkout?addressId=1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:21:52.635+08:00", "case": "TST-44 checkout query for foreign id falls back to blank owner form", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:52.765+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:21:52.810+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:52.826+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:21:52.871+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:52.881+08:00", "case": "user GET /account/password status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:21:52.902+08:00", "case": "user GET /account/password status", "passed": true, "facts": {"actual": 302, "expected": 302}}
+{"at": "2026-11-28T17:21:52.903+08:00", "case": "user POST /account/password status", "passed": true, "facts": {"actual": 302, "expected": 302}}
+{"at": "2026-11-28T17:21:52.909+08:00", "case": "user POST /account/password status", "passed": true, "facts": {"actual": 403, "expected": 403}}
+{"at": "2026-11-28T17:21:52.962+08:00", "case": "user POST /account/password status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:21:52.963+08:00", "case": "TST-45 wrong old password field error", "passed": true, "facts": {"fields": ["currentPassword"]}}
+{"at": "2026-11-28T17:21:52.986+08:00", "case": "user POST /account/password status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:21:52.987+08:00", "case": "TST-45 single-category password rejected", "passed": true, "facts": {"fields": ["newPassword"]}}
+{"at": "2026-11-28T17:21:53.017+08:00", "case": "user POST /account/password status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:21:53.018+08:00", "case": "TST-45 confirmation mismatch", "passed": true, "facts": {"fields": ["confirmPassword"]}}
+{"at": "2026-11-28T17:21:53.049+08:00", "case": "user POST /account/password status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:21:53.049+08:00", "case": "TST-45 seven characters rejected", "passed": true, "facts": {"fields": ["newPassword"]}}
+{"at": "2026-11-28T17:21:53.059+08:00", "case": "user POST /account/password status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:21:53.060+08:00", "case": "TST-45 33 characters rejected", "passed": true, "facts": {"fields": ["newPassword"]}}
+{"at": "2026-11-28T17:21:53.079+08:00", "case": "user POST /account/password status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:21:53.080+08:00", "case": "TST-45 72-byte BCrypt ceiling exceeded rejected", "passed": true, "facts": {"fields": ["newPassword"]}}
+{"at": "2026-11-28T17:21:53.089+08:00", "case": "user POST /account/password status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:21:53.090+08:00", "case": "TST-45 whitespace rejected", "passed": true, "facts": {"fields": ["newPassword"]}}
+{"at": "2026-11-28T17:21:53.152+08:00", "case": "user POST /account/password status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:21:53.153+08:00", "case": "TST-45 unchanged password rejected", "passed": true, "facts": {"fields": ["newPassword"]}}
+{"at": "2026-11-28T17:21:53.197+08:00", "case": "TST-45 failed changes have no write and no secret echo", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:53.304+08:00", "case": "user POST /account/password status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:53.304+08:00", "case": "TST-45 password change redirect", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:53.306+08:00", "case": "user GET /account status", "passed": true, "facts": {"actual": 302, "expected": 302}}
+{"at": "2026-11-28T17:21:53.309+08:00", "case": "user GET /account status", "passed": true, "facts": {"actual": 302, "expected": 302}}
+{"at": "2026-11-28T17:21:53.360+08:00", "case": "TST-45 only disposable account hash rotated at BCrypt cost 10", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:53.364+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:21:53.414+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:21:53.415+08:00", "case": "TST-45 old credential rejected", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:53.421+08:00", "case": "user GET /account status", "passed": true, "facts": {"actual": 302, "expected": 302}}
+{"at": "2026-11-28T17:21:53.426+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:21:53.472+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:21:53.483+08:00", "case": "user GET /account status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:21:53.484+08:00", "case": "TST-45 32-character new credential can login after forced logout", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:21:53.581+08:00", "case": "TST-45 disposable account removed", "passed": true, "facts": {}}

@@ -36,7 +36,17 @@
                 <strong class="ef-number" th:text="${operationalStats.shippedOrderCount}">0</strong>
                 <span class="small">追踪在途订单 →</span>
             </a>
-            <a class="panel ef-stat-tile" th:href="@{/reviews(unreplied='true')}">
+            <a class="panel ef-stat-tile" th:href="@{/orders(status='COMPLETED')}">
+                <span class="field-help">已完成订单</span>
+                <strong class="ef-number" th:text="${operationalStats.completedOrderCount}">0</strong>
+                <span class="small">查看已完成订单 →</span>
+            </a>
+            <a class="panel ef-stat-tile" th:href="@{/reviews(status='VISIBLE')}">
+                <span class="field-help">公开展示评价</span>
+                <strong class="ef-number" th:text="${operationalStats.visibleReviewCount}">0</strong>
+                <span class="small">查看公开评价 →</span>
+            </a>
+            <a class="panel ef-stat-tile" th:href="@{/reviews(status='VISIBLE',unreplied='true')}">
                 <span class="field-help">待回复顾客评价</span>
                 <strong class="ef-number" th:text="${operationalStats.pendingReplyReviewCount}">0</strong>
                 <span class="small">进入评价治理 →</span>

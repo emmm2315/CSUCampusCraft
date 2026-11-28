@@ -1,0 +1,105 @@
+{"at": "2026-11-28T17:18:47.479+08:00", "case": "admin GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:18:47.771+08:00", "case": "admin POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:18:47.921+08:00", "case": "admin GET / status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:18:48.049+08:00", "case": "admin GET /products?status=ON_SALE&stockAlert=LOW status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:18:48.118+08:00", "case": "admin GET /products?status=ON_SALE&stockAlert=SOLD_OUT status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:18:48.195+08:00", "case": "admin GET /orders?status=SHIPPED status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:18:48.365+08:00", "case": "admin GET /reviews?unreplied=true status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:18:48.365+08:00", "label": "TST-49 six cards and links match independent SQL", "passed": false}
+{"at": "2026-11-28T17:18:48.429+08:00", "case": "admin GET /products?stockAlert=LOW&size=2 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:18:48.429+08:00", "case": "TST-49 LOW row IDs, stocks, statuses and total match SQL", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:18:48.492+08:00", "case": "admin GET /products?stockAlert=SOLD_OUT&size=2 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:18:48.493+08:00", "case": "TST-49 SOLD_OUT row IDs, stocks, statuses and total match SQL", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:18:48.493+08:00", "case": "TST-49 SOLD_OUT page two link retains filter", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:18:48.504+08:00", "case": "admin GET /products?q=&status=ALL&stockAlert=SOLD_OUT&page=2&size=2 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:18:48.504+08:00", "case": "TST-49 SOLD_OUT page two rows match", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:18:48.514+08:00", "case": "admin GET /products?stockAlert=MEDIUM status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:18:48.515+08:00", "case": "TST-49 400 stockAlert=MEDIUM", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:18:48.542+08:00", "case": "admin GET /products?stockAlert=LOW&stockAlert=SOLD_OUT status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:18:48.543+08:00", "case": "TST-49 400 stockAlert=LOW&stockAlert=SOLD_OUT", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:18:48.558+08:00", "case": "admin GET /products?size=2&size=3 status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:18:48.558+08:00", "case": "TST-49 400 size=2&size=3", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:18:48.587+08:00", "case": "admin GET / status", "passed": true, "facts": {"actual": 302, "expected": 302}}
+{"at": "2026-11-28T17:18:48.589+08:00", "case": "admin GET /products?stockAlert=LOW status", "passed": true, "facts": {"actual": 302, "expected": 302}}
+{"at": "2026-11-28T17:18:48.641+08:00", "case": "TST-49 dashboard and filters did not write inventory", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:36.953+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:19:37.256+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:19:37.273+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:19:37.320+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:19:37.325+08:00", "case": "admin GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:19:37.371+08:00", "case": "admin POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:19:37.553+08:00", "case": "user POST /orders/DEMO-202611-AL-01/receipt status", "passed": true, "facts": {"actual": 409, "expected": 409}}
+{"at": "2026-11-28T17:19:37.603+08:00", "case": "TST-36 PENDING_PAYMENT 409 code and unchanged row", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:37.665+08:00", "case": "user POST /orders/DEMO-202611-AL-02/receipt status", "passed": true, "facts": {"actual": 409, "expected": 409}}
+{"at": "2026-11-28T17:19:37.716+08:00", "case": "TST-36 PAID 409 code and unchanged row", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:37.775+08:00", "case": "user POST /orders/DEMO-202611-AL-05/receipt status", "passed": true, "facts": {"actual": 409, "expected": 409}}
+{"at": "2026-11-28T17:19:37.824+08:00", "case": "TST-36 CANCELLED 409 code and unchanged row", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:37.889+08:00", "case": "user POST /orders/DEMO-202611-BO-03/receipt status", "passed": true, "facts": {"actual": 404, "expected": 404}}
+{"at": "2026-11-28T17:19:37.890+08:00", "case": "TST-36 other owner error code", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:37.899+08:00", "case": "user POST /orders/DEMO-202611-BO-03/receipt status", "passed": true, "facts": {"actual": 403, "expected": 403}}
+{"at": "2026-11-28T17:19:37.926+08:00", "case": "user POST /orders/DEMO-202611-BO-03/receipt status", "passed": true, "facts": {"actual": 302, "expected": 302}}
+{"at": "2026-11-28T17:19:37.980+08:00", "case": "TST-36 forbidden actions no write", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:38.017+08:00", "case": "user GET /orders/DEMO-202611-AL-03 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:19:38.017+08:00", "case": "TST-36 DEMO-202611-AL-03 receipt control before write", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:38.089+08:00", "case": "user POST /orders/DEMO-202611-AL-03/receipt status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:19:38.090+08:00", "case": "TST-36 first receipt redirect", "passed": true, "facts": {"locationPath": "/orders/DEMO-202611-AL-03"}}
+{"at": "2026-11-28T17:19:38.138+08:00", "case": "TST-36 first update is state and timestamp only", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:38.157+08:00", "case": "user GET /orders/DEMO-202611-AL-03 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:19:38.158+08:00", "case": "TST-36 first transition receipt feedback", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:38.166+08:00", "case": "user POST /orders/DEMO-202611-AL-03/receipt status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:19:38.166+08:00", "case": "TST-36 repeated receipt redirect", "passed": true, "facts": {"locationPath": "/orders/DEMO-202611-AL-03"}}
+{"at": "2026-11-28T17:19:38.217+08:00", "case": "TST-36 repeated receipt retains earliest completed_at and updated_at", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:38.233+08:00", "case": "user GET /orders/DEMO-202611-AL-03 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:19:38.233+08:00", "case": "TST-36 replay feedback", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:38.258+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:19:38.303+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:19:38.317+08:00", "case": "user GET /orders/DEMO-202611-BO-03 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:19:38.329+08:00", "case": "user GET /orders/DEMO-202611-BO-03 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:19:38.390+08:00", "case": "user POST /orders/DEMO-202611-BO-03/receipt status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:19:38.390+08:00", "case": "user POST /orders/DEMO-202611-BO-03/receipt status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:19:38.405+08:00", "case": "user GET /orders/DEMO-202611-BO-03 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:19:38.406+08:00", "case": "user GET /orders/DEMO-202611-BO-03 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:19:38.456+08:00", "case": "TST-36 concurrent requests both 303 and exactly one first transition", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:38.456+08:00", "case": "TST-36 concurrent request 1 redirect", "passed": true, "facts": {"locationPath": "/orders/DEMO-202611-BO-03"}}
+{"at": "2026-11-28T17:19:38.456+08:00", "case": "TST-36 concurrent request 2 redirect", "passed": true, "facts": {"locationPath": "/orders/DEMO-202611-BO-03"}}
+{"at": "2026-11-28T17:19:38.468+08:00", "case": "admin GET /orders?status=COMPLETED status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:19:38.468+08:00", "case": "TST-36 A06 both receipts visible under COMPLETED filter", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:38.487+08:00", "case": "admin GET /orders/DEMO-202611-AL-03 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:19:38.488+08:00", "case": "TST-36 A07 completed state and receipt detail", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:38.588+08:00", "case": "TST-36 receipt test leaves stock and order item snapshots unchanged", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:38.847+08:00", "case": "user POST /orders/DEMO-202611-AL-04/reorder status", "passed": true, "facts": {"actual": 404, "expected": 404}}
+{"at": "2026-11-28T17:19:38.855+08:00", "case": "user POST /orders/DEMO-202611-AL-04/reorder status", "passed": true, "facts": {"actual": 403, "expected": 403}}
+{"at": "2026-11-28T17:19:38.878+08:00", "case": "user POST /orders/DEMO-202611-AL-04/reorder status", "passed": true, "facts": {"actual": 302, "expected": 302}}
+{"at": "2026-11-28T17:19:38.928+08:00", "case": "TST-48 permission/CSRF leaves cart unchanged", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:39.154+08:00", "case": "user POST /orders/DEMO-202611-AL-04/reorder status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:19:39.155+08:00", "case": "TST-48 reorder redirect", "passed": true, "facts": {"locationPath": "/cart"}}
+{"at": "2026-11-28T17:19:39.205+08:00", "case": "TST-48 DRAFT skipped; one new cart row", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:39.252+08:00", "case": "TST-48 reorder does not deduct or update product", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:39.318+08:00", "case": "user POST /orders/DEMO-202611-AL-04/reorder status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:19:39.365+08:00", "case": "TST-48 SOLD_OUT skipped; matching cart row merged", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:39.384+08:00", "case": "user GET /cart status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:19:39.384+08:00", "case": "TST-48 cart badge matches quantities after merge", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:39.600+08:00", "case": "TST-48 cart starts at 19 distinct rows", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:39.616+08:00", "case": "user POST /orders/DEMO-202611-AL-04/reorder status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:19:39.666+08:00", "case": "TST-48 only one extra SKU fits at 19", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:39.681+08:00", "case": "user POST /orders/DEMO-202611-AL-04/reorder status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:19:39.732+08:00", "case": "TST-48 existing SKU still increases at 20; no 21st SKU", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:39.800+08:00", "case": "user POST /orders/DEMO-202611-AL-04/reorder status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:19:39.851+08:00", "case": "TST-48 quantity capped at 99", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:39.860+08:00", "case": "user POST /orders/DEMO-202611-AL-04/reorder status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:19:39.908+08:00", "case": "TST-48 cap replay does not increment version", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:40.030+08:00", "case": "user POST /orders/DEMO-202611-AL-04/reorder status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:19:40.080+08:00", "case": "TST-48 current stock cap overrides old order quantity", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:40.323+08:00", "case": "TST-48 unpublish reorder is waiting on actor DB lock", "passed": true, "facts": {"waits": "1"}}
+{"at": "2026-11-28T17:19:40.339+08:00", "case": "admin POST /products/37/unpublish status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:19:40.340+08:00", "case": "TST-48 unpublish commits while reorder still blocked", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:40.352+08:00", "case": "user POST /orders/DEMO-202611-AL-04/reorder status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:19:40.353+08:00", "case": "TST-48 concurrent unpublish redirect", "passed": true, "facts": {"locationPath": "/cart"}}
+{"at": "2026-11-28T17:19:40.457+08:00", "case": "TST-48 after concurrent admin unpublish reorder skipped first SKU", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:40.706+08:00", "case": "TST-48 restock reorder is waiting on actor DB lock", "passed": true, "facts": {"waits": "1"}}
+{"at": "2026-11-28T17:19:40.719+08:00", "case": "admin POST /products/37/restock status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:19:40.720+08:00", "case": "TST-48 restock commits while reorder still blocked", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:40.731+08:00", "case": "user POST /orders/DEMO-202611-AL-04/reorder status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:19:40.731+08:00", "case": "TST-48 concurrent restock redirect", "passed": true, "facts": {"locationPath": "/cart"}}
+{"at": "2026-11-28T17:19:40.829+08:00", "case": "TST-48 concurrent restock succeeds without reorder stock deduction", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:19:40.929+08:00", "case": "TST-48 reorder leaves prior order and all lines unchanged", "passed": true, "facts": {}}

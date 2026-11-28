@@ -5,7 +5,6 @@ import org.csucampuscraft.storefront.auth.SessionExpiredException;
 import org.csucampuscraft.storefront.auth.SessionIdentity;
 import org.csucampuscraft.storefront.auth.SessionSupport;
 import org.csucampuscraft.storefront.foundation.validation.InputChecks;
-import org.csucampuscraft.storefront.foundation.web.BusinessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.util.MultiValueMap;
@@ -33,17 +32,9 @@ public final class ReviewController {
                                HttpServletRequest request, RedirectAttributes feedback) {
         SessionIdentity actor = actor(request);
         long itemId = InputChecks.longInteger("itemId", rawItemId, 1, Long.MAX_VALUE);
-        try {
-            reviews.submit(actor, orderNo, itemId, parameters);
-            feedback.addFlashAttribute("globalMessage", "感谢你的评价！评价已同步展示在该商品详情页。");
-            return redirect(orderNo);
-        } catch (BusinessException failure) {
-            if (failure.getStatus() == HttpStatus.BAD_REQUEST || failure.getStatus() == HttpStatus.CONFLICT) {
-                feedback.addFlashAttribute("globalError", failure.getMessage());
-                return redirect(orderNo);
-            }
-            throw failure;
-        }
+        reviews.submit(actor, orderNo, itemId, parameters);
+        feedback.addFlashAttribute("globalMessage", "感谢你的评价！评价已同步展示在该商品详情页。");
+        return redirect(orderNo);
     }
 
     private SessionIdentity actor(HttpServletRequest request) {

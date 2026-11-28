@@ -70,7 +70,7 @@
                 <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
                 <th:block th:replace="~{fragments/fields :: text('label','label','地址标签（如：潇湘宿舍，1–20 字符）',${addressForm.label},${fieldErrors})}"></th:block>
                 <th:block th:replace="~{fragments/fields :: text('receiverName','receiverName','收货人（必填，1–50 字符）',${addressForm.receiverName},${fieldErrors})}"></th:block>
-                <th:block th:replace="~{fragments/fields :: text('receiverPhone','receiverPhone','联系电话（必填，1–30 字符）',${addressForm.receiverPhone},${fieldErrors})}"></th:block>
+                <th:block th:replace="~{fragments/fields :: text('receiverPhone','receiverPhone','联系电话（必填，5–30 字符）',${addressForm.receiverPhone},${fieldErrors})}"></th:block>
                 <th:block th:replace="~{fragments/fields :: textarea('receiverAddress','receiverAddress','完整收货地址（必填，1–255 字符）',${addressForm.receiverAddress},${fieldErrors})}"></th:block>
                 <label class="ef-checkbox-row" for="defaultAddress">
                     <input type="checkbox" id="defaultAddress" name="defaultAddress" value="true"
