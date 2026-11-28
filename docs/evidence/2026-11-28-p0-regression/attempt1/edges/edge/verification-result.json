@@ -1,0 +1,77 @@
+{
+  "overall": "PASS",
+  "caseSegments": [
+    {
+      "id": "TST-08",
+      "segment": "literal-input-edges",
+      "outcome": "PASS",
+      "variants": [
+        {
+          "fieldVariant": "empty quantity",
+          "http": 400,
+          "dataUnchanged": true
+        },
+        {
+          "fieldVariant": "integral decimal spelling",
+          "http": 400,
+          "dataUnchanged": true
+        },
+        {
+          "fieldVariant": "scientific spelling",
+          "http": 400,
+          "dataUnchanged": true
+        },
+        {
+          "fieldVariant": "integer quantity overflow",
+          "http": 400,
+          "dataUnchanged": true
+        },
+        {
+          "fieldVariant": "missing productId",
+          "http": 400,
+          "dataUnchanged": true
+        },
+        {
+          "fieldVariant": "empty productId",
+          "http": 400,
+          "dataUnchanged": true
+        },
+        {
+          "fieldVariant": "negative productId",
+          "http": 400,
+          "dataUnchanged": true
+        },
+        {
+          "fieldVariant": "long productId overflow",
+          "http": 400,
+          "dataUnchanged": true
+        }
+      ]
+    },
+    {
+      "id": "TST-10",
+      "segment": "stale-remove",
+      "outcome": "PASS",
+      "http": 409,
+      "previousVersion": 0,
+      "currentVersion": 1,
+      "preservedQuantity": 2
+    },
+    {
+      "id": "TST-38",
+      "segment": "associated-order-link",
+      "outcome": "PASS",
+      "actualSecondPage": true,
+      "combinedCustomerStatusExactOrder": true,
+      "crossCustomerEmpty": true
+    },
+    {
+      "id": "TST-39",
+      "segment": "wrong-role-active-session",
+      "outcome": "PASS",
+      "http": 403,
+      "targetWrite": false,
+      "roleFixtureRestored": true
+    }
+  ]
+}

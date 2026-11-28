@@ -1,0 +1,136 @@
+[
+  {
+    "id": "TST-17",
+    "required_segments": [
+      "C3",
+      "C8"
+    ],
+    "assertion_plan": "Same confirmation race once only; same-user cart requests serialize without duplicate/lost rows and subsequent new row retained.",
+    "result": "PASS",
+    "observed_segments": {
+      "C3": {
+        "passed": true,
+        "detail": {
+          "checks": 96
+        },
+        "at": "2026-11-28T09:36:57.529136+00:00"
+      },
+      "C8": {
+        "passed": true,
+        "detail": {
+          "checks": 100
+        },
+        "at": "2026-11-28T09:38:53.622819+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-24",
+    "required_segments": [
+      "C4"
+    ],
+    "assertion_plan": "Independent HTTP pay/cancel synchronized race yields one legal winning transition/receipt/refund.",
+    "result": "PASS",
+    "observed_segments": {
+      "C4": {
+        "passed": true,
+        "detail": {
+          "checks": 109
+        },
+        "at": "2026-11-28T09:37:19.733968+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-28",
+    "required_segments": [
+      "C2"
+    ],
+    "assertion_plan": "Restock parameter/overflow zero writes; buy2+restock3 concurrent from10ends11 and versions+2.",
+    "result": "PASS",
+    "observed_segments": {
+      "C2": {
+        "passed": true,
+        "detail": {
+          "checks": 95
+        },
+        "at": "2026-11-28T09:36:37.993478+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-29",
+    "required_segments": [
+      "C5"
+    ],
+    "assertion_plan": "Pending/cancelled409, paid→shipped firsttime/replay stable; pay/ship race only legal ordering.",
+    "result": "PASS",
+    "observed_segments": {
+      "C5": {
+        "passed": true,
+        "detail": {
+          "checks": 106
+        },
+        "at": "2026-11-28T09:37:44.785189+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-35",
+    "required_segments": [
+      "C1"
+    ],
+    "assertion_plan": "Two users confirmed stock1, synchronized HTTP creates exactly1order1item and loser409 retains cart.",
+    "result": "PASS",
+    "observed_segments": {
+      "C1": {
+        "passed": true,
+        "detail": {
+          "checks": 136
+        },
+        "at": "2026-11-28T09:36:17.321037+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-39",
+    "required_segments": [
+      "C7"
+    ],
+    "assertion_plan": "Status+monotonic microstamp/same-state no-op,old sessions clear incl silent disable-enable; concurrent disable/write legal outcome.",
+    "result": "PASS",
+    "observed_segments": {
+      "C7": {
+        "passed": true,
+        "detail": {
+          "checks": 111
+        },
+        "at": "2026-11-28T09:38:27.866574+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-40",
+    "required_segments": [
+      "C6"
+    ],
+    "assertion_plan": "Real album add/edit/order/noop/remove/fallback/version/path/ownership constraints+same-path bytes; concurrent edit/album one winner.",
+    "result": "PASS",
+    "observed_segments": {
+      "C6": {
+        "passed": true,
+        "detail": {
+          "checks": 42
+        },
+        "at": "2026-11-28T09:38:03.258908+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "TST-16",
+    "required_segments": [
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "assertion_plan": "Real HTTP order transaction failures at item insert/product debit/cart delete all roll back every table.",
+    "result": "PASS",
+    "observed_segments": {
+      "D1": {
+        "passed": true,
+        "detail": {
+          "checks": 83
+        },
+        "at": "2026-11-28T09:36:19.954301+00:00"
+      },
+      "D2": {
+        "passed": true,
+        "detail": {
+          "checks": 85
+        },
+        "at": "2026-11-28T09:36:38.697288+00:00"
+      },
+      "D3": {
+        "passed": true,
+        "detail": {
+          "checks": 86
+        },
+        "at": "2026-11-28T09:36:57.201560+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-20",
+    "required_segments": [
+      "D5"
+    ],
+    "assertion_plan": "FAILURE→SUCCESS→SUCCESS replay preserves first MOCK receipt/time; payment fault leaves no partial fields.",
+    "result": "PASS",
+    "observed_segments": {
+      "D5": {
+        "passed": true,
+        "detail": {
+          "checks": 92
+        },
+        "at": "2026-11-28T09:37:41.557036+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  },
+  {
+    "id": "TST-23",
+    "required_segments": [
+      "D4"
+    ],
+    "assertion_plan": "Second refund failure rolls back first refund, order still pending with null cancelled_at.",
+    "result": "PASS",
+    "observed_segments": {
+      "D4": {
+        "passed": true,
+        "detail": {
+          "checks": 93
+        },
+        "at": "2026-11-28T09:37:18.044779+00:00"
+      }
+    },
+    "tested_sha": "9344c9f3b4195846ab0f0b05410b3901b13cee65"
+  }
+]

@@ -1,0 +1,56 @@
+{"at": "2026-11-28T17:42:39.450+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:42:39.495+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:42:39.506+08:00", "case": "user GET /cart status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:42:40.629+08:00", "case": "user POST /cart/items status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:42:40.630+08:00", "case": "TST-08 empty quantity visible field feedback", "passed": true, "facts": {"status": 400, "feedbackMarkers": 1}}
+{"at": "2026-11-28T17:42:41.670+08:00", "case": "TST-08 empty quantity ten-table zero write", "passed": true, "facts": {"status": 400}}
+{"at": "2026-11-28T17:42:41.712+08:00", "case": "user POST /cart/items status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:42:41.713+08:00", "case": "TST-08 integral decimal spelling visible field feedback", "passed": true, "facts": {"status": 400, "feedbackMarkers": 1}}
+{"at": "2026-11-28T17:42:42.677+08:00", "case": "TST-08 integral decimal spelling ten-table zero write", "passed": true, "facts": {"status": 400}}
+{"at": "2026-11-28T17:42:42.695+08:00", "case": "user POST /cart/items status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:42:42.696+08:00", "case": "TST-08 scientific spelling visible field feedback", "passed": true, "facts": {"status": 400, "feedbackMarkers": 1}}
+{"at": "2026-11-28T17:42:43.657+08:00", "case": "TST-08 scientific spelling ten-table zero write", "passed": true, "facts": {"status": 400}}
+{"at": "2026-11-28T17:42:43.698+08:00", "case": "user POST /cart/items status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:42:43.699+08:00", "case": "TST-08 integer quantity overflow visible field feedback", "passed": true, "facts": {"status": 400, "feedbackMarkers": 1}}
+{"at": "2026-11-28T17:42:44.731+08:00", "case": "TST-08 integer quantity overflow ten-table zero write", "passed": true, "facts": {"status": 400}}
+{"at": "2026-11-28T17:42:44.766+08:00", "case": "user POST /cart/items status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:42:44.767+08:00", "case": "TST-08 missing productId expected error code", "passed": true, "facts": {"status": 400, "code": ["INVALID_INTEGER"]}}
+{"at": "2026-11-28T17:42:45.710+08:00", "case": "TST-08 missing productId ten-table zero write", "passed": true, "facts": {"status": 400}}
+{"at": "2026-11-28T17:42:45.722+08:00", "case": "user POST /cart/items status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:42:45.722+08:00", "case": "TST-08 empty productId expected error code", "passed": true, "facts": {"status": 400, "code": ["INVALID_INTEGER"]}}
+{"at": "2026-11-28T17:42:46.715+08:00", "case": "TST-08 empty productId ten-table zero write", "passed": true, "facts": {"status": 400}}
+{"at": "2026-11-28T17:42:46.737+08:00", "case": "user POST /cart/items status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:42:46.737+08:00", "case": "TST-08 negative productId expected error code", "passed": true, "facts": {"status": 400, "code": ["INVALID_INTEGER"]}}
+{"at": "2026-11-28T17:42:47.692+08:00", "case": "TST-08 negative productId ten-table zero write", "passed": true, "facts": {"status": 400}}
+{"at": "2026-11-28T17:42:47.704+08:00", "case": "user POST /cart/items status", "passed": true, "facts": {"actual": 400, "expected": 400}}
+{"at": "2026-11-28T17:42:47.704+08:00", "case": "TST-08 long productId overflow expected error code", "passed": true, "facts": {"status": 400, "code": ["INVALID_INTEGER"]}}
+{"at": "2026-11-28T17:42:48.669+08:00", "case": "TST-08 long productId overflow ten-table zero write", "passed": true, "facts": {"status": 400}}
+{"at": "2026-11-28T17:42:48.704+08:00", "case": "user GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:42:48.750+08:00", "case": "user POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:42:48.759+08:00", "case": "user GET /cart status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:42:48.876+08:00", "case": "user POST /cart/items status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:42:48.877+08:00", "case": "TST-10 actual add redirects to cart", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:42:48.935+08:00", "case": "user POST /cart/items/17/quantity status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:42:48.990+08:00", "case": "TST-10 changed quantity increments version", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:42:49.973+08:00", "case": "user POST /cart/items/17/remove status", "passed": true, "facts": {"actual": 409, "expected": 409}}
+{"at": "2026-11-28T17:42:49.975+08:00", "case": "TST-10 stale remove visible field feedback", "passed": true, "facts": {"status": 409, "feedbackMarkers": 1}}
+{"at": "2026-11-28T17:42:50.980+08:00", "case": "TST-10 stale remove ten-table zero write", "passed": true, "facts": {"status": 409}}
+{"at": "2026-11-28T17:42:51.042+08:00", "case": "TST-10 old-version delete leaves current row and quantity", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:42:51.062+08:00", "case": "admin GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:42:51.108+08:00", "case": "admin POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:42:51.116+08:00", "case": "admin GET /customers/1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:42:51.126+08:00", "case": "admin GET /orders?userId=1&status=ALL&size=1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:42:51.127+08:00", "case": "TST-38 linked page2 unchanged customer filter", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:42:51.139+08:00", "case": "admin GET /orders?orderNo=&status=ALL&userId=1&page=2&size=1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:42:51.197+08:00", "case": "TST-38 actual filtered second page matches independent SQL", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:42:51.209+08:00", "case": "admin GET /orders?userId=1&status=PENDING_PAYMENT&orderNo=demo-202611-al-01&size=1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:42:51.209+08:00", "case": "TST-38 combined valid user status exact number one match", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:42:51.219+08:00", "case": "admin GET /orders?userId=2&status=PENDING_PAYMENT&orderNo=demo-202611-al-01&size=1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:42:51.219+08:00", "case": "TST-38 combined same order other customer empty", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:42:51.248+08:00", "case": "admin GET /login status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:42:51.293+08:00", "case": "admin POST /login status", "passed": true, "facts": {"actual": 303, "expected": 303}}
+{"at": "2026-11-28T17:42:51.302+08:00", "case": "admin GET /customers/1 status", "passed": true, "facts": {"actual": 200, "expected": 200}}
+{"at": "2026-11-28T17:42:53.348+08:00", "case": "admin POST /customers/1/status status", "passed": true, "facts": {"actual": 403, "expected": 403}}
+{"at": "2026-11-28T17:42:53.348+08:00", "case": "TST-39 active wrong-role session expected error code", "passed": true, "facts": {"status": 403, "code": ["AUTH_ROLE_FORBIDDEN"]}}
+{"at": "2026-11-28T17:42:54.317+08:00", "case": "TST-39 active wrong-role session ten-table zero write", "passed": true, "facts": {"status": 403}}
+{"at": "2026-11-28T17:42:55.313+08:00", "case": "TST-39 all ten tables restored from role-only fixture", "passed": true, "facts": {}}

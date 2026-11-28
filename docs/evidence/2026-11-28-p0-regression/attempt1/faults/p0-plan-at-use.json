@@ -1,0 +1,28 @@
+{
+  "scope": "D4 fresh P0 concurrency/fault segments only",
+  "cases": [
+    {
+      "id": "TST-16",
+      "required_segments": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "assertion_plan": "Real HTTP order transaction failures at item insert/product debit/cart delete all roll back every table."
+    },
+    {
+      "id": "TST-20",
+      "required_segments": [
+        "D5"
+      ],
+      "assertion_plan": "FAILURE→SUCCESS→SUCCESS replay preserves first MOCK receipt/time; payment fault leaves no partial fields."
+    },
+    {
+      "id": "TST-23",
+      "required_segments": [
+        "D4"
+      ],
+      "assertion_plan": "Second refund failure rolls back first refund, order still pending with null cancelled_at."
+    }
+  ]
+}

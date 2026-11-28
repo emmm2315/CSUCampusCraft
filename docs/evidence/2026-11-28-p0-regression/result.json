@@ -1,0 +1,84 @@
+{
+  "testedSha": "9344c9f3b4195846ab0f0b05410b3901b13cee65",
+  "scope": "39 P0; TST-36 observed only as a cross-module path",
+  "outcome": "PASS",
+  "p0": {
+    "PASS": 39
+  },
+  "matrix": "attempt1/p0-matrix.json",
+  "concurrentCasesPassed": 8,
+  "faultCasesPassed": 5,
+  "executionGroups": [
+    {
+      "group": "attempt1/serial/attempt1",
+      "result": "FAIL",
+      "assertions": 1753,
+      "failedAssertions": 0,
+      "httpCount": 370,
+      "matrix": "attempt1/serial/attempt1/p0-matrix.json",
+      "status": "<urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>"
+    },
+    {
+      "group": "attempt1/serial/attempt2",
+      "result": "PASS",
+      "assertions": 309,
+      "failedAssertions": 0,
+      "httpCount": 65,
+      "matrix": "attempt1/serial/attempt2/p0-matrix.json",
+      "status": null
+    },
+    {
+      "group": "attempt1/serial/attempt3",
+      "result": "PASS",
+      "assertions": 3758,
+      "failedAssertions": 0,
+      "httpCount": 820,
+      "matrix": "attempt1/serial/attempt3/p0-matrix.json",
+      "status": null
+    },
+    {
+      "group": "attempt1/concurrency",
+      "result": "PASS",
+      "assertions": 812,
+      "failedAssertions": 0,
+      "httpCount": 187,
+      "matrix": "attempt1/concurrency/p0-matrix.json",
+      "status": null
+    },
+    {
+      "group": "attempt1/faults",
+      "result": "PASS",
+      "assertions": 455,
+      "failedAssertions": 0,
+      "httpCount": 104,
+      "matrix": "attempt1/faults/p0-matrix.json",
+      "status": null
+    },
+    {
+      "group": "attempt1/edges/edge",
+      "result": "PASS",
+      "assertions": 56,
+      "failedAssertions": 0,
+      "httpCount": 28,
+      "matrix": "attempt1/edges/edge/verification-result.json"
+    },
+    {
+      "group": "attempt1/edges/edge-attempt1",
+      "result": "FAIL",
+      "assertions": 32,
+      "failedAssertions": 2,
+      "httpCount": 21,
+      "matrix": "attempt1/edges/edge-attempt1/verification-result.json"
+    },
+    {
+      "group": "attempt1/browser",
+      "result": "PASS",
+      "assertions": 51,
+      "failedAssertions": 0,
+      "httpCount": 35,
+      "matrix": "attempt1/browser/browser-result.json"
+    }
+  ],
+  "httpEvents": 1630,
+  "assertionCountAcrossGroups": 7226
+}

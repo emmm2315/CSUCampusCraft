@@ -1,0 +1,35 @@
+{
+  "overall": "FAIL",
+  "caseSegments": [
+    {
+      "id": "TST-08",
+      "segment": "literal-input-edges",
+      "outcome": "FAIL",
+      "errorType": "AssertionError",
+      "error": "TST-08 empty quantity expected error code"
+    },
+    {
+      "id": "TST-10",
+      "segment": "stale-remove",
+      "outcome": "FAIL",
+      "errorType": "AssertionError",
+      "error": "TST-10 stale remove expected error code"
+    },
+    {
+      "id": "TST-38",
+      "segment": "associated-order-link",
+      "outcome": "PASS",
+      "actualSecondPage": true,
+      "combinedCustomerStatusExactOrder": true,
+      "crossCustomerEmpty": true
+    },
+    {
+      "id": "TST-39",
+      "segment": "wrong-role-active-session",
+      "outcome": "PASS",
+      "http": 403,
+      "targetWrite": false,
+      "roleFixtureRestored": true
+    }
+  ]
+}

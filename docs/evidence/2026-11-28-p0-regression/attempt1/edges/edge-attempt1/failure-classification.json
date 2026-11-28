@@ -1,0 +1,9 @@
+{
+  "classification": "tool assertion",
+  "observedExpectedStatus": {
+    "TST-08": 400,
+    "TST-10": 409
+  },
+  "cause": "Valid detail/cart in-page re-render exposes feedback with field and reload markers, rather than the generic error page span. The probe expected the latter.",
+  "resolution": "Keep the status assertion. Match in-page field and reload feedback, or check exported error code on the general error page. Start each mutating case with its explicit cart fixture reset and retain this original observation."
+}

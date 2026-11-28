@@ -1,0 +1,1353 @@
+[
+  {
+    "id": "TST-01",
+    "result": "PASS",
+    "note": "公共首页、主题到目录及商品详情与 SQL 一致。另验真实入口链。",
+    "missing": [],
+    "required": [
+      "real-navigation",
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 19
+          },
+          "at": "2026-11-28T09:40:20.097142+00:00"
+        }
+      },
+      "real-navigation": {
+        "evidence": "attempt1/serial/attempt2/checks.jsonl",
+        "http": "attempt1/serial/attempt2/http.jsonl",
+        "segment": "real-navigation",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 16
+          },
+          "at": "2026-11-28T09:37:43.543836+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-02",
+    "result": "PASS",
+    "note": "首页新品三项、精选四项及排序、售罄和空态。",
+    "missing": [],
+    "required": [
+      "home-edges",
+      "serial"
+    ],
+    "observed": {
+      "home-edges": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "home-edges",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 38
+          },
+          "at": "2026-11-28T09:40:12.461160+00:00"
+        }
+      },
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 6
+          },
+          "at": "2026-11-28T09:40:20.359446+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-03",
+    "result": "PASS",
+    "note": "主题、类型、关键词字面匹配、排序、分页和参数校验。",
+    "missing": [],
+    "required": [
+      "combined-filters",
+      "serial"
+    ],
+    "observed": {
+      "combined-filters": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "combined-filters",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 32
+          },
+          "at": "2026-11-28T09:40:13.459618+00:00"
+        }
+      },
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 286
+          },
+          "at": "2026-11-28T09:40:29.975443+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-04",
+    "result": "PASS",
+    "note": "不可用商品边界、两端同字节资源和 Edge 缺图及无相册回退。",
+    "missing": [],
+    "required": [
+      "browser",
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 40
+          },
+          "at": "2026-11-28T09:40:32.630267+00:00"
+        }
+      },
+      "browser": {
+        "evidence": "attempt1/browser/browser-result.json",
+        "http": "attempt1/browser/browser-http.jsonl",
+        "segment": "browser",
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "id": "TST-05",
+    "result": "PASS",
+    "note": "两端登录与非法凭据、禁用及角色边界。",
+    "missing": [],
+    "required": [
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 126
+          },
+          "at": "2026-11-28T09:40:41.376685+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-06",
+    "result": "PASS",
+    "note": "同浏览器双会话隔离、分别退出。",
+    "missing": [],
+    "required": [
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 58
+          },
+          "at": "2026-11-28T09:40:45.031693+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-07",
+    "result": "PASS",
+    "note": "退出及禁用后写请求提前拦截。",
+    "missing": [],
+    "required": [
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 17
+          },
+          "at": "2026-11-28T09:40:46.615419+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-08",
+    "result": "PASS",
+    "note": "加购合并、1–99 与 20 SKU、状态码边界。",
+    "missing": [],
+    "required": [
+      "literal-input-edges",
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 445
+          },
+          "at": "2026-11-28T09:41:23.609037+00:00"
+        }
+      },
+      "literal-input-edges": {
+        "evidence": "attempt1/edges/edge/verification-result.json",
+        "http": "attempt1/edges/edge/http.jsonl",
+        "segment": "literal-input-edges",
+        "status": "PASS",
+        "observed": {
+          "id": "TST-08",
+          "segment": "literal-input-edges",
+          "outcome": "PASS",
+          "variants": [
+            {
+              "fieldVariant": "empty quantity",
+              "http": 400,
+              "dataUnchanged": true
+            },
+            {
+              "fieldVariant": "integral decimal spelling",
+              "http": 400,
+              "dataUnchanged": true
+            },
+            {
+              "fieldVariant": "scientific spelling",
+              "http": 400,
+              "dataUnchanged": true
+            },
+            {
+              "fieldVariant": "integer quantity overflow",
+              "http": 400,
+              "dataUnchanged": true
+            },
+            {
+              "fieldVariant": "missing productId",
+              "http": 400,
+              "dataUnchanged": true
+            },
+            {
+              "fieldVariant": "empty productId",
+              "http": 400,
+              "dataUnchanged": true
+            },
+            {
+              "fieldVariant": "negative productId",
+              "http": 400,
+              "dataUnchanged": true
+            },
+            {
+              "fieldVariant": "long productId overflow",
+              "http": 400,
+              "dataUnchanged": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-09",
+    "result": "PASS",
+    "note": "真实总量徽标，含失效商品、跨账号隔离及重启保留。",
+    "missing": [],
+    "required": [
+      "invalid-badges",
+      "restart",
+      "serial"
+    ],
+    "observed": {
+      "invalid-badges": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "invalid-badges",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 70
+          },
+          "at": "2026-11-28T09:40:17.710364+00:00"
+        }
+      },
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 99
+          },
+          "at": "2026-11-28T09:43:01.505766+00:00"
+        }
+      },
+      "restart": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "restart",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 30
+          },
+          "at": "2026-11-28T09:45:19.914661+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-10",
+    "result": "PASS",
+    "note": "本人改量和移除，越权、缺失、旧版本与同值处理。",
+    "missing": [],
+    "required": [
+      "serial",
+      "stale-remove"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 70
+          },
+          "at": "2026-11-28T09:41:28.330005+00:00"
+        }
+      },
+      "stale-remove": {
+        "evidence": "attempt1/edges/edge/verification-result.json",
+        "http": "attempt1/edges/edge/http.jsonl",
+        "segment": "stale-remove",
+        "status": "PASS",
+        "observed": {
+          "id": "TST-10",
+          "segment": "stale-remove",
+          "outcome": "PASS",
+          "http": 409,
+          "previousVersion": 0,
+          "currentVersion": 1,
+          "preservedQuantity": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-11",
+    "result": "PASS",
+    "note": "失效购物项保留、整车阻止结算、可移除。",
+    "missing": [],
+    "required": [
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 124
+          },
+          "at": "2026-11-28T09:41:38.242556+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-12",
+    "result": "PASS",
+    "note": "收货字段边界和篡改总金额不影响服务端金额。",
+    "missing": [],
+    "required": [
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 52
+          },
+          "at": "2026-11-28T09:41:42.659218+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-13",
+    "result": "PASS",
+    "note": "旧令牌、替换、过期、跨会话及车价变化。",
+    "missing": [],
+    "required": [
+      "serial",
+      "token-isolation"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 122
+          },
+          "at": "2026-11-28T09:42:23.934617+00:00"
+        }
+      },
+      "token-isolation": {
+        "evidence": "attempt1/serial/attempt2/checks.jsonl",
+        "http": "attempt1/serial/attempt2/http.jsonl",
+        "segment": "token-isolation",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 127
+          },
+          "at": "2026-11-28T09:39:00.441780+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-14",
+    "result": "PASS",
+    "note": "新 85 元单、两条成交明细、库存与版本及购物车清理。",
+    "missing": [],
+    "required": [
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 51
+          },
+          "at": "2026-11-28T09:42:30.014356+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-15",
+    "result": "PASS",
+    "note": "库存不足和下架导致整单冲突，购物车保留。",
+    "missing": [],
+    "required": [
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 18
+          },
+          "at": "2026-11-28T09:42:26.399772+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-16",
+    "result": "PASS",
+    "note": "下单三类指定写入点触发失败，十表已提交数据一致。",
+    "missing": [],
+    "required": [
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "observed": {
+      "D1": {
+        "evidence": "attempt1/faults/checks.jsonl",
+        "http": "attempt1/faults/http.jsonl",
+        "segment": "D1",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 83
+          },
+          "at": "2026-11-28T09:36:19.954301+00:00"
+        }
+      },
+      "D2": {
+        "evidence": "attempt1/faults/checks.jsonl",
+        "http": "attempt1/faults/http.jsonl",
+        "segment": "D2",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 85
+          },
+          "at": "2026-11-28T09:36:38.697288+00:00"
+        }
+      },
+      "D3": {
+        "evidence": "attempt1/faults/checks.jsonl",
+        "http": "attempt1/faults/http.jsonl",
+        "segment": "D3",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 86
+          },
+          "at": "2026-11-28T09:36:57.201560+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-17",
+    "result": "PASS",
+    "note": "同一确认并行提交及同用户购物车并发。",
+    "missing": [],
+    "required": [
+      "C3",
+      "C8"
+    ],
+    "observed": {
+      "C3": {
+        "evidence": "attempt1/concurrency/checks.jsonl",
+        "http": "attempt1/concurrency/http.jsonl",
+        "segment": "C3",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 96
+          },
+          "at": "2026-11-28T09:36:57.529136+00:00"
+        }
+      },
+      "C8": {
+        "evidence": "attempt1/concurrency/checks.jsonl",
+        "http": "attempt1/concurrency/http.jsonl",
+        "segment": "C8",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 100
+          },
+          "at": "2026-11-28T09:38:53.622819+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-18",
+    "result": "PASS",
+    "note": "详情、支付和取消拒绝操作他人订单。",
+    "missing": [],
+    "required": [
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 30
+          },
+          "at": "2026-11-28T09:42:31.908465+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-19",
+    "result": "PASS",
+    "note": "实际商品改名、改价、改图和下架后历史成交快照保持。",
+    "missing": [],
+    "required": [
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 79
+          },
+          "at": "2026-11-28T09:42:36.815771+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-20",
+    "result": "PASS",
+    "note": "模拟失败、成功、重放及转 PAID 前故障。",
+    "missing": [],
+    "required": [
+      "D5",
+      "serial",
+      "transport-edges"
+    ],
+    "observed": {
+      "transport-edges": {
+        "evidence": "attempt1/serial/attempt2/checks.jsonl",
+        "http": "attempt1/serial/attempt2/http.jsonl",
+        "segment": "transport-edges",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 91
+          },
+          "at": "2026-11-28T09:38:15.159604+00:00"
+        }
+      },
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 34
+          },
+          "at": "2026-11-28T09:42:35.817220+00:00"
+        }
+      },
+      "D5": {
+        "evidence": "attempt1/faults/checks.jsonl",
+        "http": "attempt1/faults/http.jsonl",
+        "segment": "D5",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 92
+          },
+          "at": "2026-11-28T09:37:41.557036+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-21",
+    "result": "PASS",
+    "note": "两商品取消返库一次，购物车保持原值。",
+    "missing": [],
+    "required": [
+      "paid-cancel-edge",
+      "serial"
+    ],
+    "observed": {
+      "paid-cancel-edge": {
+        "evidence": "attempt1/serial/attempt2/checks.jsonl",
+        "http": "attempt1/serial/attempt2/http.jsonl",
+        "segment": "paid-cancel-edge",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 10
+          },
+          "at": "2026-11-28T09:38:17.689605+00:00"
+        }
+      },
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 67
+          },
+          "at": "2026-11-28T09:42:45.380469+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-22",
+    "result": "PASS",
+    "note": "下架商品返库并保持 DRAFT，取消单支付和发货被拒。",
+    "missing": [],
+    "required": [
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 25
+          },
+          "at": "2026-11-28T09:42:44.404014+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-23",
+    "result": "PASS",
+    "note": "第二商品返库失败回滚首件，订单保留待支付。",
+    "missing": [],
+    "required": [
+      "D4"
+    ],
+    "observed": {
+      "D4": {
+        "evidence": "attempt1/faults/checks.jsonl",
+        "http": "attempt1/faults/http.jsonl",
+        "segment": "D4",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 93
+          },
+          "at": "2026-11-28T09:37:18.044779+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-24",
+    "result": "PASS",
+    "note": "同单支付与取消竞争仅一项生效。",
+    "missing": [],
+    "required": [
+      "C4"
+    ],
+    "observed": {
+      "C4": {
+        "evidence": "attempt1/concurrency/checks.jsonl",
+        "http": "attempt1/concurrency/http.jsonl",
+        "segment": "C4",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 109
+          },
+          "at": "2026-11-28T09:37:19.733968+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-25",
+    "result": "PASS",
+    "note": "分类与商品创建、编码边界、分类归属和拒绝分支。",
+    "missing": [],
+    "required": [
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 297
+          },
+          "at": "2026-11-28T09:43:22.653722+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-26",
+    "result": "PASS",
+    "note": "有引用不可删，空类目可删除。",
+    "missing": [],
+    "required": [
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 32
+          },
+          "at": "2026-11-28T09:43:24.618032+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-27",
+    "result": "PASS",
+    "note": "下单及取消改变商品版本，旧后台表单产生冲突。",
+    "missing": [],
+    "required": [
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 76
+          },
+          "at": "2026-11-28T09:43:36.265131+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-28",
+    "result": "PASS",
+    "note": "补货校验及购买与补货真实竞争，最终库存 11。",
+    "missing": [],
+    "required": [
+      "C2",
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 72
+          },
+          "at": "2026-11-28T09:43:30.672441+00:00"
+        }
+      },
+      "C2": {
+        "evidence": "attempt1/concurrency/checks.jsonl",
+        "http": "attempt1/concurrency/http.jsonl",
+        "segment": "C2",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 95
+          },
+          "at": "2026-11-28T09:36:37.993478+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-29",
+    "result": "PASS",
+    "note": "发货状态门槛、首次发货时间、完成后重放及支付与发货交错。",
+    "missing": [],
+    "required": [
+      "C5",
+      "completed-compat",
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 55
+          },
+          "at": "2026-11-28T09:42:39.810020+00:00"
+        }
+      },
+      "completed-compat": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "completed-compat",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 9
+          },
+          "at": "2026-11-28T09:45:04.073122+00:00"
+        }
+      },
+      "C5": {
+        "evidence": "attempt1/concurrency/checks.jsonl",
+        "http": "attempt1/concurrency/http.jsonl",
+        "segment": "C5",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 106
+          },
+          "at": "2026-11-28T09:37:44.785189+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-30",
+    "result": "PASS",
+    "note": "两端精确查询、本人及顾客筛选、分页、四种关键订单状态。",
+    "missing": [],
+    "required": [
+      "completed-compat",
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 115
+          },
+          "at": "2026-11-28T09:42:54.472202+00:00"
+        }
+      },
+      "completed-compat": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "completed-compat",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 80
+          },
+          "at": "2026-11-28T09:45:03.435644+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-31",
+    "result": "PASS",
+    "note": "转义、CSRF 缺或错 403，无部分写入。",
+    "missing": [],
+    "required": [
+      "admin-security",
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 25
+          },
+          "at": "2026-11-28T09:41:44.114457+00:00"
+        }
+      },
+      "admin-security": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "admin-security",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 49
+          },
+          "at": "2026-11-28T09:44:15.795870+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-32",
+    "result": "PASS",
+    "note": "全新 01 空库与 02 演示库复现，重启后主单与其他顾客购物车保留。",
+    "missing": [],
+    "required": [
+      "empty-demo",
+      "restart",
+      "timezone"
+    ],
+    "observed": {
+      "empty-demo": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "empty-demo",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 87
+          },
+          "at": "2026-11-28T09:40:08.207371+00:00"
+        }
+      },
+      "timezone": {
+        "evidence": "attempt1/serial/attempt2/checks.jsonl",
+        "http": "attempt1/serial/attempt2/http.jsonl",
+        "segment": "timezone",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 25
+          },
+          "at": "2026-11-28T09:37:49.676144+00:00"
+        }
+      },
+      "restart": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "restart",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 42
+          },
+          "at": "2026-11-28T09:45:21.995649+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-33",
+    "result": "PASS",
+    "note": "毕业专区路径、筛选保持主题，礼盒分类正确。",
+    "missing": [],
+    "required": [
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 51
+          },
+          "at": "2026-11-28T09:40:33.826530+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-34",
+    "result": "PASS",
+    "note": "两盒礼盒独立扣库与返库，组件 SKU 不联动。",
+    "missing": [],
+    "required": [
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 31
+          },
+          "at": "2026-11-28T09:42:47.716874+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-35",
+    "result": "PASS",
+    "note": "两顾客争最后一件，一单成功一单冲突。",
+    "missing": [],
+    "required": [
+      "C1"
+    ],
+    "observed": {
+      "C1": {
+        "evidence": "attempt1/concurrency/checks.jsonl",
+        "http": "attempt1/concurrency/http.jsonl",
+        "segment": "C1",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 136
+          },
+          "at": "2026-11-28T09:36:17.321037+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-37",
+    "result": "PASS",
+    "note": "控制台五项独立 SQL 对照、实际变化、空库 0 和查询故障。",
+    "missing": [],
+    "required": [
+      "empty-demo",
+      "serial"
+    ],
+    "observed": {
+      "empty-demo": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "empty-demo",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 48
+          },
+          "at": "2026-11-28T09:39:53.983226+00:00"
+        }
+      },
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 206
+          },
+          "at": "2026-11-28T09:44:57.184436+00:00"
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-38",
+    "result": "PASS",
+    "note": "普通顾客筛选、详情、关联订单及非法或越权边界。",
+    "missing": [],
+    "required": [
+      "associated-order-link",
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 102
+          },
+          "at": "2026-11-28T09:43:42.963645+00:00"
+        }
+      },
+      "associated-order-link": {
+        "evidence": "attempt1/edges/edge/verification-result.json",
+        "http": "attempt1/edges/edge/http.jsonl",
+        "segment": "associated-order-link",
+        "status": "PASS",
+        "observed": {
+          "id": "TST-38",
+          "segment": "associated-order-link",
+          "outcome": "PASS",
+          "actualSecondPage": true,
+          "combinedCustomerStatusExactOrder": true,
+          "crossCustomerEmpty": true
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-39",
+    "result": "PASS",
+    "note": "顾客启停、原会话失效、微秒时间推进及禁用与在途写竞争。",
+    "missing": [],
+    "required": [
+      "C7",
+      "serial",
+      "wrong-role-active-session"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 170
+          },
+          "at": "2026-11-28T09:43:54.188992+00:00"
+        }
+      },
+      "C7": {
+        "evidence": "attempt1/concurrency/checks.jsonl",
+        "http": "attempt1/concurrency/http.jsonl",
+        "segment": "C7",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 111
+          },
+          "at": "2026-11-28T09:38:27.866574+00:00"
+        }
+      },
+      "wrong-role-active-session": {
+        "evidence": "attempt1/edges/edge/verification-result.json",
+        "http": "attempt1/edges/edge/http.jsonl",
+        "segment": "wrong-role-active-session",
+        "status": "PASS",
+        "observed": {
+          "id": "TST-39",
+          "segment": "wrong-role-active-session",
+          "outcome": "PASS",
+          "http": 403,
+          "targetWrite": false,
+          "roleFixtureRestored": true
+        }
+      }
+    }
+  },
+  {
+    "id": "TST-40",
+    "result": "PASS",
+    "note": "相册读写与商品版本、路径、顺序、资源和并发。",
+    "missing": [],
+    "required": [
+      "C6",
+      "serial"
+    ],
+    "observed": {
+      "serial": {
+        "evidence": "attempt1/serial/attempt3/checks.jsonl",
+        "http": "attempt1/serial/attempt3/http.jsonl",
+        "segment": "serial",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 257
+          },
+          "at": "2026-11-28T09:44:12.307856+00:00"
+        }
+      },
+      "C6": {
+        "evidence": "attempt1/concurrency/checks.jsonl",
+        "http": "attempt1/concurrency/http.jsonl",
+        "segment": "C6",
+        "status": "PASS",
+        "observed": {
+          "passed": true,
+          "detail": {
+            "checks": 42
+          },
+          "at": "2026-11-28T09:38:03.258908+00:00"
+        }
+      }
+    }
+  }
+]
