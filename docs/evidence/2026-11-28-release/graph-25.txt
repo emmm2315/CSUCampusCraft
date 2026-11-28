@@ -1,0 +1,29 @@
+*   ef5ea0e (HEAD -> main) merge: deliver P0+UI+motion+P1 integrated version
+|\  
+| * ef155fc (feat/integration-final) docs: sync final delivery status, P1 scope, extensions and Word guide
+| * 26134d2 style(ui): final visual and accessibility QA for integrated delivery
+| * 25f1ce9 test(p0): rerun full P0 regression on integrated branch
+| * 9344c9f test(extensions): add P1 and enrichment acceptance evidence
+| * 8552268 feat(db): add 10-table migration path and sync schema docs
+| * 219955f docs: record D1 integration smoke and conflict decisions
+| *   853f663 merge: integrate endfield motion into P1 enrichment branch
+| |\  
+| | * 47aa0a2 (origin/feat/ui-motion, feat/ui-motion) docs(ui): archive motion verification and interaction guide
+| | * 4031e43 fix(ui): keep reduced-motion controls stationary
+| | * 4ca0223 feat(ui): add endfield motion and interaction feedback
+| * | 3f17d31 (origin/feat/p1-enrichment-and-ui) docs: 更新扩展业务路由、十表数据库设计与运行说明
+| * | f94d183 style(ui): 优化双端 Endfield 版式美学、导航页脚、相册交互与栅格秩序
+| * | ac04b2c feat(admin-review): 新增后台商品评价显隐治理与官方回复模块 A11
+| * | 0c30357 feat(admin): 新增管理控制台运营预警指标与商品低库存快捷筛选 A02/A04
+| * | 8d63615 feat(review): 实现已完成订单商品评价发布与商品详情星级展示 U03/U08
+| * | 2fdce99 feat(account): 实现个人资料维护、修改密码重登与收货地址簿结算联动 U12-U14
+| * | 8f83039 feat(favorite): 新增顾客商品心愿单收藏、移除与顶栏实时计数 U11
+| * | fe57d2a feat(topics): 新增五大校园文化专题策展馆与毕业礼盒拆解页 U10
+| * | b3a2f19 feat(STEP14): 实现用户端确认收货幂等流转与历史订单再来一单
+| * | 21d5234 feat(assets): 新增五大校园主题插画、60款单品双视角矢量图与占位图升级
+| * | dec7394 feat(db): 扩展收货地址簿、心愿单与商品评价三张业务表及演示数据
+| |/  
+| * db87f1e (origin/feat/ui-redesign, feat/ui-redesign) feat(ui): endfield-style redesign for both apps
+| * d22433c fix(ui): refine mobile captions, record rows and console layout
+| * a14df9d feat(ui): endfield-style redesign for both apps
+|/  

@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "scannedTypes": [
+    "json",
+    "jsonl"
+  ],
+  "ruleNames": [
+    "seedPassword",
+    "opaqueCredentialAssignment",
+    "sessionOrCsrfHeaders",
+    "syntheticProtectedFields"
+  ],
+  "files": [
+    "cleanup.json",
+    "environment.json",
+    "smoke\\checks.jsonl",
+    "smoke\\http.jsonl",
+    "smoke\\smoke-result.json",
+    "smoke\\sql.jsonl"
+  ],
+  "matches": 0
+}

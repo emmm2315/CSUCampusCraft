@@ -1,0 +1,51 @@
+{
+  "testedGitSha": "ef5ea0e77bc9fbd07d16ba9311a9eed2ce033197",
+  "testedGitBranch": "main",
+  "jarsSha256": {
+    "user": "546cc51f8259d51c96c207a89611482a2e95493fa0038ca2f14be697e1b9b8a7",
+    "admin": "49204ffb73aa380a9664719ee57834acbbb1667f2f770600dd2a8a05af37e697"
+  },
+  "jarsSource": {
+    "user": "csucampuscraft-user\\target\\csucampuscraft-user-0.0.1-SNAPSHOT.jar",
+    "admin": "csucampuscraft-admin\\target\\csucampuscraft-admin-0.0.1-SNAPSHOT.jar"
+  },
+  "schemaSQLSha256": "f559da473d0ccd297351a8e2756b228bae887dfed7df612c4e745d84da820114",
+  "database": {
+    "uuid": "31e6cdf1-eb1d-11f1-b36a-005056c00001",
+    "version": "8.4.9",
+    "privateDataDir": "C:\\Users\\Starmetor\\.codex\\visualizations\\2026\\11\\10\\01a1c2de-c7a6-7290-8ee3-510d0f746abe\\d7-smoke-20261128\\runtime\\release\\datadir"
+  },
+  "ports": {
+    "database": 62963,
+    "smoke-user": 18080,
+    "smoke-admin": 18081
+  },
+  "pids": {
+    "mysql": 70580,
+    "smoke-user": 91632,
+    "smoke-admin": 90528
+  },
+  "profilesBySuite": {
+    "smoke": "default"
+  },
+  "seedCountByTable": {
+    "store_user": 4,
+    "category": 15,
+    "product": 60,
+    "product_image": 100,
+    "cart_item": 10,
+    "sales_order": 10,
+    "sales_order_item": 20,
+    "user_address": 4,
+    "product_favorite": 5,
+    "product_review": 4
+  },
+  "enforcedChecksExpected": 42,
+  "tools": {
+    "mavenWrapper": "3.9.16",
+    "jdk": "21.0.12.1"
+  },
+  "builtAtAndFixtureStarted": "2026-11-28T19:16:53.350+08:00",
+  "sqlSessionZone": "UTC",
+  "pageDisplayZone": "Asia/Shanghai"
+}

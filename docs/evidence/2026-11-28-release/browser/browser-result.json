@@ -1,0 +1,689 @@
+{
+  "testedMerge": "ef5ea0e77bc9fbd07d16ba9311a9eed2ce033197",
+  "browser": "Microsoft Edge 158.0.4370.33",
+  "origin": {
+    "user": "http://127.0.0.1:18080",
+    "admin": "http://127.0.0.1:18081"
+  },
+  "assertions": [
+    {
+      "label": "user motion asset local JavaScript 200",
+      "passed": true
+    },
+    {
+      "label": "admin motion asset local JavaScript 200",
+      "passed": true
+    },
+    {
+      "label": "user U01 HTTP 200",
+      "passed": true
+    },
+    {
+      "label": "user U01 expected template",
+      "passed": true
+    },
+    {
+      "label": "user U01 heading visible",
+      "passed": true
+    },
+    {
+      "label": "user U01 motion script executes",
+      "passed": true
+    },
+    {
+      "label": "User default motion is full",
+      "passed": true
+    },
+    {
+      "label": "user initial expected theme",
+      "passed": true
+    },
+    {
+      "label": "user initial accessible toggle state",
+      "passed": true
+    },
+    {
+      "label": "user initial locally stored theme",
+      "passed": true
+    },
+    {
+      "label": "user after click expected theme",
+      "passed": true
+    },
+    {
+      "label": "user after click accessible toggle state",
+      "passed": true
+    },
+    {
+      "label": "user after click locally stored theme",
+      "passed": true
+    },
+    {
+      "label": "user after reload expected theme",
+      "passed": true
+    },
+    {
+      "label": "user after reload accessible toggle state",
+      "passed": true
+    },
+    {
+      "label": "user after reload locally stored theme",
+      "passed": true
+    },
+    {
+      "label": "user after restoring expected theme",
+      "passed": true
+    },
+    {
+      "label": "user after restoring accessible toggle state",
+      "passed": true
+    },
+    {
+      "label": "user after restoring locally stored theme",
+      "passed": true
+    },
+    {
+      "label": "user after restoring and reloading expected theme",
+      "passed": true
+    },
+    {
+      "label": "user after restoring and reloading accessible toggle state",
+      "passed": true
+    },
+    {
+      "label": "user after restoring and reloading locally stored theme",
+      "passed": true
+    },
+    {
+      "label": "user U10 HTTP 200",
+      "passed": true
+    },
+    {
+      "label": "user U10 expected template",
+      "passed": true
+    },
+    {
+      "label": "user U10 heading visible",
+      "passed": true
+    },
+    {
+      "label": "user U10 motion script executes",
+      "passed": true
+    },
+    {
+      "label": "motion=calm selects calm presentation",
+      "passed": true
+    },
+    {
+      "label": "user 404 HTTP 404",
+      "passed": true
+    },
+    {
+      "label": "user 404 expected template",
+      "passed": true
+    },
+    {
+      "label": "user 404 heading visible",
+      "passed": true
+    },
+    {
+      "label": "user 404 motion script executes",
+      "passed": true
+    },
+    {
+      "label": "user U04 HTTP 200",
+      "passed": true
+    },
+    {
+      "label": "user U04 expected template",
+      "passed": true
+    },
+    {
+      "label": "user U04 heading visible",
+      "passed": true
+    },
+    {
+      "label": "user U04 motion script executes",
+      "passed": true
+    },
+    {
+      "label": "user browser login HTTP 303",
+      "passed": true
+    },
+    {
+      "label": "user U11 HTTP 200",
+      "passed": true
+    },
+    {
+      "label": "user U11 expected template",
+      "passed": true
+    },
+    {
+      "label": "user U11 heading visible",
+      "passed": true
+    },
+    {
+      "label": "user U11 motion script executes",
+      "passed": true
+    },
+    {
+      "label": "user U12 HTTP 200",
+      "passed": true
+    },
+    {
+      "label": "user U12 expected template",
+      "passed": true
+    },
+    {
+      "label": "user U12 heading visible",
+      "passed": true
+    },
+    {
+      "label": "user U12 motion script executes",
+      "passed": true
+    },
+    {
+      "label": "user U13 HTTP 200",
+      "passed": true
+    },
+    {
+      "label": "user U13 expected template",
+      "passed": true
+    },
+    {
+      "label": "user U13 heading visible",
+      "passed": true
+    },
+    {
+      "label": "user U13 motion script executes",
+      "passed": true
+    },
+    {
+      "label": "user U14 HTTP 200",
+      "passed": true
+    },
+    {
+      "label": "user U14 expected template",
+      "passed": true
+    },
+    {
+      "label": "user U14 heading visible",
+      "passed": true
+    },
+    {
+      "label": "user U14 motion script executes",
+      "passed": true
+    },
+    {
+      "label": "admin A01 HTTP 200",
+      "passed": true
+    },
+    {
+      "label": "admin A01 expected template",
+      "passed": true
+    },
+    {
+      "label": "admin A01 heading visible",
+      "passed": true
+    },
+    {
+      "label": "admin A01 motion script executes",
+      "passed": true
+    },
+    {
+      "label": "admin browser login HTTP 303",
+      "passed": true
+    },
+    {
+      "label": "admin A02 HTTP 200",
+      "passed": true
+    },
+    {
+      "label": "admin A02 expected template",
+      "passed": true
+    },
+    {
+      "label": "admin A02 heading visible",
+      "passed": true
+    },
+    {
+      "label": "admin A02 motion script executes",
+      "passed": true
+    },
+    {
+      "label": "admin initial expected theme",
+      "passed": true
+    },
+    {
+      "label": "admin initial accessible toggle state",
+      "passed": true
+    },
+    {
+      "label": "admin initial locally stored theme",
+      "passed": true
+    },
+    {
+      "label": "admin after click expected theme",
+      "passed": true
+    },
+    {
+      "label": "admin after click accessible toggle state",
+      "passed": true
+    },
+    {
+      "label": "admin after click locally stored theme",
+      "passed": true
+    },
+    {
+      "label": "admin after reload expected theme",
+      "passed": true
+    },
+    {
+      "label": "admin after reload accessible toggle state",
+      "passed": true
+    },
+    {
+      "label": "admin after reload locally stored theme",
+      "passed": true
+    },
+    {
+      "label": "admin after restoring expected theme",
+      "passed": true
+    },
+    {
+      "label": "admin after restoring accessible toggle state",
+      "passed": true
+    },
+    {
+      "label": "admin after restoring locally stored theme",
+      "passed": true
+    },
+    {
+      "label": "admin after restoring and reloading expected theme",
+      "passed": true
+    },
+    {
+      "label": "admin after restoring and reloading accessible toggle state",
+      "passed": true
+    },
+    {
+      "label": "admin after restoring and reloading locally stored theme",
+      "passed": true
+    },
+    {
+      "label": "admin A11 HTTP 200",
+      "passed": true
+    },
+    {
+      "label": "admin A11 expected template",
+      "passed": true
+    },
+    {
+      "label": "admin A11 heading visible",
+      "passed": true
+    },
+    {
+      "label": "admin A11 motion script executes",
+      "passed": true
+    },
+    {
+      "label": "admin 404 HTTP 404",
+      "passed": true
+    },
+    {
+      "label": "admin 404 expected template",
+      "passed": true
+    },
+    {
+      "label": "admin 404 heading visible",
+      "passed": true
+    },
+    {
+      "label": "admin 404 motion script executes",
+      "passed": true
+    },
+    {
+      "label": "user U10 HTTP 200",
+      "passed": true
+    },
+    {
+      "label": "user U10 expected template",
+      "passed": true
+    },
+    {
+      "label": "user U10 heading visible",
+      "passed": true
+    },
+    {
+      "label": "user U10 motion script executes",
+      "passed": true
+    },
+    {
+      "label": "Reduced motion honored on topics",
+      "passed": true
+    },
+    {
+      "label": "390px topics page has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "label": "Probe sends no off-origin HTTP requests",
+      "passed": true
+    },
+    {
+      "label": "No uncaught browser page errors",
+      "passed": true
+    }
+  ],
+  "pages": [
+    {
+      "end": "user",
+      "route": "/",
+      "pageId": "U01",
+      "status": 200,
+      "marker": "U01",
+      "mode": "full",
+      "activeTheme": "light",
+      "hook": true,
+      "headingVisible": true,
+      "clientWidth": 1366,
+      "scrollWidth": 1366
+    },
+    {
+      "end": "user",
+      "route": "/topics?motion=calm",
+      "pageId": "U10",
+      "status": 200,
+      "marker": "U10",
+      "mode": "calm",
+      "activeTheme": "light",
+      "hook": true,
+      "headingVisible": true,
+      "clientWidth": 1366,
+      "scrollWidth": 1366
+    },
+    {
+      "end": "user",
+      "route": "/products/999999999",
+      "pageId": "404",
+      "status": 404,
+      "marker": "404",
+      "mode": "full",
+      "activeTheme": "light",
+      "hook": true,
+      "headingVisible": true,
+      "clientWidth": 1366,
+      "scrollWidth": 1366
+    },
+    {
+      "end": "user",
+      "route": "/login",
+      "pageId": "U04",
+      "status": 200,
+      "marker": "U04",
+      "mode": "full",
+      "activeTheme": "light",
+      "hook": true,
+      "headingVisible": true,
+      "clientWidth": 1366,
+      "scrollWidth": 1366
+    },
+    {
+      "end": "user",
+      "route": "/favorites",
+      "pageId": "U11",
+      "status": 200,
+      "marker": "U11",
+      "mode": "full",
+      "activeTheme": "light",
+      "hook": true,
+      "headingVisible": true,
+      "clientWidth": 1366,
+      "scrollWidth": 1366
+    },
+    {
+      "end": "user",
+      "route": "/account",
+      "pageId": "U12",
+      "status": 200,
+      "marker": "U12",
+      "mode": "full",
+      "activeTheme": "light",
+      "hook": true,
+      "headingVisible": true,
+      "clientWidth": 1366,
+      "scrollWidth": 1366
+    },
+    {
+      "end": "user",
+      "route": "/account/addresses",
+      "pageId": "U13",
+      "status": 200,
+      "marker": "U13",
+      "mode": "full",
+      "activeTheme": "light",
+      "hook": true,
+      "headingVisible": true,
+      "clientWidth": 1366,
+      "scrollWidth": 1366
+    },
+    {
+      "end": "user",
+      "route": "/account/password",
+      "pageId": "U14",
+      "status": 200,
+      "marker": "U14",
+      "mode": "full",
+      "activeTheme": "light",
+      "hook": true,
+      "headingVisible": true,
+      "clientWidth": 1366,
+      "scrollWidth": 1366
+    },
+    {
+      "end": "admin",
+      "route": "/login",
+      "pageId": "A01",
+      "status": 200,
+      "marker": "A01",
+      "mode": "full",
+      "activeTheme": "light",
+      "hook": true,
+      "headingVisible": true,
+      "clientWidth": 1366,
+      "scrollWidth": 1366
+    },
+    {
+      "end": "admin",
+      "route": "/",
+      "pageId": "A02",
+      "status": 200,
+      "marker": "A02",
+      "mode": "full",
+      "activeTheme": "light",
+      "hook": true,
+      "headingVisible": true,
+      "clientWidth": 1366,
+      "scrollWidth": 1366
+    },
+    {
+      "end": "admin",
+      "route": "/reviews",
+      "pageId": "A11",
+      "status": 200,
+      "marker": "A11",
+      "mode": "full",
+      "activeTheme": "light",
+      "hook": true,
+      "headingVisible": true,
+      "clientWidth": 1366,
+      "scrollWidth": 1366
+    },
+    {
+      "end": "admin",
+      "route": "/products/999999999/edit",
+      "pageId": "404",
+      "status": 404,
+      "marker": "404",
+      "mode": "full",
+      "activeTheme": "light",
+      "hook": true,
+      "headingVisible": true,
+      "clientWidth": 1366,
+      "scrollWidth": 1366
+    },
+    {
+      "end": "user",
+      "route": "/topics",
+      "pageId": "U10",
+      "status": 200,
+      "marker": "U10",
+      "mode": "full",
+      "activeTheme": "light",
+      "hook": true,
+      "headingVisible": true,
+      "clientWidth": 390,
+      "scrollWidth": 390
+    }
+  ],
+  "theme": [
+    {
+      "end": "user",
+      "stage": "initial",
+      "theme": "light",
+      "storage": null,
+      "pressed": "false",
+      "colorScheme": "light"
+    },
+    {
+      "end": "user",
+      "stage": "after click",
+      "theme": "dark",
+      "storage": "dark",
+      "pressed": "true",
+      "colorScheme": "dark"
+    },
+    {
+      "end": "user",
+      "stage": "after reload",
+      "theme": "dark",
+      "storage": "dark",
+      "pressed": "true",
+      "colorScheme": "dark"
+    },
+    {
+      "end": "user",
+      "stage": "after restoring",
+      "theme": "light",
+      "storage": "light",
+      "pressed": "false",
+      "colorScheme": "light"
+    },
+    {
+      "end": "user",
+      "stage": "after restoring and reloading",
+      "theme": "light",
+      "storage": "light",
+      "pressed": "false",
+      "colorScheme": "light"
+    },
+    {
+      "end": "admin",
+      "stage": "initial",
+      "theme": "light",
+      "storage": null,
+      "pressed": "false",
+      "colorScheme": "light"
+    },
+    {
+      "end": "admin",
+      "stage": "after click",
+      "theme": "dark",
+      "storage": "dark",
+      "pressed": "true",
+      "colorScheme": "dark"
+    },
+    {
+      "end": "admin",
+      "stage": "after reload",
+      "theme": "dark",
+      "storage": "dark",
+      "pressed": "true",
+      "colorScheme": "dark"
+    },
+    {
+      "end": "admin",
+      "stage": "after restoring",
+      "theme": "light",
+      "storage": "light",
+      "pressed": "false",
+      "colorScheme": "light"
+    },
+    {
+      "end": "admin",
+      "stage": "after restoring and reloading",
+      "theme": "light",
+      "storage": "light",
+      "pressed": "false",
+      "colorScheme": "light"
+    }
+  ],
+  "scripts": [
+    {
+      "end": "user",
+      "path": "/js/motion.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bytes": 17019,
+      "sha256": "652cc893606930774b76629d3687c9c49cd9ab261cb63a33752edb4135a8d152"
+    },
+    {
+      "end": "admin",
+      "path": "/js/motion.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "bytes": 17019,
+      "sha256": "652cc893606930774b76629d3687c9c49cd9ab261cb63a33752edb4135a8d152"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "user-home-light.jpg",
+      "bytes": 77654,
+      "sha256": "8814f66a7dc945343275ede3aa6df19a84e27c691dfce24b834be3a734261101"
+    },
+    {
+      "path": "user-home-dark.jpg",
+      "bytes": 74340,
+      "sha256": "f2291e3f1d6ef110c42685fa422761abb5c4712c635fff8de73639a6b84e3d3c"
+    },
+    {
+      "path": "user-product-404.jpg",
+      "bytes": 44905,
+      "sha256": "83d47b203fd64a08095f55417bd814e63b6bd9c60de3d2797fcce22a8ffaa071"
+    },
+    {
+      "path": "admin-dashboard-dark.jpg",
+      "bytes": 71989,
+      "sha256": "5df9932f7daf2820b531baf4bebb0d807676b675626e18bc04aca857233eae50"
+    },
+    {
+      "path": "admin-product-404.jpg",
+      "bytes": 47774,
+      "sha256": "2afa9b6b4e0410c6425346a5581b31f4e2edd369ba81fe1a11d0a63277c6e82e"
+    },
+    {
+      "path": "user-topics-reduced-390px.jpg",
+      "bytes": 48592,
+      "sha256": "a6ff541c4fbe0dcc048684c03f91a7532ac8c5bd2fd80c95114b1d5e7b8a6849"
+    }
+  ],
+  "crossOriginRequests": 0,
+  "uncaughtPageErrors": 0,
+  "success": true,
+  "browserClosed": true,
+  "reducedMotion": {
+    "media": true,
+    "runningAnimations": 0
+  }
+}

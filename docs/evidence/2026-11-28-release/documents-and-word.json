@@ -1,0 +1,4240 @@
+{
+  "head": "ef5ea0e77bc9fbd07d16ba9311a9eed2ce033197",
+  "branch": "main",
+  "scope": "ef5ea0e77bc9fbd07d16ba9311a9eed2ce033197",
+  "time": "2026-11-28T19:17:58+08:00",
+  "sha256": {
+    "README.md": "769b1f152ff98fe0cb0f4b397c2ad58492750dfb75446325e750f66634e30984",
+    "docs/实验报告.md": "fbd1c74c9e7f9aabd8add09ce60bba7def0969085287c9ed241884ec544d8637",
+    "docs/答辩演示脚本.md": "a0ec66e26400714747ffcb15aedbe051c6cbb2321f822c7f038732674773f890",
+    "docs/数据库设计.md": "3bf3b266d0a2191b8524a730fb019f5c784e196e0257413f9e55640e99fae882",
+    "docs/测试与验收用例.md": "5711228fec4d5b6b3a6964d4282db892a76d2c054ad149cf0a81b1ab9d65293b",
+    "docs/开发计划与任务.md": "9012b7d05a6f9dbf0d644824852b9fb8b34e2e3b7cc036ae4ec858d8447dd6ce"
+  },
+  "ddlStatic": {
+    "01-schema.sql": {
+      "tables": [
+        "store_user",
+        "category",
+        "product",
+        "product_image",
+        "cart_item",
+        "sales_order",
+        "sales_order_item",
+        "user_address",
+        "product_favorite",
+        "product_review"
+      ],
+      "checkCount": 42
+    },
+    "02-schema-with-demo.sql": {
+      "tables": [
+        "store_user",
+        "category",
+        "product",
+        "product_image",
+        "cart_item",
+        "sales_order",
+        "sales_order_item",
+        "user_address",
+        "product_favorite",
+        "product_review"
+      ],
+      "checkCount": 42
+    },
+    "03-migration-extension-tables.sql": {
+      "tables": [
+        "user_address",
+        "product_favorite",
+        "product_review"
+      ],
+      "checkCount": 7
+    }
+  },
+  "word": {
+    "sha256": "c3efd262614003b93a285636eb7fd28835447d4c8faa3daef94adb05de04632f",
+    "zipIntegrityOk": true,
+    "pythonDocxVersion": "1.2.0",
+    "paragraphs": 347,
+    "tables": 2,
+    "sections": 1,
+    "matchesD6VisualReviewedBytes": true
+  },
+  "checks": {
+    "readme/当前阶段": true,
+    "readme/P0 39/39": true,
+    "readme/已选做": true,
+    "readme/十张 InnoDB 业务表": true,
+    "readme/42 项启用的 CHECK": true,
+    "readme/database/01-schema.sql": true,
+    "readme/database/02-schema-with-demo.sql": true,
+    "readme/database/03-migration-extension-tables.sql": true,
+    "readme/csucampuscraft-user/pom.xml clean verify": true,
+    "readme/csucampuscraft-admin/pom.xml clean verify": true,
+    "readme/csucampuscraft-user-0.0.1-SNAPSHOT.jar": true,
+    "readme/csucampuscraft-admin-0.0.1-SNAPSHOT.jar": true,
+    "readme//topics": true,
+    "readme//reviews": true,
+    "readme/?motion=calm": true,
+    "report/9344c9f3b4195846ab0f0b05410b3901b13cee65": true,
+    "report/26134d26655fb7c400a9c4b38ac78354c3ece6f6": true,
+    "report/TST-36": true,
+    "report/42 项启用的 CHECK": true,
+    "report/组员互评未实施": true,
+    "demo/9344c9f3b4195846ab0f0b05410b3901b13cee65": true,
+    "demo/26134d26655fb7c400a9c4b38ac78354c3ece6f6": true,
+    "demo/85 元": true,
+    "demo/U13": true,
+    "demo/U06": true,
+    "demo/A11": true,
+    "demo/8080": true,
+    "demo/8081": true,
+    "demo/COMPLETED": true,
+    "docs/evidence/2026-11-28-integration/README.md": true,
+    "docs/evidence/2026-11-28-db-migration/README.md": true,
+    "docs/evidence/2026-11-28-extensions/README.md": true,
+    "docs/evidence/2026-11-28-p0-regression/README.md": true,
+    "docs/evidence/2026-11-28-ui-final/README.md": true,
+    "database/01-schema.sql": true,
+    "database/02-schema-with-demo.sql": true,
+    "database/03-migration-extension-tables.sql": true,
+    "source-route/products": true,
+    "source-route/topics": true,
+    "source-route/checkout": true,
+    "source-route/address-prefill": true,
+    "source-route/address-book": true,
+    "source-route/favorites": true,
+    "source-route/receipt": true,
+    "source-route/reorder": true,
+    "source-route/review": true,
+    "source-route/management-orders": true,
+    "source-route/management-ship": true,
+    "source-route/management-overview": true,
+    "source-route/management-reviews": true,
+    "source-default/user": true,
+    "source-default/admin": true,
+    "wrapper/3.9.16": true,
+    "ddl/01-schema.sql": true,
+    "ddl/02-schema-with-demo.sql": true,
+    "ddl/03-migration-extension-tables.sql": true,
+    "ddl/upgrade-tables-only": true,
+    "ddl/upgrade-if-not-exists": true,
+    "provenance/ancestor-9344c9f": true,
+    "provenance/ancestor-26134d2": true,
+    "provenance/ancestor-ef155fc": true,
+    "word/U10": true,
+    "word/U14": true,
+    "word/A11": true,
+    "word/TST-36": true,
+    "word/TST-41": true,
+    "word/组员互评未实施": true,
+    "word/42": true,
+    "word/STEP14": true,
+    "word/d6-bytes": true,
+    "word/zip": true,
+    "word/shape": true,
+    "untracked/unchanged": true,
+    "evidence/sample-size": true
+  },
+  "localMarkdown": {
+    "scope": "README and tracked top-level docs, inline repository destinations and heading anchors; external hyperlinks excluded",
+    "checked": 458,
+    "issues": []
+  },
+  "evidenceSample": {
+    "scope": "First 501 deterministic unique source/destination/fragment tuples; delivery docs and D1–D5 indexed evidence first, then pre-existing evidence in path order",
+    "discovered": 1192,
+    "deliveryAndD1ToD5": 545,
+    "checked": 501,
+    "targetsUnique": 415,
+    "passed": 501,
+    "issues": [],
+    "entries": [
+      {
+        "source": "README.md",
+        "line": 16,
+        "target": "docs/evidence/2026-11-28-integration/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 17,
+        "target": "docs/evidence/2026-11-28-db-migration/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 18,
+        "target": "docs/evidence/2026-11-28-extensions/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 19,
+        "target": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 20,
+        "target": "docs/evidence/2026-11-28-ui-final/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 23,
+        "target": "docs/evidence/2026-11-15-step13/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 23,
+        "target": "docs/evidence/2026-11-15-review/README.md",
+        "fragment": "本人执行记录2026-11-15",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 188,
+        "target": "docs/evidence/2026-11-15-review/README.md",
+        "fragment": "处理结果2026-11-15-文档收口",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 219,
+        "target": "docs/evidence/2026-11-13-step03/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 232,
+        "target": "docs/evidence/2026-11-14-step04/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 243,
+        "target": "docs/evidence/2026-11-14-step05/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 260,
+        "target": "docs/evidence/2026-11-14-step06/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 276,
+        "target": "docs/evidence/2026-11-15-step07-merged/comparison.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 278,
+        "target": "docs/evidence/2026-11-14-step07/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 278,
+        "target": "docs/evidence/2026-11-14-step07-member/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 278,
+        "target": "docs/evidence/2026-11-15-step07-merged/member-import-review.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 280,
+        "target": "docs/evidence/2026-11-15-step07-merged/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 301,
+        "target": "docs/evidence/2026-11-14-step08/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 308,
+        "target": "docs/evidence/2026-11-14-step09/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 347,
+        "target": "docs/evidence/2026-11-14-step10/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 372,
+        "target": "docs/evidence/2026-11-14-step11/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "README.md",
+        "line": 395,
+        "target": "docs/evidence/2026-11-15-step12/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/UI设计规范.md",
+        "line": 163,
+        "target": "docs/evidence/2026-11-18-ui-motion/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/UI设计规范.md",
+        "line": 206,
+        "target": "docs/evidence/2026-11-28-ui-final/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/UI设计规范.md",
+        "line": 212,
+        "target": "docs/evidence/2026-11-15-ui-redesign/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 7,
+        "target": "docs/evidence/2026-11-28-p0-regression/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 7,
+        "target": "docs/evidence/2026-11-28-ui-final/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 22,
+        "target": "docs/evidence/2026-11-28-db-migration/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 33,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/cross-module.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 33,
+        "target": "docs/evidence/2026-11-28-ui-final/smoke/smoke-result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 37,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/concurrency/concurrency/results.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 37,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/concurrency/concurrency/raw.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 39,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/faults/faults/intermediate-statements.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 39,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/faults/faults/results.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 45,
+        "target": "docs/evidence/2026-11-28-integration/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 47,
+        "target": "docs/evidence/2026-11-28-extensions/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 48,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/p0-matrix.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 49,
+        "target": "docs/evidence/2026-11-28-ui-final/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 53,
+        "target": "docs/evidence/2026-11-15-review/README.md",
+        "fragment": "本人执行记录2026-11-15",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 124,
+        "target": "docs/evidence/2026-11-15-step13/attempt6/concurrency/raw.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 133,
+        "target": "docs/evidence/2026-11-15-step13/attempt6/db-writes.jsonl.xz",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 133,
+        "target": "docs/evidence/2026-11-15-step13/archive-transforms.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 141,
+        "target": "docs/evidence/2026-11-15-step13/faults/results.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 161,
+        "target": "docs/evidence/2026-11-15-step13/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 167,
+        "target": "docs/evidence/2026-11-15-step13/cleanup-all-runtime.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 167,
+        "target": "docs/evidence/2026-11-15-step13/cleanup-verification.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 7,
+        "target": "docs/evidence/2026-11-15-review/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 21,
+        "target": "docs/evidence/2026-11-28-db-migration/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 24,
+        "target": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 25,
+        "target": "docs/evidence/2026-11-28-extensions/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 362,
+        "target": "docs/evidence/2026-11-15-step13/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 416,
+        "target": "docs/evidence/2026-11-13-step03/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 417,
+        "target": "docs/evidence/2026-11-14-step04/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 418,
+        "target": "docs/evidence/2026-11-14-step05/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 419,
+        "target": "docs/evidence/2026-11-14-step06/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 420,
+        "target": "docs/evidence/2026-11-14-step07/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 420,
+        "target": "docs/evidence/2026-11-14-step07-member/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 420,
+        "target": "docs/evidence/2026-11-15-step07-merged/comparison.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 421,
+        "target": "docs/evidence/2026-11-14-step08/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 422,
+        "target": "docs/evidence/2026-11-14-step09/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 423,
+        "target": "docs/evidence/2026-11-14-step10/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 424,
+        "target": "docs/evidence/2026-11-14-step11/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 425,
+        "target": "docs/evidence/2026-11-15-step12/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 436,
+        "target": "docs/evidence/2026-11-28-integration/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/数据库设计.md",
+        "line": 7,
+        "target": "docs/evidence/2026-11-28-db-migration/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/数据库设计.md",
+        "line": 7,
+        "target": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/数据库设计.md",
+        "line": 376,
+        "target": "docs/evidence/2026-11-28-extensions/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 32,
+        "target": "docs/evidence/2026-11-15-review/README.md",
+        "fragment": "本人执行记录2026-11-15",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 32,
+        "target": "docs/evidence/2026-11-15-review/closeout/personal-check/human-confirmations.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 32,
+        "target": "docs/evidence/2026-11-15-review/closeout/个人抽验环境.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 32,
+        "target": "docs/evidence/2026-11-15-review/closeout/owner-review-docs/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 36,
+        "target": "docs/evidence/2026-11-28-db-migration/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 54,
+        "target": "docs/evidence/2026-11-11-m0/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 54,
+        "target": "docs/evidence/2026-11-11-m0/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 54,
+        "target": "docs/evidence/2026-11-11-m0/runtime-inputs.sha256",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 83,
+        "target": "docs/evidence/2026-11-11-init/runtime-inputs.sha256",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 90,
+        "target": "docs/evidence/2026-11-11-init/check-audit-result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 90,
+        "target": "docs/evidence/2026-11-11-init/check-constraints.tsv",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 95,
+        "target": "docs/evidence/2026-11-11-init/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 95,
+        "target": "docs/evidence/2026-11-11-init/verify_init.py",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 95,
+        "target": "docs/evidence/2026-11-11-init/run.log",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 95,
+        "target": "docs/evidence/2026-11-11-init/versions.txt",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 97,
+        "target": "docs/evidence/2026-11-11-init/first-attempt-result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 119,
+        "target": "docs/evidence/2026-11-12-step02/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 119,
+        "target": "docs/evidence/2026-11-12-step02/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 148,
+        "target": "docs/evidence/2026-11-13-step03/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 148,
+        "target": "docs/evidence/2026-11-13-step03/attempt3/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 150,
+        "target": "docs/evidence/2026-11-13-step03/supplement-home-states/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 173,
+        "target": "docs/evidence/2026-11-14-step04/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 173,
+        "target": "docs/evidence/2026-11-14-step04/attempt4/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 200,
+        "target": "docs/evidence/2026-11-14-step05/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 200,
+        "target": "docs/evidence/2026-11-14-step05/attempt3/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 202,
+        "target": "docs/evidence/2026-11-14-step05/supplement-guest-rejections/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 231,
+        "target": "docs/evidence/2026-11-14-step06/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 253,
+        "target": "docs/evidence/2026-11-14-step07/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 286,
+        "target": "docs/evidence/2026-11-14-step07-member/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 286,
+        "target": "docs/evidence/2026-11-15-step07-merged/member-import-review.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 286,
+        "target": "docs/evidence/2026-11-15-step07-merged/comparison.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 286,
+        "target": "docs/evidence/2026-11-15-step07-merged/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 334,
+        "target": "docs/evidence/2026-11-14-step08/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 334,
+        "target": "docs/evidence/2026-11-14-step08/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 344,
+        "target": "docs/evidence/2026-11-14-step09/attempt1/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 344,
+        "target": "docs/evidence/2026-11-14-step09/attempt2/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 344,
+        "target": "docs/evidence/2026-11-14-step09/final-source-fix-review.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 366,
+        "target": "docs/evidence/2026-11-14-step09/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 366,
+        "target": "docs/evidence/2026-11-14-step09/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 390,
+        "target": "docs/evidence/2026-11-14-step10/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 390,
+        "target": "docs/evidence/2026-11-14-step10/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 415,
+        "target": "docs/evidence/2026-11-14-step11/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 415,
+        "target": "docs/evidence/2026-11-14-step11/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 442,
+        "target": "docs/evidence/2026-11-15-step12/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 442,
+        "target": "docs/evidence/2026-11-15-step12/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 446,
+        "target": "docs/evidence/2026-11-15-step13/source-and-artifacts.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 454,
+        "target": "docs/evidence/2026-11-15-step13/p0-matrix.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 455,
+        "target": "docs/evidence/2026-11-15-step13/home-filter-supplement/attempt1/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 498,
+        "target": "docs/evidence/2026-11-15-step13/attempt6/concurrency/raw.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 509,
+        "target": "docs/evidence/2026-11-15-step13/faults/results.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 519,
+        "target": "docs/evidence/2026-11-15-step13/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 680,
+        "target": "docs/evidence/2026-11-15-review/capture-byte-audit-final.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 721,
+        "target": "docs/evidence/2026-11-28-extensions/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 725,
+        "target": "docs/evidence/2026-11-28-extensions/final/orders",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 726,
+        "target": "docs/evidence/2026-11-28-extensions/final/social",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 726,
+        "target": "docs/evidence/2026-11-28-extensions/empty/topics_empty",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 728,
+        "target": "docs/evidence/2026-11-28-extensions/final/accounts",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 729,
+        "target": "docs/evidence/2026-11-28-extensions/baseline/accounts_baseline",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 731,
+        "target": "docs/evidence/2026-11-28-extensions/baseline/social_baseline",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 734,
+        "target": "docs/evidence/2026-11-28-extensions/baseline_admin/orders_baseline",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 740,
+        "target": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 740,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/build/build-provenance.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 744,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt2/checks.jsonl",
+        "fragment": "L41",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 744,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L257",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 745,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L99",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 745,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L276",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 746,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L137",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 746,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L282",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 747,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/browser/browser-result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 747,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L568",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 748,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L659",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 749,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L785",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 750,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L843",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 751,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/edges/edge/verification-result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 751,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L902",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 752,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L169",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 752,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L3687",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 752,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L2200",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 753,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L1347",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 754,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L1417",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 755,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L1555",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 756,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L1632",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 756,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt2/checks.jsonl",
+        "fragment": "L183",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 757,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L1772",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 758,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L1754",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 759,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/faults/checks.jsonl",
+        "fragment": "L15",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 759,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/faults/checks.jsonl",
+        "fragment": "L98",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 759,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/faults/checks.jsonl",
+        "fragment": "L183",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 760,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/concurrency/checks.jsonl",
+        "fragment": "L247",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 760,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/concurrency/checks.jsonl",
+        "fragment": "L711",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 761,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L1823",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 762,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L1853",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 763,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/faults/checks.jsonl",
+        "fragment": "L362",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 763,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L1876",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 763,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt2/checks.jsonl",
+        "fragment": "L82",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 764,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt2/checks.jsonl",
+        "fragment": "L173",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 764,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L1987",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 765,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L2017",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 766,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/faults/checks.jsonl",
+        "fragment": "L269",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 767,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/concurrency/checks.jsonl",
+        "fragment": "L343",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 768,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L2317",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 769,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L2614",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 770,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L2718",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 771,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/concurrency/checks.jsonl",
+        "fragment": "L152",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 771,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L2646",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 772,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/concurrency/checks.jsonl",
+        "fragment": "L452",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 772,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L3676",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 772,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L1932",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 773,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L3596",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 773,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L2085",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 774,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L3323",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 774,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L1607",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 775,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L12",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 775,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L3717",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 775,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt2/checks.jsonl",
+        "fragment": "L57",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 776,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L608",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 777,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L2054",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 778,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/concurrency/checks.jsonl",
+        "fragment": "L16",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 779,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L48",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 779,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L3372",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 780,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L2794",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 781,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/concurrency/checks.jsonl",
+        "fragment": "L600",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 781,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L2896",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 782,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/concurrency/checks.jsonl",
+        "fragment": "L558",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 782,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/checks.jsonl",
+        "fragment": "L3066",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 784,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/concurrency/concurrency/raw.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 786,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/faults/faults/results.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 790,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/dom/selector-preservation.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 794,
+        "target": "docs/evidence/2026-11-28-ui-final/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 794,
+        "target": "docs/evidence/2026-11-28-ui-final/build/provenance.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 798,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 799,
+        "target": "docs/evidence/2026-11-28-ui-final/visual-review.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 799,
+        "target": "docs/evidence/2026-11-28-ui-final/a11y-summary.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 800,
+        "target": "docs/evidence/2026-11-28-ui-final/motion/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 800,
+        "target": "docs/evidence/2026-11-28-ui-final/native-forms/browser-result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 801,
+        "target": "docs/evidence/2026-11-28-ui-final/selector-preservation.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 801,
+        "target": "docs/evidence/2026-11-28-ui-final/smoke/smoke-result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/答辩演示脚本.md",
+        "line": 20,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt3/cross-module.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/答辩演示脚本.md",
+        "line": 20,
+        "target": "docs/evidence/2026-11-28-ui-final/smoke/smoke-result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/答辩演示脚本.md",
+        "line": 26,
+        "target": "docs/evidence/2026-11-28-extensions/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/答辩演示脚本.md",
+        "line": 30,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/concurrency/concurrency/raw.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/答辩演示脚本.md",
+        "line": 30,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/faults/faults/intermediate-statements.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/答辩演示脚本.md",
+        "line": 30,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/faults/faults/results.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/答辩演示脚本.md",
+        "line": 34,
+        "target": "docs/evidence/2026-11-28-ui-final/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/答辩演示脚本.md",
+        "line": 43,
+        "target": "docs/evidence/2026-11-15-step13/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/系统设计与路由.md",
+        "line": 196,
+        "target": "docs/evidence/2026-11-15-step12/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/页面清单与原型.md",
+        "line": 5,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/页面清单与原型.md",
+        "line": 189,
+        "target": "docs/evidence/2026-11-28-ui-final/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/页面清单与原型.md",
+        "line": 215,
+        "target": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/页面清单与原型.md",
+        "line": 223,
+        "target": "docs/evidence/2026-11-15-step12/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/页面清单与原型.md",
+        "line": 223,
+        "target": "docs/evidence/2026-11-15-review/README.md",
+        "fragment": "本人执行记录2026-11-15",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/页面清单与原型.md",
+        "line": 223,
+        "target": "docs/evidence/2026-11-15-review/closeout/owner-review-docs/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/项目立项与范围.md",
+        "line": 48,
+        "target": "docs/evidence/2026-11-28-db-migration/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 3,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/environment.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 9,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/new02-summary.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 10,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/structure01-schema.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 10,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/new02-schema.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 11,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/backup-summary.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 11,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/legacy-data-before.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 12,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/legacy-before-schema.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 12,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/upgraded-after-schema.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 12,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/upgraded-data-after.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 13,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/repeat-migration.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 13,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/repeat-after-schema.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 15,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/schema-comparison.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 15,
+        "target": "docs/evidence/2026-11-28-db-migration/ddl-comparison.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 15,
+        "target": "docs/evidence/2026-11-28-db-migration/03-migration-extension-tables.sql",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 19,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/build-user.log",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 19,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/build-admin.log",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 26,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/database-identity.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 26,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/launches.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 34,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/http.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 34,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/checks.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 34,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 38,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/cleanup.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 38,
+        "target": "docs/evidence/2026-11-28-db-migration/attempt1/privacy-check.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-db-migration/README.md",
+        "line": 38,
+        "target": "docs/evidence/2026-11-28-db-migration/artifacts.sha256",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 3,
+        "target": "docs/evidence/2026-11-28-extensions/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 7,
+        "target": "docs/evidence/2026-11-28-extensions/final/environment.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 7,
+        "target": "docs/evidence/2026-11-28-extensions/tested-changes.patch",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 7,
+        "target": "docs/evidence/2026-11-28-extensions/tested-source.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 9,
+        "target": "docs/evidence/2026-11-28-extensions/build/build-user.log",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 9,
+        "target": "docs/evidence/2026-11-28-extensions/build/build-admin.log",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 11,
+        "target": "docs/evidence/2026-11-28-extensions/baseline/environment.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 11,
+        "target": "docs/evidence/2026-11-28-extensions/baseline_admin/environment.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 11,
+        "target": "docs/evidence/2026-11-28-extensions/empty/environment.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 17,
+        "target": "docs/evidence/2026-11-28-extensions/final/orders/checks.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 17,
+        "target": "docs/evidence/2026-11-28-extensions/final/orders/sql.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 18,
+        "target": "docs/evidence/2026-11-28-extensions/final/social/checks.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 18,
+        "target": "docs/evidence/2026-11-28-extensions/empty/topics_empty/checks.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 19,
+        "target": "docs/evidence/2026-11-28-extensions/final/social/http.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 19,
+        "target": "docs/evidence/2026-11-28-extensions/final/social/concurrency.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 20,
+        "target": "docs/evidence/2026-11-28-extensions/final/accounts/checks.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 20,
+        "target": "docs/evidence/2026-11-28-extensions/final/accounts/sql.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 21,
+        "target": "docs/evidence/2026-11-28-extensions/final/accounts/http.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 23,
+        "target": "docs/evidence/2026-11-28-extensions/final/social/sql.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 25,
+        "target": "docs/evidence/2026-11-28-extensions/final/orders/concurrency.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 26,
+        "target": "docs/evidence/2026-11-28-extensions/final/orders/dashboard.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 26,
+        "target": "docs/evidence/2026-11-28-extensions/final/orders/http.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 34,
+        "target": "docs/evidence/2026-11-28-extensions/baseline/accounts_baseline/http.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 34,
+        "target": "docs/evidence/2026-11-28-extensions/baseline/accounts_baseline/sql.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 35,
+        "target": "docs/evidence/2026-11-28-extensions/baseline/social_baseline/http.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 35,
+        "target": "docs/evidence/2026-11-28-extensions/baseline/social_baseline/checks.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 36,
+        "target": "docs/evidence/2026-11-28-extensions/baseline_admin/orders_baseline/dashboard.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 38,
+        "target": "docs/evidence/2026-11-28-extensions/build/tool-file-lock-user.log",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 38,
+        "target": "docs/evidence/2026-11-28-extensions/baseline/cleanup.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 38,
+        "target": "docs/evidence/2026-11-28-extensions/baseline_admin/cleanup.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 44,
+        "target": "docs/evidence/2026-11-28-extensions/final/cleanup.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 44,
+        "target": "docs/evidence/2026-11-28-extensions/empty/cleanup.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 44,
+        "target": "docs/evidence/2026-11-28-extensions/privacy-check.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-extensions/README.md",
+        "line": 44,
+        "target": "docs/evidence/2026-11-28-extensions/artifacts.sha256",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 3,
+        "target": "docs/evidence/2026-11-28-integration/attempt2/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 3,
+        "target": "docs/evidence/2026-11-28-integration/attempt2/browser.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 7,
+        "target": "docs/evidence/2026-11-28-integration/conflict-decisions.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 9,
+        "target": "docs/evidence/2026-11-28-integration/build-user.log",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 9,
+        "target": "docs/evidence/2026-11-28-integration/build-admin.log",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 16,
+        "target": "docs/evidence/2026-11-28-integration/jar-inputs.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 16,
+        "target": "docs/evidence/2026-11-28-integration/attempt2/launches.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 16,
+        "target": "docs/evidence/2026-11-28-integration/attempt2/environment.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 29,
+        "target": "docs/evidence/2026-11-28-integration/attempt2/db-summary.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 29,
+        "target": "docs/evidence/2026-11-28-integration/attempt2/http.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 29,
+        "target": "docs/evidence/2026-11-28-integration/attempt2/checks.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 33,
+        "target": "docs/evidence/2026-11-28-integration/interaction-check.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 35,
+        "target": "docs/evidence/2026-11-28-integration/selector-preservation.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 35,
+        "target": "docs/evidence/2026-11-28-integration/template-hooks.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 35,
+        "target": "docs/evidence/2026-11-28-integration/asset-merge-check.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 39,
+        "target": "docs/evidence/2026-11-28-integration/attempt1/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 39,
+        "target": "docs/evidence/2026-11-28-integration/attempt1/http.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 41,
+        "target": "docs/evidence/2026-11-28-integration/source-scope.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 43,
+        "target": "docs/evidence/2026-11-28-integration/cleanup.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-integration/README.md",
+        "line": 43,
+        "target": "docs/evidence/2026-11-28-integration/privacy-check.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "line": 3,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/p0-matrix.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "line": 14,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/build/runtime-inputs.sha256",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "line": 14,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/build/build-provenance.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "line": 14,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/serial/attempt2/timezones.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "line": 20,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/http.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "line": 20,
+        "target": "docs/evidence/2026-11-28-p0-regression/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "line": 37,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/concurrency/concurrency/raw.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "line": 37,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/concurrency/concurrency/window-data.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "line": 37,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/concurrency/concurrency/results.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "line": 51,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/faults/faults/intermediate-statements.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "line": 51,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/faults/faults/triggers.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "line": 51,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/faults/faults/results.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "line": 51,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/faults/db-writes.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "line": 55,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/browser/browser-result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "line": 55,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/browser/sql.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "line": 57,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/dom/selector-preservation.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "line": 67,
+        "target": "docs/evidence/2026-11-28-p0-regression/sensitive-scan.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-p0-regression/README.md",
+        "line": 67,
+        "target": "docs/evidence/2026-11-28-p0-regression/artifacts.sha256",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-p0-regression/attempt1/dom/README.md",
+        "line": 3,
+        "target": "docs/evidence/2026-11-28-p0-regression/attempt1/dom/selector-preservation.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 3,
+        "target": "docs/evidence/2026-11-28-ui-final/environment.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 3,
+        "target": "docs/evidence/2026-11-28-ui-final/build/provenance.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 3,
+        "target": "docs/evidence/2026-11-28-ui-final/build/user.log",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 3,
+        "target": "docs/evidence/2026-11-28-ui-final/build/admin.log",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 16,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 16,
+        "target": "docs/evidence/2026-11-28-ui-final/visual-review.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 28,
+        "target": "docs/evidence/2026-11-28-ui-final/attempts/baseline/quick-probe.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 28,
+        "target": "docs/evidence/2026-11-28-ui-final/placeholder-probe.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 28,
+        "target": "docs/evidence/2026-11-28-ui-final/accessibility-check.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 32,
+        "target": "docs/evidence/2026-11-28-ui-final/motion/README.md",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 32,
+        "target": "docs/evidence/2026-11-28-ui-final/motion/result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 32,
+        "target": "docs/evidence/2026-11-28-ui-final/motion/playback-check.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 34,
+        "target": "docs/evidence/2026-11-28-ui-final/a11y-summary.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 34,
+        "target": "docs/evidence/2026-11-28-ui-final/native-forms/browser-result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 40,
+        "target": "docs/evidence/2026-11-28-ui-final/selector-preservation.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 40,
+        "target": "docs/evidence/2026-11-28-ui-final/smoke/smoke-result.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 40,
+        "target": "docs/evidence/2026-11-28-ui-final/smoke/http.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 42,
+        "target": "docs/evidence/2026-11-28-ui-final/attempts/pre-contrast-fix/matrix-dashboard-error.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 42,
+        "target": "docs/evidence/2026-11-28-ui-final/attempts/no-js-tool/no-js-instrumentation.jsonl",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 46,
+        "target": "docs/evidence/2026-11-28-ui-final/motion/motion-review.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 46,
+        "target": "docs/evidence/2026-11-28-ui-final/sensitive-scan.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 46,
+        "target": "docs/evidence/2026-11-28-ui-final/cleanup.json",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/README.md",
+        "line": 46,
+        "target": "docs/evidence/2026-11-28-ui-final/artifacts.sha256",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/motion/README.md",
+        "line": 7,
+        "target": "docs/evidence/2026-11-28-ui-final/motion/01-home-entry.webm",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/motion/README.md",
+        "line": 8,
+        "target": "docs/evidence/2026-11-28-ui-final/motion/02-list-stagger.webm",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/motion/README.md",
+        "line": 9,
+        "target": "docs/evidence/2026-11-28-ui-final/motion/03-button-wipe.webm",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/motion/README.md",
+        "line": 10,
+        "target": "docs/evidence/2026-11-28-ui-final/motion/04-row-hover.webm",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/motion/README.md",
+        "line": 11,
+        "target": "docs/evidence/2026-11-28-ui-final/motion/05-theme-reveal.webm",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/motion/README.md",
+        "line": 12,
+        "target": "docs/evidence/2026-11-28-ui-final/motion/06-error-notice.webm",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/motion/README.md",
+        "line": 13,
+        "target": "docs/evidence/2026-11-28-ui-final/motion/07-real-submit-state.webm",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/motion/README.md",
+        "line": 14,
+        "target": "docs/evidence/2026-11-28-ui-final/motion/08-disclosure-open-close.webm",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/motion/README.md",
+        "line": 15,
+        "target": "docs/evidence/2026-11-28-ui-final/motion/09-topics-entry.webm",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/motion/README.md",
+        "line": 16,
+        "target": "docs/evidence/2026-11-28-ui-final/motion/10-favorites-and-profile-entry.webm",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 7,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A01-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 8,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A01-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 9,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A02-390x844-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 10,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A02-1366x768-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 11,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A02-1920x1080-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 12,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A02-390x844-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 13,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A02-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 14,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A02-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 15,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A02-empty-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 16,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A02-empty-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 17,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A02-error-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 18,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A02-error-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 19,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A02-static-1366x768-light-reduce.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 20,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A03-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 21,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A03-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 22,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A03-edit-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 23,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A03-edit-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 24,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A03-empty-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 25,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A03-empty-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 26,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A03-new-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 27,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A03-new-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 28,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A04-390x844-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 29,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A04-1366x768-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 30,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A04-1920x1080-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 31,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A04-390x844-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 32,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A04-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 33,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A04-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 34,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A04-empty-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 35,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A04-empty-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 36,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A05-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 37,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A05-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 38,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A05-new-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 39,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A05-new-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 40,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A05-stale-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 41,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A05-stale-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 42,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A06-390x844-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 43,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A06-1366x768-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 44,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A06-1920x1080-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 45,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A06-390x844-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 46,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A06-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 47,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A06-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 48,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A06-empty-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 49,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A06-empty-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 50,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A07-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 51,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A07-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 52,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A07-ship-conflict-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 53,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A07-ship-conflict-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 54,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A07-shipping-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 55,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A08-390x844-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 56,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A08-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 57,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A08-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 58,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A08-empty-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 59,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A08-empty-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 60,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A09-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 61,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A09-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 62,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A09-status-conflict-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 63,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A09-status-conflict-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 64,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A10-390x844-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 65,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A10-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 66,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A10-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 67,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A10-gallery-390x844-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 68,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A10-gallery-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 69,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A10-stale-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 70,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A10-stale-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 71,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A11-390x844-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 72,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A11-1366x768-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 73,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A11-1920x1080-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 74,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A11-390x844-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 75,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A11-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 76,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A11-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 77,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A11-empty-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 78,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A11-empty-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 79,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A11-review-form-390x844-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 80,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A11-review-form-390x844-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 81,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-A11-review-form-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 82,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-E400-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 83,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-E400-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 84,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-E403-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 85,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-E403-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 86,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-E404-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 87,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-E404-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 88,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-E409-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 89,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-E409-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 90,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-E500-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 91,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/admin-E500-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 92,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-E400-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 93,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-E400-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 94,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-E403-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 95,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-E403-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 96,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-E403-csrf-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 97,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-E403-csrf-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 98,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-E404-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 99,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-E404-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 100,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-E409-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 101,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-E409-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 102,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-E500-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 103,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-E500-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 104,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U01-390x844-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 105,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U01-1366x768-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 106,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U01-1920x1080-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 107,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U01-390x844-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 108,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U01-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 109,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U01-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 110,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U01-empty-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 111,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U01-empty-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 112,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U01-static-1366x768-light-reduce.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 113,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U02-390x844-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 114,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U02-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 115,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U02-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 116,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U02-empty-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 117,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U02-empty-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 118,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U02-graduation-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 119,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U02-graduation-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 120,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U03-390x844-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 121,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U03-1366x768-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 122,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U03-1920x1080-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 123,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U03-390x844-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 124,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U03-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 125,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U03-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 126,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U03-gallery-390x844-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 127,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U03-gallery-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 128,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U03-missing-cover-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 129,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U03-missing-cover-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 130,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U04-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 131,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U04-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 132,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U05-390x844-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 133,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U05-1366x768-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 134,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U05-1920x1080-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 135,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U05-390x844-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 136,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U05-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 137,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U05-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 138,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U05-empty-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 139,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U05-empty-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 140,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U05-stale-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 141,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U05-stale-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 142,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U06-390x844-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 143,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U06-1366x768-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 144,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U06-1920x1080-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 145,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U06-390x844-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 146,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U06-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 147,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U06-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 148,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U06-empty-conflict-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 149,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U06-empty-conflict-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 150,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U06-prefilled-390x844-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 151,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U06-prefilled-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 152,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U07-390x844-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 153,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U07-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 154,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U07-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 155,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U07-empty-1366x768-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 156,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U07-empty-1920x1080-light.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      },
+      {
+        "source": "docs/evidence/2026-11-28-ui-final/screenshot-index.md",
+        "line": 157,
+        "target": "docs/evidence/2026-11-28-ui-final/screenshots/user-U08-390x844-dark.jpg",
+        "fragment": "",
+        "ok": true,
+        "issue": null
+      }
+    ]
+  },
+  "search": {
+    "regex": "P1 未选做|七张表|35 个|35项|下一步为 STEP08|待开发",
+    "hitsInDeliveryDocs": [
+      {
+        "source": "README.md",
+        "line": 176,
+        "terms": [
+          "待开发"
+        ]
+      },
+      {
+        "source": "README.md",
+        "line": 178,
+        "terms": [
+          "35 个"
+        ]
+      },
+      {
+        "source": "docs/实验报告.md",
+        "line": 173,
+        "terms": [
+          "P1 未选做"
+        ]
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 411,
+        "terms": [
+          "P1 未选做"
+        ]
+      },
+      {
+        "source": "docs/开发计划与任务.md",
+        "line": 428,
+        "terms": [
+          "P1 未选做"
+        ]
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 36,
+        "terms": [
+          "七张表",
+          "P1 未选做"
+        ]
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 47,
+        "terms": [
+          "35 个"
+        ]
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 301,
+        "terms": [
+          "35项"
+        ]
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 420,
+        "terms": [
+          "P1 未选做"
+        ]
+      },
+      {
+        "source": "docs/测试与验收用例.md",
+        "line": 521,
+        "terms": [
+          "P1 未选做"
+        ]
+      }
+    ],
+    "semanticReview": "See documents-and-word.md for current/historical disposition."
+  }
+}

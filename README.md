@@ -9,7 +9,7 @@ CSUCampusCraft 是《软件开发架构平台》实验一的双端商城项目�
 
 ## 当前阶段
 
-本地 `feat/integration-final` 已完成课程交付收口。M0–M3 已完成，P0 39/39 通过。STEP14 确认收货已选做，TST-36 通过，扩展用例 TST-41～49 全部纳入并通过。双端使用十张 InnoDB 业务表和 42 项启用的 CHECK，包含原七张核心表及地址、收藏、评价三张扩展表。外观沿用终末地风格，支持双端深浅色记忆。动效默认 `full`，可用 `?motion=calm`，并尊重系统减少动效。
+集成交付已合入 `main`。M0–M3 已完成，P0 39/39 通过。STEP14 确认收货已选做，TST-36 通过，扩展用例 TST-41～49 全部纳入并通过。双端使用十张 InnoDB 业务表和 42 项启用的 CHECK，包含原七张核心表及地址、收藏、评价三张扩展表。外观沿用终末地风格，支持双端深浅色记忆。动效默认 `full`，可用 `?motion=calm`，并尊重系统减少动效。
 
 | 验收 | 实际结果与版本 |
 | --- | --- |
@@ -19,6 +19,7 @@ CSUCampusCraft 是《软件开发架构平台》实验一的双端商城项目�
 | D4 最终 P0 回归 | 在 `9344c9f3b4195846ab0f0b05410b3901b13cee65` 重跑 P0 39/39、8 类并发及 5 类故障回滚。结构空库、单管理员空业务、85 元主链和双端重启通过。[P0 回归](docs/evidence/2026-11-28-p0-regression/README.md) |
 | D5 交付界面 | `26134d26655fb7c400a9c4b38ac78354c3ece6f6` 包含九个受测视觉层文件及归档，Java、SQL 和业务行为沿用 D4。该版通过双端构建、关键冒烟、195 张截图、10 段录屏及 277 项可访问性检查。[视觉验收](docs/evidence/2026-11-28-ui-final/README.md) |
 | D6 文档 | 同步范围、需求、页面路由、台账、验收记录、指导书、报告和答辩脚本。产品文件沿用 D5。[实验报告](docs/实验报告.md) · [答辩脚本](docs/答辩演示脚本.md) |
+| D7 交付合并 | 本地合并提交 `ef5ea0e77bc9fbd07d16ba9311a9eed2ce033197` 与 D6 集成树一致。复验范围及实际结果见[交付合并记录](docs/evidence/2026-11-28-release/README.md)。 |
 
 历史口径。2026-11-15 的 STEP13 在 `d577179e4468354552d3f5f48d624a4296ee3cfb` 验收当时的七表 P0，保留其工具失败、复测和当时的 P1 范围。高宇弘本人复核限于原签署范围。D1–D5 的自动验收由本人授权，组员互评未实施。[历史 STEP13](docs/evidence/2026-11-15-step13/README.md) · [本人签署](docs/evidence/2026-11-15-review/README.md#本人执行记录2026-11-15)
 
@@ -129,7 +130,7 @@ bash 使用：
 & 'C:/Users/Starmetor/.m2/wrapper/dists/apache-maven-3.9.16/0daed3be3ebd1c706f0e69e8b07c6b73f5cc4ea3dfce72a8d0ec2e849ca2ddb0/bin/mvn.cmd' -f csucampuscraft-user/pom.xml clean verify
 ```
 
-其他成员应替换成自己的 Maven 3.9.16 路径。Wrapper 缓存复用见 STEP03 历史记录。最终构建命令、退出结果与两端 JAR 详情见 [D5 受测环境](docs/evidence/2026-11-28-ui-final/README.md)。
+其他成员应替换成自己的 Maven 3.9.16 路径。Wrapper 缓存复用见 STEP03 历史记录。已合入本地 main 的构建、退出结果和 JAR 摘要见 [D7 构建与复验](docs/evidence/2026-11-28-release/README.md)。D5 界面验收环境见[原实测](docs/evidence/2026-11-28-ui-final/README.md)。
 
 分别打开用户端和管理端两个 PowerShell 终端，在两个终端中各执行一次以下连接设置，再执行各端启动命令。需要改端口或库名时修改 URL；账号与口令须对应前面创建的 MySQL 应用账号。口令从交互输入读取，不写进配置文件或命令历史。
 

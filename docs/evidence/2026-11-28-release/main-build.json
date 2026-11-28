@@ -1,0 +1,55 @@
+{
+  "phase": "main",
+  "branch": "main",
+  "head": "ef5ea0e77bc9fbd07d16ba9311a9eed2ce033197",
+  "tree": "6e0c8d0ea0c5369fa0b3ca48c9f220408da7466f",
+  "refs": {
+    "refs/heads/feat/integration-final": "ef155fcfdbbccc75fa46e29e7892c07f4c04abb1",
+    "refs/remotes/origin/main": "e2bdeb9df9cc7888383ef7afa28d5fbe94f29696",
+    "refs/remotes/origin/feat/p1-enrichment-and-ui": "3f17d311542e5704844c2e9e60dcd95a2d4c93ce",
+    "refs/remotes/origin/feat/ui-motion": "47aa0a2020af4841b8485a0a4431390c646a1f9e",
+    "refs/remotes/origin/feat/ui-redesign": "db87f1edb56962867868a72f650dcd4f7c6c2fa5",
+    "refs/heads/main": "ef5ea0e77bc9fbd07d16ba9311a9eed2ce033197"
+  },
+  "status": [
+    "?? docs/CSUCampusCraft-启动指南-TRAE.docx"
+  ],
+  "excludedDocxSha256": "603acb953727c000211155692e556761845a7561d8df049eff9aa3fd94f86945",
+  "toolchain": {
+    "command": "cmd.exe /d /c mvnw.cmd -v",
+    "exit": 0,
+    "log": "main-toolchain.log",
+    "startedUTC": "2026-11-28T11:15:37.763007+00:00",
+    "endedUTC": "2026-11-28T11:15:38.322244+00:00"
+  },
+  "builds": [
+    {
+      "command": "cmd.exe /d /c mvnw.cmd -f csucampuscraft-user/pom.xml clean verify",
+      "exit": 0,
+      "log": "main-user-build.log",
+      "startedUTC": "2026-11-28T11:15:38.322419+00:00",
+      "endedUTC": "2026-11-28T11:15:43.032711+00:00",
+      "module": "user",
+      "buildSuccess": true,
+      "jar": {
+        "relativePath": "csucampuscraft-user/target/csucampuscraft-user-0.0.1-SNAPSHOT.jar",
+        "sha256": "546cc51f8259d51c96c207a89611482a2e95493fa0038ca2f14be697e1b9b8a7",
+        "bytes": 30633566
+      }
+    },
+    {
+      "command": "cmd.exe /d /c mvnw.cmd -f csucampuscraft-admin/pom.xml clean verify",
+      "exit": 0,
+      "log": "main-admin-build.log",
+      "startedUTC": "2026-11-28T11:15:43.049537+00:00",
+      "endedUTC": "2026-11-28T11:15:47.762089+00:00",
+      "module": "admin",
+      "buildSuccess": true,
+      "jar": {
+        "relativePath": "csucampuscraft-admin/target/csucampuscraft-admin-0.0.1-SNAPSHOT.jar",
+        "sha256": "49204ffb73aa380a9664719ee57834acbbb1667f2f770600dd2a8a05af37e697",
+        "bytes": 30595947
+      }
+    }
+  ]
+}
