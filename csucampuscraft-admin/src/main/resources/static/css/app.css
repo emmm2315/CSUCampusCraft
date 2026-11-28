@@ -191,6 +191,7 @@ input:not([type="hidden"]):not([type="submit"]):not([type="checkbox"]):not([type
     color: var(--ef-ink); background: var(--ef-panel); font: 400 16px/1.55 var(--ef-font-ui);
 }
 input:hover, select:hover, textarea:hover { border-color: var(--ef-ink); }
+.ef :is(input, textarea)::placeholder { color: var(--ef-ink-2); opacity: 1; }
 input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: var(--ef-trace); outline: 2px solid var(--ef-trace); outline-offset: 2px; }
 input:disabled, select:disabled, textarea:disabled { background: var(--ef-chip); opacity: .65; cursor: not-allowed; }
 input[readonly], textarea[readonly] { background: var(--ef-paper); }
@@ -1070,9 +1071,10 @@ table > tbody > tr > td:first-child:not([colspan])::after {
 .ef-detail-media { display: grid; gap: 12px; min-width: 0; }
 .ef-detail-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
 .ef-favorite-form { margin-top: 14px; }
-.ef-gallery-item { cursor: pointer; padding: 6px; border: 1px solid transparent; transition: border-color 160ms var(--ef-mech), background-color 160ms var(--ef-mech); }
+.ef-gallery-item { padding: 6px; border: 1px solid transparent; transition: border-color 160ms var(--ef-mech), background-color 160ms var(--ef-mech); }
 .ef-gallery-item:hover, .ef-gallery-item.is-selected { border-color: var(--ef-ink); background: var(--ef-panel); }
-.ef-gallery-item.is-selected { border-top: 4px solid var(--ef-signal); }
+.ef-gallery-item[role="button"] { cursor: pointer; }
+.ef-gallery-item.is-selected { border-top-color: var(--ef-signal); }
 .ef-review-list { display: grid; gap: 18px; }
 .ef-review-card { border-top: 3px solid var(--ef-ink); display: grid; gap: 12px; }
 .ef-review-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
@@ -1404,6 +1406,7 @@ table > tbody > tr > td:first-child:not([colspan])::after {
 .ef-gallery-item {
     background: var(--ef-panel);
     border: 1px solid var(--ef-rule);
+    border-top-width: 4px;
     padding: 8px;
 }
 .ef-gallery-item figcaption {

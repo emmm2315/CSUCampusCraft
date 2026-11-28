@@ -1,0 +1,102 @@
+{
+  "overall": "FAIL",
+  "point": "native forms no JavaScript",
+  "exception": "Error",
+  "assertion": "D4 assertion failed: actual-disabled app: original theme switch hidden; JS resources blocked",
+  "checks": [
+    {
+      "name": "GET /",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "U01 reduced motion visible and static",
+      "passed": true,
+      "facts": {
+        "code": "U01",
+        "visible": true,
+        "reduce": true,
+        "coordination": false,
+        "running": 0,
+        "motionTag": true
+      }
+    },
+    {
+      "name": "GET /products/36",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "U03 reduced motion visible and static",
+      "passed": true,
+      "facts": {
+        "code": "U03",
+        "visible": true,
+        "reduce": true,
+        "coordination": false,
+        "running": 0,
+        "motionTag": true
+      }
+    },
+    {
+      "name": "TST-04 browser missing cover fallback",
+      "passed": true,
+      "facts": {
+        "path": "/images/catalog-placeholder.svg"
+      }
+    },
+    {
+      "name": "GET /login",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "A01 reduced motion visible and static",
+      "passed": true,
+      "facts": {
+        "code": "A01",
+        "visible": true,
+        "reduce": true,
+        "coordination": false,
+        "running": 0,
+        "motionTag": true
+      }
+    },
+    {
+      "name": "GET /products/1",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "TST-04 no gallery renders loaded cover",
+      "passed": true,
+      "facts": {
+        "loaded": "/images/products/csu-lmk-note-01.svg",
+        "width": 200
+      }
+    },
+    {
+      "name": "GET /login",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "u login rendered native CSRF field",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "u login POST 303",
+      "passed": true,
+      "facts": {
+        "status": 303,
+        "location": "/"
+      }
+    },
+    {
+      "name": "actual-disabled app: original theme switch hidden; JS resources blocked",
+      "passed": false,
+      "facts": {}
+    }
+  ]
+}

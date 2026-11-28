@@ -1,0 +1,297 @@
+{
+  "overall": "PASS",
+  "browser": "158.0.4370.33",
+  "checks": [
+    {
+      "name": "GET /",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "U01 reduced motion visible and static",
+      "passed": true,
+      "facts": {
+        "code": "U01",
+        "visible": true,
+        "reduce": true,
+        "coordination": false,
+        "running": 0,
+        "motionTag": true
+      }
+    },
+    {
+      "name": "GET /products/36",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "U03 reduced motion visible and static",
+      "passed": true,
+      "facts": {
+        "code": "U03",
+        "visible": true,
+        "reduce": true,
+        "coordination": false,
+        "running": 0,
+        "motionTag": true
+      }
+    },
+    {
+      "name": "TST-04 browser missing cover fallback",
+      "passed": true,
+      "facts": {
+        "path": "/images/catalog-placeholder.svg"
+      }
+    },
+    {
+      "name": "GET /login",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "A01 reduced motion visible and static",
+      "passed": true,
+      "facts": {
+        "code": "A01",
+        "visible": true,
+        "reduce": true,
+        "coordination": false,
+        "running": 0,
+        "motionTag": true
+      }
+    },
+    {
+      "name": "GET /products/1",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "TST-04 no gallery renders loaded cover",
+      "passed": true,
+      "facts": {
+        "loaded": "/images/products/csu-lmk-note-01.svg",
+        "width": 200
+      }
+    },
+    {
+      "name": "GET /login",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "u login rendered native CSRF field",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "u login POST 303",
+      "passed": true,
+      "facts": {
+        "status": 303,
+        "location": "/"
+      }
+    },
+    {
+      "name": "actual-disabled app: original theme switch hidden; no JavaScript responses",
+      "passed": true,
+      "facts": {
+        "blockedPaths": [],
+        "servedAppScripts": 0
+      }
+    },
+    {
+      "name": "no-JS home content and native state",
+      "passed": true,
+      "facts": {
+        "code": "U01",
+        "visible": true,
+        "reduce": false,
+        "coordination": false,
+        "running": 0,
+        "motionTag": true
+      }
+    },
+    {
+      "name": "GET /login",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "a login rendered native CSRF field",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "a login POST 303",
+      "passed": true,
+      "facts": {
+        "status": 303,
+        "location": "/"
+      }
+    },
+    {
+      "name": "GET /products/1",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "add 2 rendered native CSRF field",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "add 2 POST 303",
+      "passed": true,
+      "facts": {
+        "status": 303,
+        "location": "/cart"
+      }
+    },
+    {
+      "name": "GET /products/56",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "add 1 rendered native CSRF field",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "add 1 POST 303",
+      "passed": true,
+      "facts": {
+        "status": 303,
+        "location": "/cart"
+      }
+    },
+    {
+      "name": "GET /checkout",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "no-JS real U06 total 85.00",
+      "passed": true,
+      "facts": {
+        "amount": "85.00"
+      }
+    },
+    {
+      "name": "commit 85 yuan order rendered native CSRF field",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "commit 85 yuan order POST 303",
+      "passed": true,
+      "facts": {
+        "status": 303,
+        "location": "/orders/CSU-d272e7863dc9d1962e4e100600affd4a"
+      }
+    },
+    {
+      "name": "order redirects to PENDING_PAYMENT",
+      "passed": true,
+      "facts": {
+        "order": "/orders/CSU-d272e7863dc9d1962e4e100600affd4a"
+      }
+    },
+    {
+      "name": "GET /orders/CSU-d272e7863dc9d1962e4e100600affd4a/payment",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "mock payment rendered native CSRF field",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "mock payment POST 303",
+      "passed": true,
+      "facts": {
+        "status": 303,
+        "location": "/orders/CSU-d272e7863dc9d1962e4e100600affd4a"
+      }
+    },
+    {
+      "name": "payment updates U08 to PAID",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "GET /orders/CSU-d272e7863dc9d1962e4e100600affd4a",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "admin shipment rendered native CSRF field",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "admin shipment POST 303",
+      "passed": true,
+      "facts": {
+        "status": 303,
+        "location": "/orders/CSU-d272e7863dc9d1962e4e100600affd4a"
+      }
+    },
+    {
+      "name": "A07 reflects SHIPPED",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "GET /orders/CSU-d272e7863dc9d1962e4e100600affd4a",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "U08 reflects SHIPPED",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "receipt across P0 and P1 rendered native CSRF field",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "receipt across P0 and P1 POST 303",
+      "passed": true,
+      "facts": {
+        "status": 303,
+        "location": "/orders/CSU-d272e7863dc9d1962e4e100600affd4a"
+      }
+    },
+    {
+      "name": "U08 reflects COMPLETED",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "GET /orders",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "A06 original state filter includes completed flow",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "GET /orders/CSU-d272e7863dc9d1962e4e100600affd4a",
+      "passed": true,
+      "facts": {}
+    },
+    {
+      "name": "A07 still renders completed details",
+      "passed": true,
+      "facts": {}
+    }
+  ],
+  "order": "CSU-d272e7863dc9d1962e4e100600affd4a",
+  "execution": "Native forms with CDP script execution disabled, explicit local script blocking and hidden theme state verified. Separate reducedMotion=reduce context."
+}

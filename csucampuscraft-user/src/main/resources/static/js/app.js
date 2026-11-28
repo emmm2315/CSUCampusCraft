@@ -169,32 +169,44 @@
         }
     });
 
-    function initGallerySwitcher() {
+    function initVisualHelpers() {
+        document.querySelectorAll(".ef-js-fill[hidden]").forEach((group) => {
+            group.hidden = false;
+        });
+
         const coverImg = document.querySelector("[data-cover-image] img");
-        const galleryItems = document.querySelectorAll("[data-product-gallery] .ef-gallery-item");
+        const galleryItems = [...document.querySelectorAll("[data-product-gallery] .ef-gallery-item")];
         if (!(coverImg instanceof HTMLImageElement) || galleryItems.length === 0) return;
 
-        galleryItems[0]?.classList.add("is-selected");
-        galleryItems.forEach((figure) => {
+        function selectFigure(selected) {
+            galleryItems.forEach((figure) => {
+                const isSelected = figure === selected;
+                figure.classList.toggle("is-selected", isSelected);
+                figure.setAttribute("aria-pressed", String(isSelected));
+            });
+        }
+
+        galleryItems.forEach((figure, index) => {
             const thumb = figure.querySelector("img");
             if (!(thumb instanceof HTMLImageElement)) return;
             figure.tabIndex = 0;
             figure.setAttribute("role", "button");
+            figure.setAttribute("aria-label", thumb.alt ? "查看图片 " + (index + 1) + "：" + thumb.alt : "查看图片 " + (index + 1));
             const activate = () => {
                 coverImg.src = thumb.currentSrc || thumb.src;
                 coverImg.alt = thumb.alt || coverImg.alt;
-                galleryItems.forEach((item) => item.classList.remove("is-selected"));
-                figure.classList.add("is-selected");
+                selectFigure(figure);
             };
             figure.addEventListener("click", activate);
-            figure.addEventListener("keydown", (e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
+            figure.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
                     activate();
                 }
             });
         });
+        selectFigure(galleryItems.find((figure) => figure.querySelector("img")?.src === coverImg.src));
     }
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initGallerySwitcher, { once: true });
-    else initGallerySwitcher();
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initVisualHelpers, { once: true });
+    else initVisualHelpers();
 })();

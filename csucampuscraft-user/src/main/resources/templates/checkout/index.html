@@ -74,7 +74,7 @@
             </div>
             <p id="checkout-delivery-help" class="field-help">使用收货地址进行教学模拟配送。以下三项均为必填，去除首尾空白后核对长度。</p>
 
-            <div class="ef-saved-addresses" th:if="${savedAddresses != null and !#lists.isEmpty(savedAddresses)}" data-saved-addresses>
+            <div class="ef-saved-addresses ef-js-fill" hidden th:if="${savedAddresses != null and !#lists.isEmpty(savedAddresses)}" data-saved-addresses>
                 <p class="field-help">点击常用地址快捷填入：</p>
                 <div class="ef-address-chips">
                     <button type="button" class="button-secondary ef-chip-btn"

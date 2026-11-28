@@ -1,0 +1,32 @@
+{
+  "phase": "final",
+  "batch": "dashboard-error",
+  "browser": "158.0.4370.33",
+  "started": "2026-11-28T10:30:40.715Z",
+  "finished": "2026-11-28T10:30:41.225Z",
+  "expected": 2,
+  "received": 0,
+  "inspection": "native same-origin responses and viewport JPEGs; private-value boxes masked during screenshot only",
+  "complete": false,
+  "rows": [],
+  "issues": [
+    {
+      "type": "capture-error",
+      "side": "admin",
+      "id": "A02-error",
+      "view": "wide",
+      "error": "status 200 expected 500",
+      "route": "/"
+    },
+    {
+      "type": "capture-error",
+      "side": "admin",
+      "id": "A02-error",
+      "view": "desk",
+      "error": "status 200 expected 500",
+      "route": "/"
+    }
+  ],
+  "themeChecks": [],
+  "headings": {}
+}

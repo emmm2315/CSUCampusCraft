@@ -1,0 +1,56 @@
+{
+  "baseGitSha": "25f1ce9790769e0adc5179e87a8caf55534c3ba2",
+  "changedSourceSha256": {},
+  "jarsSha256": {
+    "user": "cee4e4580d9bd8bc20b0ce62f7a5418b2bb6ba2e6ab383001e1c531fce56ff27",
+    "admin": "0bdc178c430816ea526153210a62b29800224e7ab9956fddbbd55438bc48cfcb"
+  },
+  "schemaSQLSha256": "f559da473d0ccd297351a8e2756b228bae887dfed7df612c4e745d84da820114",
+  "database": {
+    "uuid": "d3b69d61-eb15-11f1-b4b6-005056c00001",
+    "version": "8.4.9",
+    "privateDataDir": "C:\\Users\\Starmetor\\.codex\\visualizations\\2026\\11\\10\\01a1c2de-c7a6-7290-8ee3-510d0f746abe\\d5-20261128\\runtime\\baseline\\datadir"
+  },
+  "ports": {
+    "database": 52294,
+    "matrix-user": 50076,
+    "matrix-admin": 50077,
+    "motion-user": 50092,
+    "motion-admin": 50093,
+    "a11y-user": 50110,
+    "a11y-admin": 50111
+  },
+  "pids": {
+    "mysql": 59560,
+    "matrix-user": 85972,
+    "matrix-admin": 54636,
+    "motion-user": 82372,
+    "motion-admin": 63128,
+    "a11y-user": 85220,
+    "a11y-admin": 86116
+  },
+  "profilesBySuite": {
+    "matrix": "verification",
+    "motion": "default",
+    "a11y": "default"
+  },
+  "seedCountByTable": {
+    "store_user": 4,
+    "category": 15,
+    "product": 60,
+    "product_image": 100,
+    "cart_item": 10,
+    "sales_order": 10,
+    "sales_order_item": 20,
+    "user_address": 4,
+    "product_favorite": 5,
+    "product_review": 4
+  },
+  "enforcedChecksExpected": 42,
+  "tools": {
+    "mavenWrapper": "3.9.16",
+    "jdk": "21.0.12.1"
+  },
+  "builtAtAndFixtureStarted": "2026-11-28T18:24:11.728+08:00",
+  "sqlSessionZone": "UTC"
+}

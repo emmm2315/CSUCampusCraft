@@ -1,0 +1,114 @@
+{
+  "phase": "final2",
+  "batch": "customer-conflict",
+  "browser": "158.0.4370.33",
+  "started": "2026-11-28T10:32:50.668Z",
+  "finished": "2026-11-28T10:32:52.037Z",
+  "expected": 2,
+  "received": 2,
+  "inspection": "native same-origin responses and viewport JPEGs; private-value boxes masked during screenshot only",
+  "complete": true,
+  "rows": [
+    {
+      "side": "admin",
+      "id": "A09-status-conflict",
+      "variant": "conflict",
+      "status": 409,
+      "method": "POST",
+      "route": "/customers/1/status",
+      "verification": false,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "file": "screenshots/admin-A09-status-conflict-1366x768-light.jpg",
+      "extraScroll": null,
+      "external": [],
+      "expectedStatus": 409,
+      "trigger": "scoped reversible MySQL fixture",
+      "actualTheme": "light",
+      "storedTheme": null,
+      "expected": "light",
+      "prefersReducedMotion": false,
+      "effectiveMotion": true,
+      "visiblePrimary": true,
+      "heading": true,
+      "overflow": 0,
+      "overflows": [],
+      "scrollers": [],
+      "narrowNavLinks": null,
+      "motionNodes": 0,
+      "bodyNodeCount": 43,
+      "privacyRects": 0,
+      "animations": 0,
+      "cls": 0,
+      "images": [],
+      "cssPerformance": [
+        {
+          "path": "/css/app.css",
+          "decodedBytes": 112614,
+          "transferredBytes": 0
+        }
+      ],
+      "fontPerformance": [
+        {
+          "path": "/css/fonts/Saira.ttf",
+          "decodedBytes": 483700,
+          "transferredBytes": 0
+        }
+      ]
+    },
+    {
+      "side": "admin",
+      "id": "A09-status-conflict",
+      "variant": "conflict",
+      "status": 409,
+      "method": "POST",
+      "route": "/customers/1/status",
+      "verification": false,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "screenshots/admin-A09-status-conflict-1920x1080-light.jpg",
+      "extraScroll": null,
+      "external": [],
+      "expectedStatus": 409,
+      "trigger": "scoped reversible MySQL fixture",
+      "actualTheme": "light",
+      "storedTheme": null,
+      "expected": "light",
+      "prefersReducedMotion": false,
+      "effectiveMotion": true,
+      "visiblePrimary": true,
+      "heading": true,
+      "overflow": 0,
+      "overflows": [],
+      "scrollers": [],
+      "narrowNavLinks": null,
+      "motionNodes": 0,
+      "bodyNodeCount": 43,
+      "privacyRects": 0,
+      "animations": 0,
+      "cls": 0,
+      "images": [],
+      "cssPerformance": [
+        {
+          "path": "/css/app.css",
+          "decodedBytes": 112614,
+          "transferredBytes": 0
+        }
+      ],
+      "fontPerformance": [
+        {
+          "path": "/css/fonts/Saira.ttf",
+          "decodedBytes": 483700,
+          "transferredBytes": 0
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "themeChecks": [],
+  "headings": {}
+}

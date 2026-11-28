@@ -24,7 +24,7 @@
     <label th:for="${id}" th:text="${label}">密码</label>
     <input class="ef-input" type="password" th:id="${id}" th:name="${name}" autocomplete="current-password" required
            th:classappend="${hasError ? 'input-error' : ''}"
-           th:attr="aria-invalid=${hasError},aria-describedby=${hasError ? id + '-error' : null}">
+           th:attr="aria-invalid=${hasError},aria-describedby=${hasError ? id + '-error' : null},autocomplete=${name == 'newPassword' or name == 'confirmPassword' ? 'new-password' : 'current-password'}">
     <p th:if="${hasError}" class="field-error" th:id="${id + '-error'}" th:text="${errors.get(name)}" data-ef-notice>请检查输入。</p>
 </div>
 <div th:fragment="textarea(id, name, label, value, errors)" class="form-field ef-field-group"

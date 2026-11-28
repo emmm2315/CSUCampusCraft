@@ -1,0 +1,265 @@
+{
+  "source": "Final D5 test JARs, phase final2",
+  "edge": "158.0.4370.33",
+  "summary": {
+    "pages": 75,
+    "checks": 277,
+    "failed": 0
+  },
+  "matrix": {
+    "combinations": 75,
+    "breakpoints": [
+      [
+        "dark",
+        1366,
+        1366
+      ],
+      [
+        "light",
+        390,
+        390
+      ],
+      [
+        "light",
+        1366,
+        1366
+      ]
+    ]
+  },
+  "noJsProbe": "Each page via CDP Emulation.setScriptExecutionDisabled; theme toggle must not initialize. Context-only behavior verified separately.",
+  "nativeNoJsFormChecks": [
+    {
+      "name": "U11 no-JS native remove redirects",
+      "status": 303,
+      "pass": true
+    },
+    {
+      "name": "U12 no-JS profile form redirects",
+      "status": 303,
+      "pass": true
+    },
+    {
+      "name": "U13 no-JS address form adds via 303",
+      "status": 303,
+      "pass": true
+    },
+    {
+      "name": "U14 no-JS password form submits and enforces server error",
+      "status": 400,
+      "pass": true
+    },
+    {
+      "name": "A11 no-JS native accordion reply yields 303",
+      "status": 303,
+      "pass": true
+    }
+  ],
+  "contrast": {
+    "sampled": 5907,
+    "failingPairObservations": 0
+  },
+  "baselineContrastFailures": [
+    {
+      "page": "U01",
+      "theme": "dark",
+      "viewport": 1366,
+      "ratio": 3.453,
+      "requirement": 4.5,
+      "pass": false,
+      "selector": "input#home-query.::placeholder",
+      "color": "rgb(117, 117, 117)",
+      "background": [
+        34,
+        34,
+        34
+      ],
+      "count": 1,
+      "flags": [],
+      "disabledSamples": 0
+    },
+    {
+      "page": "U02",
+      "theme": "dark",
+      "viewport": 1366,
+      "ratio": 3.453,
+      "requirement": 4.5,
+      "pass": false,
+      "selector": "input#catalog-query.::placeholder",
+      "color": "rgb(117, 117, 117)",
+      "background": [
+        34,
+        34,
+        34
+      ],
+      "count": 1,
+      "flags": [],
+      "disabledSamples": 0
+    },
+    {
+      "page": "U07",
+      "theme": "dark",
+      "viewport": 1366,
+      "ratio": 3.453,
+      "requirement": 4.5,
+      "pass": false,
+      "selector": "input#orders-number.::placeholder",
+      "color": "rgb(117, 117, 117)",
+      "background": [
+        34,
+        34,
+        34
+      ],
+      "count": 1,
+      "flags": [],
+      "disabledSamples": 0
+    },
+    {
+      "page": "A06",
+      "theme": "dark",
+      "viewport": 1366,
+      "ratio": 3.453,
+      "requirement": 4.5,
+      "pass": false,
+      "selector": "input#orders-number.::placeholder",
+      "color": "rgb(117, 117, 117)",
+      "background": [
+        34,
+        34,
+        34
+      ],
+      "count": 1,
+      "flags": [],
+      "disabledSamples": 0
+    },
+    {
+      "page": "A08",
+      "theme": "dark",
+      "viewport": 1366,
+      "ratio": 3.453,
+      "requirement": 4.5,
+      "pass": false,
+      "selector": "input#customers-q.::placeholder",
+      "color": "rgb(117, 117, 117)",
+      "background": [
+        34,
+        34,
+        34
+      ],
+      "count": 1,
+      "flags": [],
+      "disabledSamples": 0
+    },
+    {
+      "page": "A11",
+      "theme": "dark",
+      "viewport": 1366,
+      "ratio": 3.453,
+      "requirement": 4.5,
+      "pass": false,
+      "selector": "input#q.::placeholder",
+      "color": "rgb(117, 117, 117)",
+      "background": [
+        34,
+        34,
+        34
+      ],
+      "count": 1,
+      "flags": [],
+      "disabledSamples": 0
+    }
+  ],
+  "newPlaceholderSamples": [
+    {
+      "page": "U01",
+      "selector": "#home-query::placeholder",
+      "fg": "rgb(163, 163, 163)",
+      "bg": "rgb(34, 34, 34)",
+      "ratio": 6.307,
+      "theme": "dark",
+      "opacity": "1",
+      "passed": true
+    },
+    {
+      "page": "U02",
+      "selector": "#catalog-query::placeholder",
+      "fg": "rgb(163, 163, 163)",
+      "bg": "rgb(34, 34, 34)",
+      "ratio": 6.307,
+      "theme": "dark",
+      "opacity": "1",
+      "passed": true
+    },
+    {
+      "page": "U07",
+      "selector": "#orders-number::placeholder",
+      "fg": "rgb(163, 163, 163)",
+      "bg": "rgb(34, 34, 34)",
+      "ratio": 6.307,
+      "theme": "dark",
+      "opacity": "1",
+      "passed": true
+    },
+    {
+      "page": "A06",
+      "selector": "#orders-number::placeholder",
+      "fg": "rgb(163, 163, 163)",
+      "bg": "rgb(34, 34, 34)",
+      "ratio": 6.307,
+      "theme": "dark",
+      "opacity": "1",
+      "passed": true
+    },
+    {
+      "page": "A08",
+      "selector": "#customers-q::placeholder",
+      "fg": "rgb(163, 163, 163)",
+      "bg": "rgb(34, 34, 34)",
+      "ratio": 6.307,
+      "theme": "dark",
+      "opacity": "1",
+      "passed": true
+    },
+    {
+      "page": "A11",
+      "selector": "#q::placeholder",
+      "fg": "rgb(163, 163, 163)",
+      "bg": "rgb(34, 34, 34)",
+      "ratio": 6.307,
+      "theme": "dark",
+      "opacity": "1",
+      "passed": true
+    }
+  ],
+  "maxInitialCLS": 0.00258,
+  "externalRequestCount": 0,
+  "assetBytes": {
+    "user/css/fonts/Saira.ttf": {
+      "path": "/css/fonts/Saira.ttf",
+      "bytes": 483700,
+      "decoded": 483700
+    },
+    "user/css/app.css": {
+      "path": "/css/app.css",
+      "bytes": 112614,
+      "decoded": 112614
+    },
+    "admin/css/app.css": {
+      "path": "/css/app.css",
+      "bytes": 112614,
+      "decoded": 112614
+    },
+    "admin/css/fonts/Saira.ttf": {
+      "path": "/css/fonts/Saira.ttf",
+      "bytes": 483700,
+      "decoded": 483700
+    }
+  },
+  "minNavigationControlHeight": 44,
+  "minNormalContrast": 6.072,
+  "boundary": [
+    "Windows Headless Edge with desktop and emulated touch viewport",
+    "Computed color contrast measurements are focused on visible text and inputs; not screen-reader or full WCAG compliance testing.",
+    "Represented CLS is per-navigation, approximately the first 1.1 seconds; not field data.",
+    "U14 no-JS exercised invalid-current-password POST and linked error rather than changing test credentials."
+  ]
+}

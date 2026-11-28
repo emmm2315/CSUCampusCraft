@@ -1,0 +1,260 @@
+diff --git a/csucampuscraft-admin/src/main/resources/static/css/app.css b/csucampuscraft-admin/src/main/resources/static/css/app.css
+index e553284..0adc9aa 100644
+--- a/csucampuscraft-admin/src/main/resources/static/css/app.css
++++ b/csucampuscraft-admin/src/main/resources/static/css/app.css
+@@ -191,6 +191,7 @@ input:not([type="hidden"]):not([type="submit"]):not([type="checkbox"]):not([type
+     color: var(--ef-ink); background: var(--ef-panel); font: 400 16px/1.55 var(--ef-font-ui);
+ }
+ input:hover, select:hover, textarea:hover { border-color: var(--ef-ink); }
++.ef :is(input, textarea)::placeholder { color: var(--ef-ink-2); opacity: 1; }
+ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: var(--ef-trace); outline: 2px solid var(--ef-trace); outline-offset: 2px; }
+ input:disabled, select:disabled, textarea:disabled { background: var(--ef-chip); opacity: .65; cursor: not-allowed; }
+ input[readonly], textarea[readonly] { background: var(--ef-paper); }
+@@ -1070,9 +1071,10 @@ table > tbody > tr > td:first-child:not([colspan])::after {
+ .ef-detail-media { display: grid; gap: 12px; min-width: 0; }
+ .ef-detail-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+ .ef-favorite-form { margin-top: 14px; }
+-.ef-gallery-item { cursor: pointer; padding: 6px; border: 1px solid transparent; transition: border-color 160ms var(--ef-mech), background-color 160ms var(--ef-mech); }
++.ef-gallery-item { padding: 6px; border: 1px solid transparent; transition: border-color 160ms var(--ef-mech), background-color 160ms var(--ef-mech); }
+ .ef-gallery-item:hover, .ef-gallery-item.is-selected { border-color: var(--ef-ink); background: var(--ef-panel); }
+-.ef-gallery-item.is-selected { border-top: 4px solid var(--ef-signal); }
++.ef-gallery-item[role="button"] { cursor: pointer; }
++.ef-gallery-item.is-selected { border-top-color: var(--ef-signal); }
+ .ef-review-list { display: grid; gap: 18px; }
+ .ef-review-card { border-top: 3px solid var(--ef-ink); display: grid; gap: 12px; }
+ .ef-review-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+@@ -1404,6 +1406,7 @@ table > tbody > tr > td:first-child:not([colspan])::after {
+ .ef-gallery-item {
+     background: var(--ef-panel);
+     border: 1px solid var(--ef-rule);
++    border-top-width: 4px;
+     padding: 8px;
+ }
+ .ef-gallery-item figcaption {
+diff --git a/csucampuscraft-admin/src/main/resources/static/js/app.js b/csucampuscraft-admin/src/main/resources/static/js/app.js
+index b5fa305..43e338a 100644
+--- a/csucampuscraft-admin/src/main/resources/static/js/app.js
++++ b/csucampuscraft-admin/src/main/resources/static/js/app.js
+@@ -169,32 +169,44 @@
+         }
+     });
+ 
+-    function initGallerySwitcher() {
++    function initVisualHelpers() {
++        document.querySelectorAll(".ef-js-fill[hidden]").forEach((group) => {
++            group.hidden = false;
++        });
++
+         const coverImg = document.querySelector("[data-cover-image] img");
+-        const galleryItems = document.querySelectorAll("[data-product-gallery] .ef-gallery-item");
++        const galleryItems = [...document.querySelectorAll("[data-product-gallery] .ef-gallery-item")];
+         if (!(coverImg instanceof HTMLImageElement) || galleryItems.length === 0) return;
+ 
+-        galleryItems[0]?.classList.add("is-selected");
+-        galleryItems.forEach((figure) => {
++        function selectFigure(selected) {
++            galleryItems.forEach((figure) => {
++                const isSelected = figure === selected;
++                figure.classList.toggle("is-selected", isSelected);
++                figure.setAttribute("aria-pressed", String(isSelected));
++            });
++        }
++
++        galleryItems.forEach((figure, index) => {
+             const thumb = figure.querySelector("img");
+             if (!(thumb instanceof HTMLImageElement)) return;
+             figure.tabIndex = 0;
+             figure.setAttribute("role", "button");
++            figure.setAttribute("aria-label", thumb.alt ? "查看图片 " + (index + 1) + "：" + thumb.alt : "查看图片 " + (index + 1));
+             const activate = () => {
+                 coverImg.src = thumb.currentSrc || thumb.src;
+                 coverImg.alt = thumb.alt || coverImg.alt;
+-                galleryItems.forEach((item) => item.classList.remove("is-selected"));
+-                figure.classList.add("is-selected");
++                selectFigure(figure);
+             };
+             figure.addEventListener("click", activate);
+-            figure.addEventListener("keydown", (e) => {
+-                if (e.key === "Enter" || e.key === " ") {
+-                    e.preventDefault();
++            figure.addEventListener("keydown", (event) => {
++                if (event.key === "Enter" || event.key === " ") {
++                    event.preventDefault();
+                     activate();
+                 }
+             });
+         });
++        selectFigure(galleryItems.find((figure) => figure.querySelector("img")?.src === coverImg.src));
+     }
+-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initGallerySwitcher, { once: true });
+-    else initGallerySwitcher();
++    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initVisualHelpers, { once: true });
++    else initVisualHelpers();
+ })();
+diff --git a/csucampuscraft-admin/src/main/resources/templates/login.html b/csucampuscraft-admin/src/main/resources/templates/login.html
+index 546b292..8a9148b 100644
+--- a/csucampuscraft-admin/src/main/resources/templates/login.html
++++ b/csucampuscraft-admin/src/main/resources/templates/login.html
+@@ -10,7 +10,7 @@
+         <p class="muted">请使用已启用的管理员账号登录，管理分类、商品、库存、订单发货、顾客账号及商品评价。</p>
+     </header>
+     <div class="ef-auth-body">
+-        <div class="ef-quick-accounts" data-quick-accounts>
++        <div class="ef-quick-accounts ef-js-fill" hidden data-quick-accounts>
+             <span class="field-help">教学管理员快捷填入：</span>
+             <button type="button" class="button-secondary ef-chip-btn" data-fill-username="admin">admin（商城管理员）</button>
+         </div>
+diff --git a/csucampuscraft-user/src/main/resources/static/css/app.css b/csucampuscraft-user/src/main/resources/static/css/app.css
+index e553284..0adc9aa 100644
+--- a/csucampuscraft-user/src/main/resources/static/css/app.css
++++ b/csucampuscraft-user/src/main/resources/static/css/app.css
+@@ -191,6 +191,7 @@ input:not([type="hidden"]):not([type="submit"]):not([type="checkbox"]):not([type
+     color: var(--ef-ink); background: var(--ef-panel); font: 400 16px/1.55 var(--ef-font-ui);
+ }
+ input:hover, select:hover, textarea:hover { border-color: var(--ef-ink); }
++.ef :is(input, textarea)::placeholder { color: var(--ef-ink-2); opacity: 1; }
+ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: var(--ef-trace); outline: 2px solid var(--ef-trace); outline-offset: 2px; }
+ input:disabled, select:disabled, textarea:disabled { background: var(--ef-chip); opacity: .65; cursor: not-allowed; }
+ input[readonly], textarea[readonly] { background: var(--ef-paper); }
+@@ -1070,9 +1071,10 @@ table > tbody > tr > td:first-child:not([colspan])::after {
+ .ef-detail-media { display: grid; gap: 12px; min-width: 0; }
+ .ef-detail-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+ .ef-favorite-form { margin-top: 14px; }
+-.ef-gallery-item { cursor: pointer; padding: 6px; border: 1px solid transparent; transition: border-color 160ms var(--ef-mech), background-color 160ms var(--ef-mech); }
++.ef-gallery-item { padding: 6px; border: 1px solid transparent; transition: border-color 160ms var(--ef-mech), background-color 160ms var(--ef-mech); }
+ .ef-gallery-item:hover, .ef-gallery-item.is-selected { border-color: var(--ef-ink); background: var(--ef-panel); }
+-.ef-gallery-item.is-selected { border-top: 4px solid var(--ef-signal); }
++.ef-gallery-item[role="button"] { cursor: pointer; }
++.ef-gallery-item.is-selected { border-top-color: var(--ef-signal); }
+ .ef-review-list { display: grid; gap: 18px; }
+ .ef-review-card { border-top: 3px solid var(--ef-ink); display: grid; gap: 12px; }
+ .ef-review-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+@@ -1404,6 +1406,7 @@ table > tbody > tr > td:first-child:not([colspan])::after {
+ .ef-gallery-item {
+     background: var(--ef-panel);
+     border: 1px solid var(--ef-rule);
++    border-top-width: 4px;
+     padding: 8px;
+ }
+ .ef-gallery-item figcaption {
+diff --git a/csucampuscraft-user/src/main/resources/static/js/app.js b/csucampuscraft-user/src/main/resources/static/js/app.js
+index b5fa305..43e338a 100644
+--- a/csucampuscraft-user/src/main/resources/static/js/app.js
++++ b/csucampuscraft-user/src/main/resources/static/js/app.js
+@@ -169,32 +169,44 @@
+         }
+     });
+ 
+-    function initGallerySwitcher() {
++    function initVisualHelpers() {
++        document.querySelectorAll(".ef-js-fill[hidden]").forEach((group) => {
++            group.hidden = false;
++        });
++
+         const coverImg = document.querySelector("[data-cover-image] img");
+-        const galleryItems = document.querySelectorAll("[data-product-gallery] .ef-gallery-item");
++        const galleryItems = [...document.querySelectorAll("[data-product-gallery] .ef-gallery-item")];
+         if (!(coverImg instanceof HTMLImageElement) || galleryItems.length === 0) return;
+ 
+-        galleryItems[0]?.classList.add("is-selected");
+-        galleryItems.forEach((figure) => {
++        function selectFigure(selected) {
++            galleryItems.forEach((figure) => {
++                const isSelected = figure === selected;
++                figure.classList.toggle("is-selected", isSelected);
++                figure.setAttribute("aria-pressed", String(isSelected));
++            });
++        }
++
++        galleryItems.forEach((figure, index) => {
+             const thumb = figure.querySelector("img");
+             if (!(thumb instanceof HTMLImageElement)) return;
+             figure.tabIndex = 0;
+             figure.setAttribute("role", "button");
++            figure.setAttribute("aria-label", thumb.alt ? "查看图片 " + (index + 1) + "：" + thumb.alt : "查看图片 " + (index + 1));
+             const activate = () => {
+                 coverImg.src = thumb.currentSrc || thumb.src;
+                 coverImg.alt = thumb.alt || coverImg.alt;
+-                galleryItems.forEach((item) => item.classList.remove("is-selected"));
+-                figure.classList.add("is-selected");
++                selectFigure(figure);
+             };
+             figure.addEventListener("click", activate);
+-            figure.addEventListener("keydown", (e) => {
+-                if (e.key === "Enter" || e.key === " ") {
+-                    e.preventDefault();
++            figure.addEventListener("keydown", (event) => {
++                if (event.key === "Enter" || event.key === " ") {
++                    event.preventDefault();
+                     activate();
+                 }
+             });
+         });
++        selectFigure(galleryItems.find((figure) => figure.querySelector("img")?.src === coverImg.src));
+     }
+-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initGallerySwitcher, { once: true });
+-    else initGallerySwitcher();
++    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initVisualHelpers, { once: true });
++    else initVisualHelpers();
+ })();
+diff --git a/csucampuscraft-user/src/main/resources/templates/account/addresses.html b/csucampuscraft-user/src/main/resources/templates/account/addresses.html
+index 30b6882..8fcd895 100644
+--- a/csucampuscraft-user/src/main/resources/templates/account/addresses.html
++++ b/csucampuscraft-user/src/main/resources/templates/account/addresses.html
+@@ -26,7 +26,7 @@
+ 
+     <div class="ef-editor-grid">
+         <section aria-labelledby="saved-addresses-title" data-ef-reveal>
+-            <h2 id="saved-addresses-title" class="ef-section-head">已保存地址（<span th:text="${#lists.size(addresses)}">0</span> / 10）</h2>
++            <h2 id="saved-addresses-title" class="ef-section-head"><span>已保存地址（<span th:text="${#lists.size(addresses)}">0</span> / 10）</span></h2>
+             <div class="empty-state ef-empty" th:if="${#lists.isEmpty(addresses)}">
+                 <p>尚未添加常用收货地址，可在右侧新增第一条地址。</p>
+             </div>
+@@ -59,7 +59,7 @@
+ 
+         <section class="panel" aria-labelledby="new-address-title" data-ef-reveal>
+             <h2 id="new-address-title" class="ef-section-head">新增收货地址</h2>
+-            <div class="ef-quick-accounts">
++            <div class="ef-quick-accounts ef-js-fill" hidden>
+                 <span class="field-help">校区标签快捷选择：</span>
+                 <button type="button" class="button-secondary ef-chip-btn" data-fill-label="潇湘宿舍">潇湘宿舍</button>
+                 <button type="button" class="button-secondary ef-chip-btn" data-fill-label="铁道宿舍">铁道宿舍</button>
+diff --git a/csucampuscraft-user/src/main/resources/templates/checkout/index.html b/csucampuscraft-user/src/main/resources/templates/checkout/index.html
+index 4c93ff3..5438fb8 100644
+--- a/csucampuscraft-user/src/main/resources/templates/checkout/index.html
++++ b/csucampuscraft-user/src/main/resources/templates/checkout/index.html
+@@ -74,7 +74,7 @@
+             </div>
+             <p id="checkout-delivery-help" class="field-help">使用收货地址进行教学模拟配送。以下三项均为必填，去除首尾空白后核对长度。</p>
+ 
+-            <div class="ef-saved-addresses" th:if="${savedAddresses != null and !#lists.isEmpty(savedAddresses)}" data-saved-addresses>
++            <div class="ef-saved-addresses ef-js-fill" hidden th:if="${savedAddresses != null and !#lists.isEmpty(savedAddresses)}" data-saved-addresses>
+                 <p class="field-help">点击常用地址快捷填入：</p>
+                 <div class="ef-address-chips">
+                     <button type="button" class="button-secondary ef-chip-btn"
+diff --git a/csucampuscraft-user/src/main/resources/templates/fragments/fields.html b/csucampuscraft-user/src/main/resources/templates/fragments/fields.html
+index 37bdae5..9688a33 100644
+--- a/csucampuscraft-user/src/main/resources/templates/fragments/fields.html
++++ b/csucampuscraft-user/src/main/resources/templates/fragments/fields.html
+@@ -24,7 +24,7 @@
+     <label th:for="${id}" th:text="${label}">密码</label>
+     <input class="ef-input" type="password" th:id="${id}" th:name="${name}" autocomplete="current-password" required
+            th:classappend="${hasError ? 'input-error' : ''}"
+-           th:attr="aria-invalid=${hasError},aria-describedby=${hasError ? id + '-error' : null}">
++           th:attr="aria-invalid=${hasError},aria-describedby=${hasError ? id + '-error' : null},autocomplete=${name == 'newPassword' or name == 'confirmPassword' ? 'new-password' : 'current-password'}">
+     <p th:if="${hasError}" class="field-error" th:id="${id + '-error'}" th:text="${errors.get(name)}" data-ef-notice>请检查输入。</p>
+ </div>
+ <div th:fragment="textarea(id, name, label, value, errors)" class="form-field ef-field-group"
+diff --git a/csucampuscraft-user/src/main/resources/templates/login.html b/csucampuscraft-user/src/main/resources/templates/login.html
+index 1eea954..765e547 100644
+--- a/csucampuscraft-user/src/main/resources/templates/login.html
++++ b/csucampuscraft-user/src/main/resources/templates/login.html
+@@ -12,7 +12,7 @@
+     </header>
+     <div class="ef-auth-body">
+         <p class="field-help">会话过期或退出后，请重新登录。</p>
+-        <div class="ef-quick-accounts" data-quick-accounts>
++        <div class="ef-quick-accounts ef-js-fill" hidden data-quick-accounts>
+             <span class="field-help">教学演示账号快捷填入：</span>
+             <button type="button" class="button-secondary ef-chip-btn" data-fill-username="alice">alice（林同学）</button>
+             <button type="button" class="button-secondary ef-chip-btn" data-fill-username="bob">bob（陈同学）</button>

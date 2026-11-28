@@ -1,0 +1,21 @@
+{"at": "2026-11-28T18:32:06.352+08:00", "query": "SELECT @@datadir", "rows": [["C:\\\\Users\\\\Starmetor\\\\.codex\\\\visualizations\\\\2026\\\\11\\\\10\\\\01a1c2de-c7a6-7290-8ee3-510d0f746abe\\\\d5-20261128\\\\runtime\\\\final2\\\\datadir\\\\"]], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:07.182+08:00", "query": "SELECT id FROM product WHERE sku='CSU-LMK-NOTE-01'", "rows": [["1"]], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:07.237+08:00", "query": "SELECT id FROM product WHERE sku='CSU-GRAD-BOX-01'", "rows": [["56"]], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:07.294+08:00", "query": "SELECT id FROM product WHERE sku='CSU-CLB-STAND-01'", "rows": [["36"]], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:07.350+08:00", "query": "SELECT id FROM store_user WHERE username='alice'", "rows": [["1"]], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:07.400+08:00", "query": "SELECT id FROM user_address WHERE user_id=1 ORDER BY is_default DESC,id LIMIT 1", "rows": [["1"]], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:07.456+08:00", "query": "SELECT order_no FROM sales_order WHERE user_id=1 AND status='PENDING_PAYMENT' LIMIT 1", "rows": [["DEMO-202611-AL-01"]], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:07.519+08:00", "query": "SELECT order_no FROM sales_order WHERE user_id=1 AND status='SHIPPED' LIMIT 1", "rows": [["DEMO-202611-AL-03"]], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:07.569+08:00", "query": "SELECT order_no FROM sales_order WHERE user_id=1 AND status='PAID' LIMIT 1", "rows": [["DEMO-202611-AL-02"]], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:07.622+08:00", "query": "SELECT order_no FROM sales_order WHERE user_id=1 AND status='COMPLETED' LIMIT 1", "rows": [["DEMO-202611-AL-04"]], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:07.673+08:00", "query": "SELECT c.parent_id FROM product p JOIN category c ON p.category_id=c.id WHERE p.id=56", "rows": [["5"]], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:07.721+08:00", "query": "SELECT category_id FROM product WHERE id=1", "rows": [["101"]], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:07.776+08:00", "query": "SELECT version FROM product WHERE id=1", "rows": [["0"]], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:07.833+08:00", "query": "prepare controlled 85-yuan search/cart/view fixture", "rows": [], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:07.880+08:00", "query": "SELECT id FROM cart_item WHERE user_id=1 AND product_id=1", "rows": [["16"]], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:50.460+08:00", "query": "install temporary customer status conflict fixture", "rows": [], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:52.367+08:00", "query": "remove temporary customer conflict fixture", "rows": [], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:52.449+08:00", "query": "temporarily hide private catalog table from dashboard SELECT", "rows": [], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:54.240+08:00", "query": "restore private matrix catalog table", "rows": [], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:54.286+08:00", "query": "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='product'", "rows": [["1"]], "thread": "MainThread"}
+{"at": "2026-11-28T18:32:54.344+08:00", "query": "empty dedicated matrix catalog and business data for the empty-state captures", "rows": [], "thread": "MainThread"}
