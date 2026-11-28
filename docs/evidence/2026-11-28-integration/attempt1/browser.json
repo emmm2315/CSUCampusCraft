@@ -1,0 +1,308 @@
+{
+  "checks": [
+    {
+      "name": "reduce U10",
+      "pass": true
+    },
+    {
+      "name": "reduce U11",
+      "pass": true
+    },
+    {
+      "name": "reduce U12",
+      "pass": true
+    },
+    {
+      "name": "reduce U13",
+      "pass": true
+    },
+    {
+      "name": "reduce U14",
+      "pass": true
+    },
+    {
+      "name": "reduce A11",
+      "pass": true
+    },
+    {
+      "name": "noJS U10",
+      "pass": true
+    },
+    {
+      "name": "noJS U11",
+      "pass": true
+    },
+    {
+      "name": "noJS U12",
+      "pass": true
+    },
+    {
+      "name": "noJS U13",
+      "pass": true
+    },
+    {
+      "name": "noJS U14",
+      "pass": true
+    },
+    {
+      "name": "noJS A11",
+      "pass": true
+    },
+    {
+      "name": "U01 full entrance",
+      "pass": true,
+      "mode": "full",
+      "titles": [
+        {
+          "duration": "0.62s",
+          "delay": "0s"
+        },
+        {
+          "duration": "0.62s",
+          "delay": "0.14s"
+        }
+      ]
+    },
+    {
+      "name": "U01 theme toggle",
+      "pass": true
+    },
+    {
+      "name": "U01 calm entrance",
+      "pass": true,
+      "mode": "calm",
+      "titles": [
+        {
+          "duration": "0.31s",
+          "delay": "0s"
+        },
+        {
+          "duration": "0.31s",
+          "delay": "0.14s"
+        }
+      ]
+    },
+    {
+      "name": "u demo login chip",
+      "pass": true
+    },
+    {
+      "name": "a demo login chip",
+      "pass": true
+    },
+    {
+      "name": "U03 gallery keyboard switch",
+      "pass": true,
+      "thumbCount": 4
+    },
+    {
+      "name": "U06 address quick fill",
+      "pass": true
+    },
+    {
+      "name": "browser remains read-only",
+      "pass": true
+    }
+  ],
+  "pages": [
+    {
+      "mode": "showcase",
+      "path": "/topics",
+      "id": "U10",
+      "http": 200,
+      "pageId": "U10",
+      "visibleMain": true,
+      "visibleHeading": true,
+      "hooks": [
+        true,
+        true
+      ],
+      "motionScript": true,
+      "coordinated": false,
+      "animations": 0,
+      "environment": "reduce"
+    },
+    {
+      "mode": "reading",
+      "path": "/favorites",
+      "id": "U11",
+      "http": 200,
+      "pageId": "U11",
+      "visibleMain": true,
+      "visibleHeading": true,
+      "hooks": [
+        true
+      ],
+      "motionScript": true,
+      "coordinated": false,
+      "animations": 0,
+      "environment": "reduce"
+    },
+    {
+      "mode": "reading",
+      "path": "/account",
+      "id": "U12",
+      "http": 200,
+      "pageId": "U12",
+      "visibleMain": true,
+      "visibleHeading": true,
+      "hooks": [
+        true
+      ],
+      "motionScript": true,
+      "coordinated": false,
+      "animations": 0,
+      "environment": "reduce"
+    },
+    {
+      "mode": "reading",
+      "path": "/account/addresses",
+      "id": "U13",
+      "http": 200,
+      "pageId": "U13",
+      "visibleMain": true,
+      "visibleHeading": true,
+      "hooks": [
+        true
+      ],
+      "motionScript": true,
+      "coordinated": false,
+      "animations": 0,
+      "environment": "reduce"
+    },
+    {
+      "mode": "reading",
+      "path": "/account/password",
+      "id": "U14",
+      "http": 200,
+      "pageId": "U14",
+      "visibleMain": true,
+      "visibleHeading": true,
+      "hooks": [
+        true
+      ],
+      "motionScript": true,
+      "coordinated": false,
+      "animations": 0,
+      "environment": "reduce"
+    },
+    {
+      "mode": "console",
+      "path": "/reviews",
+      "id": "A11",
+      "http": 200,
+      "pageId": "A11",
+      "visibleMain": true,
+      "visibleHeading": true,
+      "hooks": [
+        true,
+        true
+      ],
+      "motionScript": true,
+      "coordinated": false,
+      "animations": 0,
+      "environment": "reduce"
+    },
+    {
+      "mode": "showcase",
+      "path": "/topics",
+      "id": "U10",
+      "http": 200,
+      "pageId": "U10",
+      "visibleMain": true,
+      "visibleHeading": true,
+      "hooks": [
+        true,
+        true
+      ],
+      "motionScript": true,
+      "coordinated": false,
+      "animations": 0,
+      "environment": "noJS"
+    },
+    {
+      "mode": "reading",
+      "path": "/favorites",
+      "id": "U11",
+      "http": 200,
+      "pageId": "U11",
+      "visibleMain": true,
+      "visibleHeading": true,
+      "hooks": [
+        true
+      ],
+      "motionScript": true,
+      "coordinated": false,
+      "animations": 0,
+      "environment": "noJS"
+    },
+    {
+      "mode": "reading",
+      "path": "/account",
+      "id": "U12",
+      "http": 200,
+      "pageId": "U12",
+      "visibleMain": true,
+      "visibleHeading": true,
+      "hooks": [
+        true
+      ],
+      "motionScript": true,
+      "coordinated": false,
+      "animations": 0,
+      "environment": "noJS"
+    },
+    {
+      "mode": "reading",
+      "path": "/account/addresses",
+      "id": "U13",
+      "http": 200,
+      "pageId": "U13",
+      "visibleMain": true,
+      "visibleHeading": true,
+      "hooks": [
+        true
+      ],
+      "motionScript": true,
+      "coordinated": false,
+      "animations": 0,
+      "environment": "noJS"
+    },
+    {
+      "mode": "reading",
+      "path": "/account/password",
+      "id": "U14",
+      "http": 200,
+      "pageId": "U14",
+      "visibleMain": true,
+      "visibleHeading": true,
+      "hooks": [
+        true
+      ],
+      "motionScript": true,
+      "coordinated": false,
+      "animations": 0,
+      "environment": "noJS"
+    },
+    {
+      "mode": "console",
+      "path": "/reviews",
+      "id": "A11",
+      "http": 200,
+      "pageId": "A11",
+      "visibleMain": true,
+      "visibleHeading": true,
+      "hooks": [
+        true,
+        true
+      ],
+      "motionScript": true,
+      "coordinated": false,
+      "animations": 0,
+      "environment": "noJS"
+    }
+  ],
+  "writeRequests": 0,
+  "browser": "158.0.4370.33",
+  "overall": "PASS"
+}

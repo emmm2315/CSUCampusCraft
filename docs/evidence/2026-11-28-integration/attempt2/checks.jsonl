@@ -1,0 +1,86 @@
+{"time": "2026-11-28T16:46:36.361+08:00", "check": "tested commit", "passed": true, "detail": {"sha": "853f663b728c6fb683ce6646e0b82c53a7e0cfc9"}}
+{"time": "2026-11-28T16:46:39.318+08:00", "check": "initialize private MySQL", "passed": true, "detail": {}}
+{"time": "2026-11-28T16:46:40.433+08:00", "check": "isolated DB identity", "passed": true, "detail": {"uuid": "387e7731-eb08-11f1-8cb9-005056c00001", "port": 63961, "version": "8.4.9"}}
+{"time": "2026-11-28T16:46:41.408+08:00", "check": "demo ten tables", "passed": true, "detail": {"seedCounts": {"cart_item": 10, "category": 15, "product": 60, "product_favorite": 5, "product_image": 100, "product_review": 4, "sales_order": 10, "sales_order_item": 20, "store_user": 4, "user_address": 4}}}
+{"time": "2026-11-28T16:46:44.629+08:00", "check": "browser helper ready", "passed": true, "detail": {}}
+{"time": "2026-11-28T16:46:44.816+08:00", "check": "GET /account", "passed": true, "detail": {"expected": 302, "observed": 302}}
+{"time": "2026-11-28T16:46:44.816+08:00", "check": "guest to login", "passed": true, "detail": {"protected": "/account"}}
+{"time": "2026-11-28T16:46:44.818+08:00", "check": "GET /favorites", "passed": true, "detail": {"expected": 302, "observed": 302}}
+{"time": "2026-11-28T16:46:44.818+08:00", "check": "guest to login", "passed": true, "detail": {"protected": "/favorites"}}
+{"time": "2026-11-28T16:46:44.819+08:00", "check": "GET /orders", "passed": true, "detail": {"expected": 302, "observed": 302}}
+{"time": "2026-11-28T16:46:44.820+08:00", "check": "guest to login", "passed": true, "detail": {"protected": "/orders"}}
+{"time": "2026-11-28T16:46:44.827+08:00", "check": "GET /login", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:45.124+08:00", "check": "POST /login", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:45.130+08:00", "check": "GET /login", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:45.423+08:00", "check": "POST /login", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:45.491+08:00", "check": "POST /favorites/toggle", "passed": true, "detail": {"expected": 403, "observed": 403}}
+{"time": "2026-11-28T16:46:45.540+08:00", "check": "missing CSRF no favorite write", "passed": true, "detail": {}}
+{"time": "2026-11-28T16:46:45.570+08:00", "check": "GET /account", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:45.571+08:00", "check": "new page visual markers + script", "passed": true, "detail": {"path": "/account"}}
+{"time": "2026-11-28T16:46:45.584+08:00", "check": "GET /account/password", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:45.585+08:00", "check": "new page visual markers + script", "passed": true, "detail": {"path": "/account/password"}}
+{"time": "2026-11-28T16:46:45.618+08:00", "check": "GET /account/addresses", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:45.618+08:00", "check": "new page visual markers + script", "passed": true, "detail": {"path": "/account/addresses"}}
+{"time": "2026-11-28T16:46:45.706+08:00", "check": "GET /topics", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:45.708+08:00", "check": "new page visual markers + script", "passed": true, "detail": {"path": "/topics"}}
+{"time": "2026-11-28T16:46:45.726+08:00", "check": "GET /favorites", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:45.727+08:00", "check": "new page visual markers + script", "passed": true, "detail": {"path": "/favorites"}}
+{"time": "2026-11-28T16:46:45.816+08:00", "check": "GET /reviews", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:45.817+08:00", "check": "new page visual markers + script", "passed": true, "detail": {"path": "/reviews"}}
+{"time": "2026-11-28T16:46:45.891+08:00", "check": "POST /favorites/toggle", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:45.904+08:00", "check": "GET /favorites", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:45.998+08:00", "check": "favorite increment and rendering", "passed": true, "detail": {"before": 3, "after": 4}}
+{"time": "2026-11-28T16:46:46.013+08:00", "check": "POST /favorites/2/remove", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:46.025+08:00", "check": "GET /favorites", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:46.074+08:00", "check": "favorite removal count/row", "passed": true, "detail": {}}
+{"time": "2026-11-28T16:46:46.090+08:00", "check": "POST /account/addresses", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:46.148+08:00", "check": "POST /account/addresses/8/default", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:46.191+08:00", "check": "one default address", "passed": true, "detail": {"addressId": 8}}
+{"time": "2026-11-28T16:46:46.251+08:00", "check": "POST /cart/items/1/remove", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:46.262+08:00", "check": "POST /cart/items/2/remove", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:46.274+08:00", "check": "POST /cart/items/3/remove", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:46.285+08:00", "check": "POST /cart/items/4/remove", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:46.296+08:00", "check": "POST /cart/items/5/remove", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:46.306+08:00", "check": "POST /cart/items/6/remove", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:46.321+08:00", "check": "POST /cart/items", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:46.331+08:00", "check": "POST /cart/items", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:46.350+08:00", "check": "GET /checkout?addressId=8", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:46.351+08:00", "check": "prefilled receiverName", "passed": true, "detail": {}}
+{"time": "2026-11-28T16:46:46.351+08:00", "check": "prefilled receiverPhone", "passed": true, "detail": {}}
+{"time": "2026-11-28T16:46:46.352+08:00", "check": "prefilled receiverAddress", "passed": true, "detail": {}}
+{"time": "2026-11-28T16:46:46.352+08:00", "check": "85 displayed", "passed": true, "detail": {}}
+{"time": "2026-11-28T16:46:51.768+08:00", "check": "Edge smoke", "passed": true, "detail": {}}
+{"time": "2026-11-28T16:46:51.778+08:00", "check": "GET /checkout?addressId=8", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:51.845+08:00", "check": "POST /orders", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:51.845+08:00", "check": "order location legal", "passed": true, "detail": {}}
+{"time": "2026-11-28T16:46:52.063+08:00", "check": "order amount/2lines/cart0", "passed": true, "detail": {}}
+{"time": "2026-11-28T16:46:52.104+08:00", "check": "fixture stock/version deducted", "passed": true, "detail": {"before": [["CSU-GRAD-BOX-01", "12", "1"], ["CSU-LMK-NOTE-01", "10", "0"]], "after": [["CSU-GRAD-BOX-01", "11", "2"], ["CSU-LMK-NOTE-01", "8", "1"]]}}
+{"time": "2026-11-28T16:46:52.119+08:00", "check": "POST /orders/CSU-075019c4688d1a91b22caf484a036125/payment", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:52.163+08:00", "check": "paid", "passed": true, "detail": {}}
+{"time": "2026-11-28T16:46:52.179+08:00", "check": "POST /orders/CSU-075019c4688d1a91b22caf484a036125/ship", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:52.253+08:00", "check": "GET /orders/CSU-075019c4688d1a91b22caf484a036125", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:52.254+08:00", "check": "shipped and receipt form available", "passed": true, "detail": {}}
+{"time": "2026-11-28T16:46:52.269+08:00", "check": "POST /orders/CSU-075019c4688d1a91b22caf484a036125/receipt", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:52.319+08:00", "check": "completed", "passed": true, "detail": {}}
+{"time": "2026-11-28T16:46:52.378+08:00", "check": "POST /orders/CSU-075019c4688d1a91b22caf484a036125/items/32/review", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:52.439+08:00", "check": "GET /products/1", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:52.439+08:00", "check": "review shown", "passed": true, "detail": {"side": "u"}}
+{"time": "2026-11-28T16:46:52.451+08:00", "check": "GET /reviews", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:52.452+08:00", "check": "review shown", "passed": true, "detail": {"side": "a"}}
+{"time": "2026-11-28T16:46:52.466+08:00", "check": "POST /reviews/8/status", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:52.479+08:00", "check": "GET /products/1", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:52.527+08:00", "check": "review hidden", "passed": true, "detail": {}}
+{"time": "2026-11-28T16:46:52.540+08:00", "check": "POST /reviews/8/reply", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:52.550+08:00", "check": "POST /reviews/8/status", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:52.562+08:00", "check": "GET /products/1", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:52.562+08:00", "check": "review restored and reply visible", "passed": true, "detail": {}}
+{"time": "2026-11-28T16:46:52.576+08:00", "check": "POST /orders/CSU-075019c4688d1a91b22caf484a036125/reorder", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:52.668+08:00", "check": "reorder quantities", "passed": true, "detail": {}}
+{"time": "2026-11-28T16:46:52.677+08:00", "check": "GET /checkout", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:52.692+08:00", "check": "POST /orders", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:52.752+08:00", "check": "POST /orders/CSU-b7468a2241ad3010d879dcd992e3a0bf/cancel", "passed": true, "detail": {"expected": 303, "observed": 303}}
+{"time": "2026-11-28T16:46:52.837+08:00", "check": "cancel restores stock + version exactly once", "passed": true, "detail": {"before": [["CSU-GRAD-BOX-01", "10", "3"], ["CSU-LMK-NOTE-01", "6", "2"]], "after": [["CSU-GRAD-BOX-01", "11", "4"], ["CSU-LMK-NOTE-01", "8", "3"]]}}
+{"time": "2026-11-28T16:46:52.853+08:00", "check": "GET /", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:52.879+08:00", "check": "GET /products?stockAlert=LOW", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:52.891+08:00", "check": "GET /reviews", "passed": true, "detail": {"expected": 200, "observed": 200}}
+{"time": "2026-11-28T16:46:52.937+08:00", "check": "seed password hashes untouched", "passed": true, "detail": {}}
