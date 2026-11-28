@@ -4,7 +4,7 @@
 <head><title>商品目录</title></head>
 <body>
 <div th:fragment="mainContent" class="catalog-list-page" data-page-id="U02"
-     th:attr="data-product-count=${total},data-result-count=${#lists.size(products)},data-page=${page},data-page-size=${size},data-size=${size},data-category-id=${query.categoryId == null ? '': query.categoryId},data-type=${query.type.name()},data-sort=${query.sort.name()}">
+     th:attr="data-product-count=${total},data-result-count=${#lists.size(products)},data-page=${page},data-page-size=${size},data-size=${size},data-category-id=${query.categoryId == null ? '': query.categoryId},data-type=${query.type.name()},data-sort=${query.sort.name()}" data-ef-page="reading">
     <nav class="catalog-breadcrumb ef-metadata" aria-label="当前位置">
         <a th:href="@{/}">首页</a><span aria-hidden="true">/</span><span aria-current="page">商品目录</span>
     </nav>
@@ -81,7 +81,7 @@
             <a th:href="@{/products(categoryId=${query.categoryId},type='ALL',q='',sort='DEFAULT',page=1,size=${size})}">清除名称和类型</a>
         </th:block>
     </div>
-    <div class="catalog-grid ef-records" data-product-list>
+    <div class="catalog-grid ef-records" data-product-list data-ef-stagger>
         <th:block th:each="item : ${products}"><th:block th:replace="~{fragments/catalog :: productCard(${item})}"></th:block></th:block>
     </div>
 

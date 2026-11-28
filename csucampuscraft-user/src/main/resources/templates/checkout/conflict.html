@@ -4,7 +4,7 @@
 <head><title>结算提示</title></head>
 <body>
 <section th:fragment="mainContent" class="panel error-page checkout-conflict ef-error" data-page-id="U06" data-checkout-conflict
-         th:attr="data-error-status=${errorStatus},data-error-code=${errorCode}" aria-labelledby="checkout-conflict-title">
+         th:attr="data-error-status=${errorStatus},data-error-code=${errorCode}" aria-labelledby="checkout-conflict-title" data-ef-page="reading">
     <p class="error-number" th:text="${errorStatus}">409</p>
     <p class="ef-eyebrow">CHECKOUT NOTICE</p>
     <h1 id="checkout-conflict-title">请重新核对购物车</h1>

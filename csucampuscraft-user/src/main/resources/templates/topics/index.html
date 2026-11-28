@@ -3,7 +3,7 @@
       th:replace="~{fragments/layout :: page('校园文化专题 · CSUCampusCraft', ~{::mainContent})}">
 <head><title>校园文化专题</title></head>
 <body>
-<div th:fragment="mainContent" class="topics-page" data-page-id="U10">
+<div th:fragment="mainContent" class="topics-page" data-page-id="U10" data-ef-page="showcase">
     <nav class="catalog-breadcrumb ef-metadata" aria-label="当前位置">
         <a th:href="@{/}">首页</a><span aria-hidden="true">/</span><span aria-current="page">专题企划</span>
     </nav>
@@ -14,7 +14,7 @@
         <p class="muted">从岳麓山下的建筑立面到毕业季纪念礼盒，探索每一组校园符号背后的设计灵感与在售单品。</p>
     </header>
 
-    <section class="graduation-banner ef-graduation ef-giftbox-spotlight" th:if="${graduationBox != null}" aria-labelledby="giftbox-title">
+    <section class="graduation-banner ef-graduation ef-giftbox-spotlight" th:if="${graduationBox != null}" aria-labelledby="giftbox-title" data-ef-reveal>
         <div class="ef-giftbox-copy">
             <p class="ef-eyebrow">FLAGSHIP EDITION // 独立成品 SKU</p>
             <h2 id="giftbox-title" th:text="${graduationBox.name}">中南毕业纪念礼盒</h2>
@@ -39,7 +39,7 @@
     </section>
 
     <section class="catalog-section ef-topic-block" th:each="sec : ${sections}"
-             th:attr="data-topic-code=${sec.theme.code}">
+             th:attr="data-topic-code=${sec.theme.code}" data-ef-reveal>
         <div class="section-heading ef-section-head">
             <div>
                 <p class="ef-eyebrow" th:text="${sec.badge}">ARCHIVE</p>
@@ -51,7 +51,7 @@
                th:text="${'浏览「' + sec.theme.name + '」全部商品 →'}">浏览全部</a>
         </div>
         <p class="empty-state ef-empty" th:if="${#lists.isEmpty(sec.products)}">该专题暂未上架商品。</p>
-        <div class="catalog-grid" th:unless="${#lists.isEmpty(sec.products)}">
+        <div class="catalog-grid" th:unless="${#lists.isEmpty(sec.products)}" data-ef-stagger>
             <th:block th:each="item : ${sec.products}">
                 <th:block th:replace="~{fragments/catalog :: productCard(${item})}"></th:block>
             </th:block>

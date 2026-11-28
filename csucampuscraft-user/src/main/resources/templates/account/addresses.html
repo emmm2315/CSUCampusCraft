@@ -4,7 +4,7 @@
 <head><title>收货地址簿</title></head>
 <body>
 <div th:fragment="mainContent" class="addresses-page" data-page-id="U13"
-     th:attr="data-address-count=${#lists.size(addresses)}">
+     th:attr="data-address-count=${#lists.size(addresses)}" data-ef-page="reading">
     <nav class="catalog-breadcrumb ef-metadata" aria-label="当前位置">
         <a th:href="@{/}">首页</a><span aria-hidden="true">/</span><a th:href="@{/account}">个人中心</a><span aria-hidden="true">/</span><span aria-current="page">收货地址簿</span>
     </nav>
@@ -25,12 +25,12 @@
     <th:block th:replace="~{fragments/alerts :: summary(${errorAnchors})}"></th:block>
 
     <div class="ef-editor-grid">
-        <section aria-labelledby="saved-addresses-title">
+        <section aria-labelledby="saved-addresses-title" data-ef-reveal>
             <h2 id="saved-addresses-title" class="ef-section-head">已保存地址（<span th:text="${#lists.size(addresses)}">0</span> / 10）</h2>
             <div class="empty-state ef-empty" th:if="${#lists.isEmpty(addresses)}">
                 <p>尚未添加常用收货地址，可在右侧新增第一条地址。</p>
             </div>
-            <div class="ef-address-list" th:unless="${#lists.isEmpty(addresses)}">
+            <div class="ef-address-list" th:unless="${#lists.isEmpty(addresses)}" data-ef-stagger>
                 <article class="panel ef-address-card" th:each="addr : ${addresses}"
                          th:attr="data-address-id=${addr.id},data-default=${addr.defaultAddress}">
                     <div class="ef-address-card-head">
@@ -57,7 +57,7 @@
             </div>
         </section>
 
-        <section class="panel" aria-labelledby="new-address-title">
+        <section class="panel" aria-labelledby="new-address-title" data-ef-reveal>
             <h2 id="new-address-title" class="ef-section-head">新增收货地址</h2>
             <div class="ef-quick-accounts">
                 <span class="field-help">校区标签快捷选择：</span>

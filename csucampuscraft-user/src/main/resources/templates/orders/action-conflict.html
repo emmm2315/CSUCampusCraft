@@ -4,7 +4,7 @@
 <head><title>订单操作提示</title></head>
 <body>
 <section th:fragment="mainContent" class="panel error-page order-action-conflict ef-error" data-page-id="U09" data-order-action-conflict
-         th:attr="data-error-status=${errorStatus},data-error-code=${errorCode},data-order-no=${orderNo}" aria-labelledby="order-action-conflict-title">
+         th:attr="data-error-status=${errorStatus},data-error-code=${errorCode},data-order-no=${orderNo}" aria-labelledby="order-action-conflict-title" data-ef-page="reading">
     <p class="error-number" th:text="${errorStatus}">409</p>
     <p class="ef-eyebrow">ORDER NOTICE</p>
     <h1 id="order-action-conflict-title">当前状态无法完成此操作</h1>

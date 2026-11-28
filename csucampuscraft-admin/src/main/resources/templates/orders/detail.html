@@ -4,7 +4,7 @@
 <head><title>管理订单详情</title></head>
 <body>
 <div th:fragment="mainContent" data-page-id="A07" class="admin-order-detail ef-admin-page" th:with="order=${orderDetail.order}"
-     th:attr="data-order-id=${order.id},data-order-no=${order.orderNo},data-user-id=${order.userId},data-order-status=${order.status},data-order-total=${order.totalAmount},data-order-item-count=${#lists.size(orderDetail.items)}">
+     th:attr="data-order-id=${order.id},data-order-no=${order.orderNo},data-user-id=${order.userId},data-order-status=${order.status},data-order-total=${order.totalAmount},data-order-item-count=${#lists.size(orderDetail.items)}" data-ef-page="reading">
     <nav class="admin-order-breadcrumb ef-breadcrumb" aria-label="当前位置"><a th:href="@{/}">管理端首页</a><span aria-hidden="true">/</span><a th:href="@{/orders}">订单管理</a><span aria-hidden="true">/</span><span aria-current="page">订单详情</span></nav>
     <header class="page-heading admin-order-heading ef-page-head">
         <div><p class="eyebrow">教学模拟履约</p><p class="ef-eyebrow" aria-hidden="true">ORDER DETAILS</p><h1 class="ef-page-title">订单详情</h1><p class="muted">核对本单成交、收货快照及已记录的状态时间。</p></div>
@@ -60,7 +60,7 @@
         <div class="table-container ef-table-wrap" role="region" tabindex="0" aria-label="本单商品快照，可横向滚动"><table class="admin-order-items-table ef-table" data-order-items>
             <caption class="ef-table-caption">本单商品快照</caption>
             <thead><tr><th scope="col">商品</th><th scope="col">成交单价</th><th scope="col">数量</th><th scope="col">成交小计</th></tr></thead>
-            <tbody><tr th:each="line : ${orderDetail.items}"
+            <tbody data-ef-stagger><tr th:each="line : ${orderDetail.items}"
                 th:attr="data-order-item-id=${line.id},data-order-product-id=${line.productId},data-unit-price=${line.unitPrice},data-quantity=${line.quantity},data-line-amount=${line.lineAmount},data-snapshot-sku=${line.skuSnapshot},data-snapshot-name=${line.productNameSnapshot},data-snapshot-cover=${line.coverImageSnapshot}">
                 <td><div class="admin-order-product"><div class="admin-order-product-image"><th:block th:replace="~{fragments/images :: image(${line.coverImageSnapshot},${line.productNameSnapshot})}"></th:block></div><div><strong th:text="${line.productNameSnapshot}">成交商品名称</strong><p class="field-help admin-order-sku ef-metadata">SKU：<span th:text="${line.skuSnapshot}">SKU</span></p></div></div></td>
                 <td class="admin-order-money ef-number" th:text="${'¥' + #numbers.formatDecimal(line.unitPrice,1,'NONE',2,'POINT')}">¥0.00</td>
@@ -91,7 +91,7 @@
     </div>
     <section class="panel admin-order-ship ef-form-section" th:if="${order.status == 'PAID'}" data-order-ship-actions aria-labelledby="order-ship-title">
         <h2 id="order-ship-title" class="ef-section-head">模拟发货</h2><p class="field-help">仅处理当前待发货订单；这是教学模拟，不生成真实物流单。</p>
-        <details class="admin-order-ship-confirmation" data-ship-confirmation>
+        <details class="admin-order-ship-confirmation" data-ship-confirmation data-ef-disclosure>
             <summary class="button ef-btn go">模拟发货</summary>
             <div class="admin-order-ship-content">
                 <p id="order-ship-help">将为订单 <strong th:text="${order.orderNo}">订单号</strong> 确认模拟发货。请先核对上方收货信息；发货不会再次扣减库存。</p>

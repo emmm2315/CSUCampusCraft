@@ -4,7 +4,7 @@
 <head><title>评价治理</title></head>
 <body>
 <div th:fragment="mainContent" data-page-id="A11" class="ef-admin-page"
-     th:attr="data-review-total=${reviewPage.total}">
+     th:attr="data-review-total=${reviewPage.total}" data-ef-page="console">
     <header class="page-heading admin-toolbar ef-page-head">
         <div>
             <p class="eyebrow">商品评价与顾客互动</p>
@@ -15,7 +15,7 @@
         <a class="button button-secondary ef-btn" th:href="@{/}">返回控制台</a>
     </header>
 
-    <section class="panel ef-form-section" aria-labelledby="review-filter-title">
+    <section class="panel ef-form-section" aria-labelledby="review-filter-title" data-ef-reveal>
         <h2 id="review-filter-title" class="ef-section-head">筛选评价</h2>
         <form method="get" th:action="@{/reviews}" class="admin-filter-form ef-form">
             <div class="form-grid ef-editor-grid">
@@ -51,7 +51,7 @@
         <a th:href="@{/reviews}">返回全部评价</a>
     </div>
 
-    <div class="ef-review-list" th:unless="${#lists.isEmpty(reviewPage.items)}">
+    <div class="ef-review-list" th:unless="${#lists.isEmpty(reviewPage.items)}" data-ef-reveal data-ef-stagger>
         <article class="panel ef-review-card" th:each="item : ${reviewPage.items}"
                  th:attr="data-review-id=${item.id},data-review-status=${item.status}">
             <div class="ef-review-head">

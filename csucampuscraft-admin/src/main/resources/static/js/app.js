@@ -84,10 +84,21 @@
 
     buttons.forEach((button) => {
         button.addEventListener("click", () => {
-            const next = root.dataset.theme === "dark" ? "light" : "dark";
-            root.dataset.theme = next;
-            try { localStorage.setItem(key, next); } catch (_) { /* Optional persistence. */ }
-            syncThemeButtons();
+            // The original theme update executes once; motion is an optional visual wrapper.
+            let applied = false;
+            const applyExistingTheme = () => {
+                if (applied) return;
+                applied = true;
+                const next = root.dataset.theme === "dark" ? "light" : "dark";
+                root.dataset.theme = next;
+                try { localStorage.setItem(key, next); } catch (_) { /* Optional persistence. */ }
+                syncThemeButtons();
+            };
+            try {
+                const motion = window.CSUCampusCraftMotion;
+                if (motion && typeof motion.runTheme === "function") motion.runTheme(button, applyExistingTheme);
+                else applyExistingTheme();
+            } catch (_) { applyExistingTheme(); }
         });
     });
 

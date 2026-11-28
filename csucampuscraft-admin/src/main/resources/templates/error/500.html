@@ -3,7 +3,7 @@
       th:replace="~{fragments/layout :: page('暂时无法完成请求', ~{::errorContent})}">
 <head><title>暂时无法完成请求</title></head>
 <body>
-<section th:fragment="errorContent" class="panel error-page ef-admin-page ef-error-page ef-form-section" aria-labelledby="error-title" data-error-status="500">
+<section th:fragment="errorContent" class="panel error-page ef-admin-page ef-error-page ef-form-section" aria-labelledby="error-title" data-error-status="500" data-ef-page="reading">
     <p class="error-number ef-error-number ef-number">500</p>
     <p class="ef-eyebrow" aria-hidden="true">REQUEST UNAVAILABLE</p><h1 id="error-title" class="ef-page-title">暂时无法完成请求</h1>
     <p>服务暂时不可用，请稍后重试。</p>

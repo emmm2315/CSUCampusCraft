@@ -4,7 +4,7 @@
 <head><title>商品资料</title></head>
 <body>
 <div th:fragment="mainContent" data-page-id="A05"
-     th:attr="data-product-id=${product == null ? null : product.id},data-version=${product == null ? 0 : product.version}" class="ef-admin-page">
+     th:attr="data-product-id=${product == null ? null : product.id},data-version=${product == null ? 0 : product.version}" class="ef-admin-page" data-ef-page="reading">
     <header class="page-heading admin-toolbar ef-page-head">
         <div><p class="eyebrow">商品资料</p><p class="ef-eyebrow" aria-hidden="true">PRODUCT DETAILS</p><h1 th:text="${editing ? '编辑商品' : '新建商品'}" class="ef-page-title">商品资料</h1>
             <p class="muted" th:text="${editing ? '修改资料时保留现有 SKU、库存和上架状态。' : '新商品先保存为草稿，检查后再上架。'}">商品说明</p></div>
@@ -42,7 +42,7 @@
                                 th:selected="${form.categoryId != null and form.categoryId.strip() == choice.id.toString()}"
                                 th:text="${choice.label}">二级分类</option>
                     </select>
-                    <p class="field-error" id="categoryId-error" th:if="${hasError}" th:text="${fieldErrors.get('categoryId')}">请选择分类。</p>
+                    <p class="field-error" id="categoryId-error" th:if="${hasError}" th:text="${fieldErrors.get('categoryId')}" data-ef-notice>请选择分类。</p>
                 </div>
                 <th:block th:replace="~{fragments/fields :: text('name','name','商品名称',${form.name},${fieldErrors})}"></th:block>
                 <th:block th:replace="~{fragments/fields :: text('price','price','售价（元）',${form.price},${fieldErrors})}"></th:block>
@@ -59,14 +59,14 @@
                 <textarea id="summary" name="summary" rows="3" th:text="${form.summary}"
                           th:attr="aria-invalid=${hasError},aria-describedby=${hasError ? 'summary-error' : 'summary-help'}"></textarea>
                 <p id="summary-help" class="field-help">可选，最多 500 个字符。</p>
-                <p id="summary-error" class="field-error" th:if="${hasError}" th:text="${fieldErrors.get('summary')}">摘要过长。</p>
+                <p id="summary-error" class="field-error" th:if="${hasError}" th:text="${fieldErrors.get('summary')}" data-ef-notice>摘要过长。</p>
             </div>
             <div class="form-field" th:with="hasError=${fieldErrors.containsKey('description')}">
                 <label for="description">设计说明</label>
                 <textarea id="description" name="description" rows="6" th:text="${form.description}"
                           th:attr="aria-invalid=${hasError},aria-describedby=${hasError ? 'description-error' : 'description-help'}"></textarea>
                 <p id="description-help" class="field-help">可选，按普通文本保存；内容总量最多 65,535 字节。</p>
-                <p id="description-error" class="field-error" th:if="${hasError}" th:text="${fieldErrors.get('description')}">设计说明过长。</p>
+                <p id="description-error" class="field-error" th:if="${hasError}" th:text="${fieldErrors.get('description')}" data-ef-notice>设计说明过长。</p>
             </div>
             <th:block th:replace="~{fragments/fields :: text('coverImage','coverImage','封面路径',${form.coverImage},${fieldErrors})}"></th:block>
             <p class="field-help">可留空。填写时使用 images/ 下的站内相对路径，最多 255 个字符。</p>

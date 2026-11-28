@@ -1,0 +1,218 @@
+{
+  "overall": "PASS",
+  "scope": "Static candidate analysis and synthetic JS checks only; real browser/build/business results belong to verification agent.",
+  "checks": [
+    {
+      "check": "two-independent-jar-identical-css/app.css",
+      "result": "PASS",
+      "detail": "Candidate assets copied into each independent resource root."
+    },
+    {
+      "check": "two-independent-jar-identical-js/app.js",
+      "result": "PASS",
+      "detail": "Candidate assets copied into each independent resource root."
+    },
+    {
+      "check": "two-independent-jar-identical-js/theme.js",
+      "result": "PASS",
+      "detail": "Candidate assets copied into each independent resource root."
+    },
+    {
+      "check": "two-independent-jar-identical-js/motion.js",
+      "result": "PASS",
+      "detail": "Candidate assets copied into each independent resource root."
+    },
+    {
+      "check": "node-syntax-js/app.js",
+      "result": "PASS",
+      "detail": "Node --check exit 0."
+    },
+    {
+      "check": "node-syntax-js/theme.js",
+      "result": "PASS",
+      "detail": "Node --check exit 0."
+    },
+    {
+      "check": "node-syntax-js/motion.js",
+      "result": "PASS",
+      "detail": "Node --check exit 0."
+    },
+    {
+      "check": "original-business-iife-preserved",
+      "result": "PASS",
+      "detail": "2769 original bytes unchanged, including image fallback and submit state."
+    },
+    {
+      "check": "original-prepaint-theme-preserved",
+      "result": "PASS",
+      "detail": "Original theme localStorage IIFE remains exact prefix."
+    },
+    {
+      "check": "new-css-balanced-braces",
+      "result": "PASS",
+      "detail": "83 blocks."
+    },
+    {
+      "check": "keyframe-compositor-properties-only",
+      "result": "PASS",
+      "detail": "Only transform, opacity and clip-path keyframes."
+    },
+    {
+      "check": "no-new-color-transition",
+      "result": "PASS",
+      "detail": "New transitions are transform or clip-path only."
+    },
+    {
+      "check": "no-js-network-or-storage-mutation",
+      "result": "PASS",
+      "detail": "Motion module does not send requests, mutate storage or submit forms."
+    },
+    {
+      "check": "no-form-interception",
+      "result": "PASS",
+      "detail": "The single preventDefault is the local native-summary disclosure enhancement."
+    },
+    {
+      "check": "bounded-intro-no-scroll-observer",
+      "result": "PASS",
+      "detail": "First-viewport-only entrance; eight 38ms slots; fail-open at 940ms."
+    },
+    {
+      "check": "reduced-motion-two-layers",
+      "result": "PASS",
+      "detail": "CSS media gate plus dynamic JS cancellation."
+    },
+    {
+      "check": "summary-native-label-no-mirror",
+      "result": "PASS",
+      "detail": "Summary retains native text/caret geometry; button overlay has its own focus ring."
+    }
+  ],
+  "manifest": {
+    "files": [
+      {
+        "path": "csucampuscraft-user/src/main/resources/static/css/app.css",
+        "sha256": "cd71aae9c33426b65c29454f13632964bbaa39d1b1d67935df29ef31ecbe18b8",
+        "bytes": 94201,
+        "original_sha256": "649ae46738b027c2827633afb3689a8cffcf5bfb6b24d2c188a5dd4c3b62092e"
+      },
+      {
+        "path": "csucampuscraft-user/src/main/resources/static/js/app.js",
+        "sha256": "8314bb3edfa92019dab7467a6e4d5df0c3e395342c68c953877b8e8a9609ee3e",
+        "bytes": 5511,
+        "original_sha256": "b6f4505ea4c1370632a3e537735ca20c40212d3787cda0feb52af93dd6c61292"
+      },
+      {
+        "path": "csucampuscraft-user/src/main/resources/static/js/theme.js",
+        "sha256": "63ad8a7650d5493103a13a7b9d321d401b2042359d1a9ef2f7ef6946b7ae4298",
+        "bytes": 678,
+        "original_sha256": "45593a82dc31362f8823434625c6f2881f3120c1111344e85647a822c9a4d16f"
+      },
+      {
+        "path": "csucampuscraft-user/src/main/resources/static/js/motion.js",
+        "sha256": "80d478262e876daaaaf5a8166d240275c5c66fca71f8a1cf756aa2f1ae58d367",
+        "bytes": 16707,
+        "original_sha256": null
+      },
+      {
+        "path": "csucampuscraft-admin/src/main/resources/static/css/app.css",
+        "sha256": "cd71aae9c33426b65c29454f13632964bbaa39d1b1d67935df29ef31ecbe18b8",
+        "bytes": 94201,
+        "original_sha256": "649ae46738b027c2827633afb3689a8cffcf5bfb6b24d2c188a5dd4c3b62092e"
+      },
+      {
+        "path": "csucampuscraft-admin/src/main/resources/static/js/app.js",
+        "sha256": "8314bb3edfa92019dab7467a6e4d5df0c3e395342c68c953877b8e8a9609ee3e",
+        "bytes": 5511,
+        "original_sha256": "b6f4505ea4c1370632a3e537735ca20c40212d3787cda0feb52af93dd6c61292"
+      },
+      {
+        "path": "csucampuscraft-admin/src/main/resources/static/js/theme.js",
+        "sha256": "63ad8a7650d5493103a13a7b9d321d401b2042359d1a9ef2f7ef6946b7ae4298",
+        "bytes": 678,
+        "original_sha256": "45593a82dc31362f8823434625c6f2881f3120c1111344e85647a822c9a4d16f"
+      },
+      {
+        "path": "csucampuscraft-admin/src/main/resources/static/js/motion.js",
+        "sha256": "80d478262e876daaaaf5a8166d240275c5c66fca71f8a1cf756aa2f1ae58d367",
+        "bytes": 16707,
+        "original_sha256": null
+      }
+    ],
+    "original_business_IIFE_exact_prefix_preserved": true,
+    "original_image_fallback_and_submit_IIFE_bytes": 2769,
+    "theme_change_scope": "Only original theme click body wrapped in apply-once optional visual hook; next computed at actual apply, original localStorage/aria/nav/error-summary code retained.",
+    "new_dependencies": [],
+    "repository_written": false
+  },
+  "synthetic_theme": {
+    "overall": "PASS",
+    "scope": "Node VM synthetic DOM of actual candidate app.js/motion.js; not a real browser claim",
+    "checks": [
+      {
+        "name": "VT does not precompute target before existing apply",
+        "pass": true
+      },
+      {
+        "name": "single click applies original dark",
+        "pass": true
+      },
+      {
+        "name": "aria/storage original handler synchronized",
+        "pass": true
+      },
+      {
+        "name": "real theme uses400ms circle composite",
+        "pass": true
+      },
+      {
+        "name": "second rapid click flushes first once",
+        "pass": true
+      },
+      {
+        "name": "two rapid clicks return original theme exactly twice",
+        "pass": true
+      },
+      {
+        "name": "three rapid clicks toggle three times",
+        "pass": true
+      },
+      {
+        "name": "stale old cleanup cannot remove active transition",
+        "pass": true
+      },
+      {
+        "name": "ready/finished reject still applies once",
+        "pass": true
+      },
+      {
+        "name": "no VT executes original update once",
+        "pass": true
+      },
+      {
+        "name": "fallback uses200ms opacity not color animation",
+        "pass": true
+      },
+      {
+        "name": "reduce applies original theme without animation",
+        "pass": true
+      },
+      {
+        "name": "dynamic reduce flushes pending update once",
+        "pass": true
+      },
+      {
+        "name": "dynamic reduce removes active visual class",
+        "pass": true
+      },
+      {
+        "name": "late callback after reduce cannot apply twice",
+        "pass": true
+      },
+      {
+        "name": "calm theme uses half200ms duration",
+        "pass": true
+      }
+    ]
+  }
+}

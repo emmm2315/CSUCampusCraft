@@ -4,7 +4,7 @@
 <head><title>商品相册</title></head>
 <body>
 <div th:fragment="mainContent" data-page-id="A10"
-     th:attr="data-product-id=${product.id},data-product-version=${productVersion},data-image-count=${#lists.size(images)}" class="ef-admin-page">
+     th:attr="data-product-id=${product.id},data-product-version=${productVersion},data-image-count=${#lists.size(images)}" class="ef-admin-page" data-ef-page="reading">
     <header class="page-heading admin-toolbar ef-page-head">
         <div>
             <p class="eyebrow">商品相册</p>
@@ -31,19 +31,19 @@
             </div>
             <div th:id="${prefix + 'productVersion'}">
                 <dt>提交的商品版本</dt><dd th:text="${imageForm.productVersion ?: '未填写'}" class="ef-number">商品版本</dd>
-                <dd class="field-error ef-number" th:if="${fieldErrors.containsKey('productVersion')}" th:text="${fieldErrors.get('productVersion')}">请重新载入相册。</dd>
+                <dd class="field-error ef-number" th:if="${fieldErrors.containsKey('productVersion')}" th:text="${fieldErrors.get('productVersion')}" data-ef-notice>请重新载入相册。</dd>
             </div>
             <div th:id="${prefix + 'sortOrder'}">
                 <dt>提交的排序值</dt><dd th:text="${imageForm.sortOrder ?: '未填写'}" class="ef-number">排序值</dd>
-                <dd class="field-error" th:if="${fieldErrors.containsKey('sortOrder')}" th:text="${fieldErrors.get('sortOrder')}">请检查排序值。</dd>
+                <dd class="field-error" th:if="${fieldErrors.containsKey('sortOrder')}" th:text="${fieldErrors.get('sortOrder')}" data-ef-notice>请检查排序值。</dd>
             </div>
             <div class="album-meta-wide" th:id="${prefix + 'imagePath'}">
                 <dt>提交的图片路径</dt><dd th:text="${imageForm.imagePath ?: '未填写'}">图片路径</dd>
-                <dd class="field-error" th:if="${fieldErrors.containsKey('imagePath')}" th:text="${fieldErrors.get('imagePath')}">请检查图片路径。</dd>
+                <dd class="field-error" th:if="${fieldErrors.containsKey('imagePath')}" th:text="${fieldErrors.get('imagePath')}" data-ef-notice>请检查图片路径。</dd>
             </div>
             <div class="album-meta-wide" th:id="${prefix + 'altText'}">
                 <dt>提交的替代文本</dt><dd th:text="${imageForm.altText ?: '未填写'}">替代文本</dd>
-                <dd class="field-error" th:if="${fieldErrors.containsKey('altText')}" th:text="${fieldErrors.get('altText')}">请检查替代文本。</dd>
+                <dd class="field-error" th:if="${fieldErrors.containsKey('altText')}" th:text="${fieldErrors.get('altText')}" data-ef-notice>请检查替代文本。</dd>
             </div>
         </dl>
         <a th:href="${reloadUrl}">重新载入相册，按当前记录继续</a>

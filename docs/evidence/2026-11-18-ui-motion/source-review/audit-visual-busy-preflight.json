@@ -1,0 +1,23 @@
+{
+  "kind": "independent-original-frame-review",
+  "tested_sha": "4031e435460fa04fbcba3508be0406d697f9cd2f",
+  "source": "verification/evidence/attempt7/busy-preflight/result.json and actual-pending.png",
+  "physical_frame_sha256": "7df53c5bdbf83418c31848adf613ecd4c6876c2764811aa77a31b78af0f2a643",
+  "physical_frame_hash_matches_original_record": true,
+  "file_signature": "PNG",
+  "observed": {
+    "manual_visual": "Inspected the actual full frame: first cart row shows a single 处理中… label on the yellow diagonal-striped submit button. Surrounding quantity, price, row number, cart warning and navigation stay readable. No duplicate visible label or replacement UI was observed.",
+    "submit_state_observed_ms": 58,
+    "route_held_ms": 76,
+    "original_frame_ms": 252,
+    "route_continued_ms": 727,
+    "actual_hold_ms": 651,
+    "aria_busy": "true",
+    "original_and_visual_label": "处理中…",
+    "busy_iterations_serialized": "Infinity",
+    "native_post_status": 303,
+    "new_document_busy_count": 0
+  },
+  "scope": "One real same-quantity pending POST preflight and one original frame, not a complete media-suite or business-regression result. A still frame shows the pending stripe state; its movement requires the actual WebM/recorded frame sequence. This review does not create human sign-off.",
+  "result": "Original pending state visible and hash verified; metadata records observation before the held POST was released and busy removal after real 303."
+}

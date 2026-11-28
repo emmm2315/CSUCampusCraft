@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\Starmetor\.codex\visualizations\2026\11\10\01a1c2de-c7a6-7290-8ee3-510d0f746abe\ui-motion-2026-11-18\verification\run_motion.py", line 24, in main
+    h.check('real browser helper exit0',p.returncode==0);h.check('browser whole-batch seven-table no write',a==b)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Starmetor\.codex\visualizations\2026\11\10\01a1c2de-c7a6-7290-8ee3-510d0f746abe\ui-motion-2026-11-18\verification\motion_harness.py", line 149, in check
+    if not passed:raise AssertionError(name)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: real browser helper exit0

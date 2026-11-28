@@ -4,7 +4,7 @@
 <head><title>订单管理</title></head>
 <body>
 <div th:fragment="mainContent" data-page-id="A06" class="admin-orders-page ef-admin-page"
-     th:attr="data-order-count=${orderPage.totalCount},data-result-count=${#lists.size(orderPage.items)},data-page=${orderPage.page},data-size=${orderPage.size},data-total-pages=${orderPage.totalPages}">
+     th:attr="data-order-count=${orderPage.totalCount},data-result-count=${#lists.size(orderPage.items)},data-page=${orderPage.page},data-size=${orderPage.size},data-total-pages=${orderPage.totalPages}" data-ef-page="reading">
     <nav class="admin-order-breadcrumb ef-breadcrumb" aria-label="当前位置"><a th:href="@{/}">管理端首页</a><span aria-hidden="true">/</span><span aria-current="page">订单管理</span></nav>
     <header class="page-heading admin-order-heading ef-page-head">
         <div><p class="eyebrow">教学模拟履约</p><p class="ef-eyebrow" aria-hidden="true">ORDER MANAGEMENT</p><h1 class="ef-page-title">订单管理</h1><p class="muted">查询全站订单，核对成交快照与允许的发货操作。</p></div>
@@ -64,7 +64,7 @@
         <table class="admin-order-table ef-table" data-order-list>
             <caption class="ef-table-caption">全站订单清单</caption>
             <thead><tr><th scope="col">订单号</th><th scope="col">顾客</th><th scope="col">创建时间</th><th scope="col">订单金额</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead>
-            <tbody><tr th:each="item : ${orderPage.items}" th:attr="data-order-id=${item.id},data-order-no=${item.orderNo},data-user-id=${item.userId},data-order-status=${item.status},data-order-total=${item.totalAmount}">
+            <tbody data-ef-stagger><tr th:each="item : ${orderPage.items}" th:attr="data-order-id=${item.id},data-order-no=${item.orderNo},data-user-id=${item.userId},data-order-status=${item.status},data-order-total=${item.totalAmount}">
                 <td class="admin-order-number ef-metadata"><a th:href="@{/orders/{orderNo}(orderNo=${item.orderNo})}" th:text="${item.orderNo}">订单号</a></td>
                 <td><strong th:text="${item.customerDisplayName}">顾客显示名</strong><p class="field-help"><span th:text="${item.customerUsername}">用户名</span> / ID <span th:text="${item.userId}">0</span></p></td>
                 <td><time th:text="${item.createdAtDisplay}" class="ef-metadata">创建时间</time><span class="field-help admin-order-timezone">北京时间</span></td>

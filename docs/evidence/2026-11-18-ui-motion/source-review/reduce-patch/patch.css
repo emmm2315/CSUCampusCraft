@@ -1,0 +1,5 @@
+
+/* Reduced motion also suppresses the static baseline's instantaneous press offset. */
+@media (prefers-reduced-motion: reduce) {
+    :is(button, .button, input[type="submit"], .ef-btn, summary.button):active { transform: none !important; }
+}

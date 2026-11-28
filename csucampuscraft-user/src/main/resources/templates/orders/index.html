@@ -4,7 +4,7 @@
 <head><title>我的订单</title></head>
 <body>
 <div th:fragment="mainContent" class="orders-page" data-page-id="U07"
-     th:attr="data-order-count=${orderPage.totalCount},data-result-count=${#lists.size(orderPage.items)},data-page=${orderPage.page},data-size=${orderPage.size},data-total-pages=${orderPage.totalPages}">
+     th:attr="data-order-count=${orderPage.totalCount},data-result-count=${#lists.size(orderPage.items)},data-page=${orderPage.page},data-size=${orderPage.size},data-total-pages=${orderPage.totalPages}" data-ef-page="reading">
     <header class="page-heading orders-heading ef-page-head">
         <div>
             <p class="eyebrow">CSUCampusCraft</p>
@@ -74,13 +74,13 @@
         <table class="orders-table" data-order-list role="table">
             <caption class="small">本人订单清单</caption>
             <thead><tr><th scope="col">订单号</th><th scope="col">创建时间</th><th scope="col">状态</th><th scope="col">订单金额</th><th scope="col">操作</th></tr></thead>
-            <tbody>
+            <tbody data-ef-stagger>
             <tr th:each="item : ${orderPage.items}"
                 th:attr="data-order-id=${item.id},data-order-no=${item.orderNo},data-order-status=${item.status},data-order-total=${item.totalAmount}">
                 <td class="orders-number"><a th:href="@{/orders/{orderNo}(orderNo=${item.orderNo})}" th:text="${item.orderNo}">订单号</a></td>
                 <td><time th:text="${item.createdAtDisplay}">创建时间</time><span class="field-help orders-timezone">北京时间</span></td>
                 <td><span class="order-status ef-state" th:text="${item.statusLabel}">待支付</span></td>
-                <td class="orders-money" th:text="${'¥' + #numbers.formatDecimal(item.totalAmount,1,'NONE',2,'POINT')}">¥0.00</td>
+                <td class="orders-money" th:text="${'¥' + #numbers.formatDecimal(item.totalAmount,1,'NONE',2,'POINT')}" data-ef-number>¥0.00</td>
                 <td><a th:href="@{/orders/{orderNo}(orderNo=${item.orderNo})}" data-order-detail-link>查看详情</a></td>
             </tr>
             </tbody>

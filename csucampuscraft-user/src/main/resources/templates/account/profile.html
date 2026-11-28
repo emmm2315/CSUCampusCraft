@@ -3,7 +3,7 @@
       th:replace="~{fragments/layout :: page('个人中心 · CSUCampusCraft', ~{::mainContent})}">
 <head><title>个人中心</title></head>
 <body>
-<div th:fragment="mainContent" class="account-page" data-page-id="U12">
+<div th:fragment="mainContent" class="account-page" data-page-id="U12" data-ef-page="reading">
     <nav class="catalog-breadcrumb ef-metadata" aria-label="当前位置">
         <a th:href="@{/}">首页</a><span aria-hidden="true">/</span><span aria-current="page">个人中心</span>
     </nav>
@@ -23,7 +23,7 @@
 
     <th:block th:replace="~{fragments/alerts :: summary(${errorAnchors})}"></th:block>
 
-    <section class="ef-account-stats" aria-label="账户数据概览">
+    <section class="ef-account-stats" aria-label="账户数据概览" data-ef-reveal data-ef-stagger>
         <a class="panel ef-stat-tile" th:href="@{/orders}">
             <span class="field-help">我的订单</span>
             <strong class="ef-number" th:text="${orderCount}">0</strong>
@@ -47,7 +47,7 @@
     </section>
 
     <div class="ef-editor-grid ef-account-grid">
-        <section class="panel" aria-labelledby="profile-form-title">
+        <section class="panel" aria-labelledby="profile-form-title" data-ef-reveal>
             <h2 id="profile-form-title" class="ef-section-head">编辑本人资料</h2>
             <form method="post" th:action="@{/account/profile}" data-submit-state>
                 <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
@@ -64,7 +64,7 @@
             </form>
         </section>
 
-        <section class="panel" aria-labelledby="account-meta-title">
+        <section class="panel" aria-labelledby="account-meta-title" data-ef-reveal>
             <h2 id="account-meta-title" class="ef-section-head">账号安全信息</h2>
             <dl class="ef-ledger">
                 <div><dt>顾客 ID</dt><dd class="ef-metadata" th:text="${profile.id}">1</dd></div>

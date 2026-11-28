@@ -1518,3 +1518,120 @@ table > tbody > tr > td:first-child:not([colspan])::after {
 [data-page-id="A11"] .admin-filter-form .ef-actions {
     margin-top: 4px;
 }
+
+/* Endfield motion enhancement. Static markup stays visible without this script.
+   Current-page sequence is authored once; no scroll-triggered reveal. */
+:root {
+    --ef-dur-strip: 600ms;
+    --ef-dur-kicker: 420ms;
+    --ef-dur-title: 620ms;
+    --ef-dur-reveal: 320ms;
+    --ef-dur-number: 200ms;
+    --ef-dur-button: 280ms;
+    --ef-dur-press: 100ms;
+    --ef-dur-row: 200ms;
+    --ef-dur-row-shift: 250ms;
+    --ef-dur-notice: 280ms;
+    --ef-dur-details-open: 280ms;
+    --ef-dur-details-close: 180ms;
+    --ef-dur-summary: 180ms;
+    --ef-dur-theme: 400ms;
+    --ef-dur-theme-fallback: 200ms;
+    --ef-dur-busy: 600ms;
+    --ef-dur-parallax: 300ms;
+    --ef-stagger-row: 38ms;
+    --ef-stagger-segment: 45ms;
+    --ef-stagger-block: 100ms;
+    --ef-motion-factor: 1;
+    --ef-motion-distance: 8px;
+    --ef-motion-row-distance: 6px;
+    --ef-press-distance: 1px;
+    --ef-image-scale: 1.02;
+    --ef-title-distance: calc(var(--ef-motion-distance) * -2);
+    --ef-title-clip: inset(0 100% 0 0);
+    --ef-enter-opacity: .15;
+}
+:root[data-ef-motion="calm"] { --ef-motion-factor: .5; --ef-motion-distance: 4px; --ef-motion-row-distance: 3px; --ef-press-distance: .5px; --ef-image-scale: 1.01; }
+[data-ef-page="reading"] { --ef-title-distance: calc(var(--ef-motion-distance) * -1); --ef-title-clip: inset(0 35% 0 0); --ef-enter-opacity: .4; }
+[data-ef-page="console"] { --ef-title-distance: calc(var(--ef-motion-distance) * -1); --ef-title-clip: inset(0 75% 0 0); --ef-enter-opacity: .25; }
+/* Six static pixels reserve the moving row's painted extent, not a layout animation. */
+.table-container, .admin-table-wrap, .ef-table-wrap { padding-inline-end: 6px; }
+.ef-wordmark > .ef-wordmark-main { color: var(--ef-ink); -webkit-text-stroke: 0; }
+.ef-wordmark > .ef-wordmark-main, .ef-wordmark > .ef-wordmark-secondary { display: inline-block; }
+.ef-motion-trace-cell { position: relative; }
+.ef-motion-row-trace { position: absolute; inset-block: 12px; inset-inline-start: 0; width: 3px; grid-column: auto !important; grid-row: auto !important; pointer-events: none; background: var(--ef-trace); transform: scaleY(0); transform-origin: top; }
+/* Disable the static edition's uncoordinated entrance; one coordinator owns it. */
+.ef-page-head, .alert, .ef-notice,
+details[open] > :is(.order-cancel-content, .admin-order-ship-content, .customer-confirmation-content) { animation: none; }
+html:not(.ef-motion) *, html:not(.ef-motion) *::before, html:not(.ef-motion) *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+    .ef-motion .ef-enter-strip { transform-origin: left; animation: ef-motion-strip calc(var(--ef-dur-strip) * var(--ef-motion-factor)) var(--ef-ease) both; }
+    .ef-motion .ef-enter-kicker { position: relative; }
+    .ef-motion .ef-enter-kicker::after { content: ""; position: absolute; inset-inline-start: 0; bottom: -5px; width: 72px; height: 1px; background: var(--ef-ink); transform-origin: left; animation: ef-motion-kicker calc(var(--ef-dur-kicker) * var(--ef-motion-factor)) var(--ef-mech) var(--ef-stagger-block) both; }
+    .ef-motion .ef-enter-title, .ef-motion .ef-enter-title-secondary { animation: ef-motion-title calc(var(--ef-dur-title) * var(--ef-motion-factor)) var(--ef-mech) both; }
+    .ef-motion .ef-enter-title-secondary { animation-delay: 140ms; }
+    .ef-motion .ef-enter-panel { animation: ef-motion-panel calc(var(--ef-dur-reveal) * var(--ef-motion-factor)) var(--ef-snap) var(--ef-stagger-block) both; }
+    .ef-motion .ef-enter-row { animation: ef-motion-row calc(var(--ef-dur-reveal) * var(--ef-motion-factor)) var(--ef-snap) calc(var(--ef-i, 0) * var(--ef-stagger-row)) both; }
+    .ef-motion .ef-enter-number { animation: ef-motion-number calc(var(--ef-dur-number) * var(--ef-motion-factor)) var(--ef-snap) var(--ef-stagger-block) both; }
+
+    .ef-motion :is(button, .button, .ef-btn, summary.button):not(:disabled):not([aria-disabled="true"]) { position: relative; isolation: isolate; overflow: hidden; transition: transform calc(var(--ef-dur-press) * var(--ef-motion-factor)) var(--ef-mech); }
+    .ef-motion.ef-label-wipes :is(button, .button, .ef-btn):not(summary):not(:disabled):not([aria-disabled="true"])::before { content: attr(data-ef-label) / ""; position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; padding: inherit; color: var(--ef-on-signal); background: var(--ef-signal); clip-path: inset(0 100% 0 0); transition: clip-path calc(var(--ef-dur-button) * var(--ef-motion-factor)) var(--ef-mech); pointer-events: none; }
+    .ef-motion.ef-label-wipes :is(button, .button, .ef-btn):not(summary):is(:hover, :focus-visible):not(:disabled):not([aria-disabled="true"]) { background: var(--ef-btn-bg); color: var(--ef-btn-fg); }
+    .ef-motion.ef-label-wipes :is(button, .button, .ef-btn):not(summary):is(:hover, :focus-visible):not(:disabled):not([aria-disabled="true"])::before { clip-path: inset(0); }
+    /* Keep the original ink/paper focus ring; the revealed layer owns a second contrasting ring. */
+    .ef-motion.ef-label-wipes :is(button, .button, .ef-btn):not(summary):focus-visible::before { outline: 2px solid var(--ef-on-signal); outline-offset: -7px; }
+    .ef-motion :is(button, .button, .ef-btn, summary.button):active:not(:disabled):not([aria-disabled="true"]) { transform: translateY(var(--ef-press-distance)); }
+    .ef-motion .site-nav button { --ef-btn-bg: transparent; --ef-btn-fg: var(--ef-command-text); }
+    .ef-motion .ef-delete::before { background: var(--ef-danger) !important; color: var(--ef-panel) !important; }
+    .ef-motion.ef-label-wipes .ef-delete:focus-visible::before { outline-color: var(--ef-panel); }
+    .ef-motion .site-nav > a { position: relative; transition: none; }
+    .ef-motion .site-nav > a:not([aria-current="page"])::after { content: ""; position: absolute; height: 2px; inset-inline: 12px; bottom: 3px; background: var(--ef-signal); transform: scaleX(0); transform-origin: left; transition: transform calc(var(--ef-dur-row) * var(--ef-motion-factor)) var(--ef-snap); }
+    .ef-motion .site-nav > a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+    .ef-motion .site-nav > a:not([aria-current="page"]):hover { background: transparent; color: var(--ef-command-text); }
+
+    .ef-motion :is(.ef-motion-row, .catalog-list-page .product-card, .ef-record) { transition: transform calc(var(--ef-dur-row-shift) * var(--ef-motion-factor)) var(--ef-snap); }
+    .ef-motion :is(.ef-motion-row, .catalog-list-page .product-card, .ef-record):is(:hover, :focus-within) { transform: translateX(var(--ef-motion-row-distance)); }
+    .ef-motion .ef-motion-row-trace { transition: transform calc(var(--ef-dur-row) * var(--ef-motion-factor)) var(--ef-snap); }
+    .ef-motion .ef-motion-row:is(:hover, :focus-within) .ef-motion-row-trace { transform: scaleY(1); }
+    .ef-motion .product-card { position: relative; }
+    .ef-motion .product-card::after { content: ""; position: absolute; top: 0; inset-inline: 0; height: 1px; pointer-events: none; background: var(--ef-trace); transform: scaleX(0); transform-origin: left; transition: transform calc(var(--ef-dur-button) * var(--ef-motion-factor)) var(--ef-mech); }
+    .ef-motion .product-card:is(:hover, :focus-within)::after { transform: scaleX(1); }
+    .ef-motion .product-card-image .catalog-image { transition: transform calc(var(--ef-dur-button) * var(--ef-motion-factor)) var(--ef-mech); }
+    .ef-motion .product-card-image:is(:hover, :focus-visible) .catalog-image { transform: scale(var(--ef-image-scale)); }
+
+    .ef-motion .alert::before, .ef-motion .ef-notice::before { transform-origin: top; animation: ef-motion-flag calc(var(--ef-dur-notice) * var(--ef-motion-factor)) var(--ef-mech) both; }
+    .ef-motion form.is-submitting [data-submitting-control] { position: relative; isolation: isolate; overflow: hidden; background-image: none; }
+    .ef-motion form.is-submitting [data-submitting-control]::after { content: ""; position: absolute; inset: -20px; z-index: -1; pointer-events: none; background: repeating-linear-gradient(-45deg, transparent 0 5px, var(--ef-hatch-ink) 5px 6.5px); animation: ef-motion-busy calc(var(--ef-dur-busy) * var(--ef-motion-factor)) steps(6, end) infinite; }
+    .ef-motion-confirmation > summary::after { content: "⌄"; display: inline-block; margin-inline-start: 8px; font-family: sans-serif; transform: rotate(0); transition: transform calc(var(--ef-dur-summary) * var(--ef-motion-factor)) var(--ef-mech); }
+    .ef-motion-confirmation[open]:not(.ef-details-closing) > summary::after { transform: rotate(180deg); }
+    .ef-motion.ef-theme-transition::view-transition-old(root), .ef-motion.ef-theme-transition::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+    .ef-motion.ef-theme-transition::view-transition-old(root) { z-index: 1; }
+    .ef-motion.ef-theme-transition::view-transition-new(root) { z-index: 2; }
+
+    @keyframes ef-motion-strip { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes ef-motion-kicker { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes ef-motion-title { from { opacity: var(--ef-enter-opacity); transform: translateX(var(--ef-title-distance)); clip-path: var(--ef-title-clip); } to { opacity: 1; transform: translateX(0); clip-path: inset(0); } }
+    @keyframes ef-motion-panel { from { opacity: .3; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0); } }
+    @keyframes ef-motion-row { from { opacity: .15; transform: translateY(var(--ef-motion-distance)); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes ef-motion-number { from { opacity: .15; transform: translateY(var(--ef-motion-distance)); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes ef-motion-flag { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    @keyframes ef-motion-busy { from { transform: translateX(-9.2px); } to { transform: translateX(0); } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    .ef-motion body::before, .ef-motion body::after { transform: translate(var(--ef-parallax-x, 0px), var(--ef-parallax-y, 0px)); transition: transform calc(var(--ef-dur-parallax) * var(--ef-motion-factor)) ease-out; }
+    .ef-motion .ef-hero-copy { transform: translate(var(--ef-parallax-x, 0px), var(--ef-parallax-y, 0px)); transition: transform calc(var(--ef-dur-parallax) * var(--ef-motion-factor)) ease-out; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: none) {
+    .ef-motion .button:not(.button-secondary):not(.button-danger):not(.ef-delete),
+    .ef-motion button:not(.button-secondary):not(.button-danger):not(.ef-delete) { --ef-btn-bg: var(--ef-signal); --ef-btn-fg: var(--ef-on-signal); background: var(--ef-signal); color: var(--ef-on-signal); }
+    .ef-motion :is(button, .button, .ef-btn, summary.button):active:not(:disabled)::before { clip-path: inset(0); transition-duration: calc(var(--ef-dur-press) * var(--ef-motion-factor)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .ef-motion-row-trace { transform: none; }
+}
+
+/* Reduced motion also suppresses the static baseline's instantaneous press offset. */
+@media (prefers-reduced-motion: reduce) {
+    :is(button, .button, input[type="submit"], .ef-btn, summary.button):active { transform: none !important; }
+}

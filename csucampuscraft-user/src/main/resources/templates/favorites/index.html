@@ -4,7 +4,7 @@
 <head><title>我的心愿单</title></head>
 <body>
 <div th:fragment="mainContent" class="favorites-page" data-page-id="U11"
-     th:attr="data-favorite-count=${#lists.size(favorites)}">
+     th:attr="data-favorite-count=${#lists.size(favorites)}" data-ef-page="reading">
     <nav class="catalog-breadcrumb ef-metadata" aria-label="当前位置">
         <a th:href="@{/}">首页</a><span aria-hidden="true">/</span><span aria-current="page">我的心愿单</span>
     </nav>
@@ -17,7 +17,7 @@
         </div>
     </header>
 
-    <section class="empty-state ef-empty" th:if="${#lists.isEmpty(favorites)}" data-favorites-empty>
+    <section class="empty-state ef-empty ef-notice" th:if="${#lists.isEmpty(favorites)}" data-favorites-empty data-ef-notice>
         <h2>心愿单还是空的</h2>
         <p>浏览校园主题或毕业专区，在商品详情页点击「加入心愿单」即可收藏。</p>
         <div class="button-row ef-actions">
@@ -26,7 +26,7 @@
         </div>
     </section>
 
-    <div class="catalog-grid" th:unless="${#lists.isEmpty(favorites)}">
+    <div class="catalog-grid" th:unless="${#lists.isEmpty(favorites)}" data-ef-stagger>
         <article class="product-card ef-favorite-card" th:each="fav : ${favorites}"
                  th:attr="data-favorite-product-id=${fav.productId},data-product-sku=${fav.sku}">
             <a class="product-card-image" th:if="${fav.onSale}" th:href="@{/products/{id}(id=${fav.productId})}">
@@ -43,7 +43,7 @@
                 </h3>
                 <p class="product-card-summary muted" th:if="${!#strings.isEmpty(fav.summary)}" th:text="${fav.summary}">简介</p>
                 <div class="product-card-meta">
-                    <p class="product-price" th:text="${'¥' + #numbers.formatDecimal(fav.price,1,'NONE',2,'POINT')}">¥0.00</p>
+                    <p class="product-price" th:text="${'¥' + #numbers.formatDecimal(fav.price,1,'NONE',2,'POINT')}" data-ef-number>¥0.00</p>
                     <span class="stock-badge" th:classappend="${!fav.purchasable ? 'stock-sold-out' : ''}"
                           th:text="${!fav.onSale ? '已下架' : (fav.stock == 0 ? '售罄' : '现货 ' + fav.stock)}">库存</span>
                 </div>

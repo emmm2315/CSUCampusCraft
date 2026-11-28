@@ -4,7 +4,7 @@
 <head><title>商品管理</title></head>
 <body>
 <div th:fragment="mainContent" data-page-id="A04"
-     th:attr="data-product-count=${total},data-result-count=${#lists.size(products)},data-page=${page},data-size=${size}" class="ef-admin-page">
+     th:attr="data-product-count=${total},data-result-count=${#lists.size(products)},data-page=${page},data-size=${size}" class="ef-admin-page" data-ef-page="reading">
     <header class="page-heading admin-toolbar ef-page-head">
         <div><p class="eyebrow">商品维护</p><p class="ef-eyebrow" aria-hidden="true">PRODUCT MANAGEMENT</p><h1 class="ef-page-title">商品管理</h1><p class="muted">按主题、二级分类、状态或库存预警查找商品并执行上下架与补货。</p></div>
         <div class="button-row ef-actions">
@@ -65,7 +65,7 @@
         <table class="ef-table">
             <caption class="ef-table-caption">商品列表</caption>
             <thead><tr><th scope="col">商品 / SKU</th><th scope="col">分类</th><th scope="col">售价</th><th scope="col">库存</th><th scope="col">状态</th><th scope="col">排序</th><th scope="col">操作</th></tr></thead>
-            <tbody>
+            <tbody data-ef-stagger>
             <tr th:each="item : ${products}"
                 th:attr="data-product-id=${item.id},data-sku=${item.sku},data-stock=${item.stock},data-version=${item.version},data-status=${item.status}">
                 <td><strong th:text="${item.name}">商品</strong><p class="field-help" th:text="${item.sku}">SKU</p></td>

@@ -1,0 +1,84 @@
+{
+  "testedFinalSha": "4031e435460fa04fbcba3508be0406d697f9cd2f",
+  "authoritativeFinalAttempt": "evidence/attempt7",
+  "overall": "PASS",
+  "scope": "Copy only these paths; never copy runtime/ datadirs/privateenv. Existing repo evidence untouched.",
+  "entries": [
+    {
+      "path": "evidence",
+      "purpose": "All seven original attempts, including tooling failures and finalattempt7; no runtime private files",
+      "exists": true,
+      "bytes": 10803188
+    },
+    {
+      "path": "focus-supplement-attempt3",
+      "purpose": "Six keyboard focus frames on final4031 SHA; PASS",
+      "exists": true,
+      "bytes": 15375
+    },
+    {
+      "path": "reduce-press-attempt2",
+      "purpose": "Connectionrefused TOOL_ERROR original",
+      "exists": true,
+      "bytes": 2275
+    },
+    {
+      "path": "reduce-press-probe-attempt2",
+      "purpose": "Actual4ca productreducefailure, sameJAR/pureGET/ownedPIDstopped",
+      "exists": true,
+      "bytes": 9124
+    },
+    {
+      "path": "codec-selftest",
+      "purpose": "Technologyselftest only, not product proof",
+      "exists": true,
+      "bytes": 27255
+    },
+    {
+      "path": "tool-environment-notes.md",
+      "purpose": "Transparent tool-error classification",
+      "exists": true,
+      "bytes": 1120
+    },
+    {
+      "path": "failure-classification.json",
+      "purpose": "Original failures and final retest map",
+      "exists": true,
+      "bytes": 1738
+    },
+    {
+      "path": "build-provenance.json",
+      "purpose": "Actual cleanverify timestamps/JARprovenance",
+      "exists": true,
+      "bytes": 627
+    },
+    {
+      "path": "media-review.json",
+      "purpose": "Eight viewed actual frames/privacy observations",
+      "exists": true,
+      "bytes": 2023
+    },
+    {
+      "path": "cleanup.ps1",
+      "purpose": "Executed scoped guard script",
+      "exists": true,
+      "bytes": 8185
+    },
+    {
+      "path": "cleanup.json",
+      "purpose": "PASS:sevenownedMySQLdatadirs removed, PID/UUID checks/listenerabsence",
+      "exists": true,
+      "bytes": 9739
+    }
+  ],
+  "browserChecks": 129,
+  "layoutObservations": 87,
+  "mediaBytes": 457249,
+  "maxObservedCLS": 0.0008305744438014403,
+  "coverageLimit": "This bounded UI regression is not a repeat of every frozen STEP13 concurrency test; no screenreader audit or nonEdge browser proof claimed.",
+  "additionalGeneratedArtifacts": [
+    "verification-final-scan.json",
+    "manifest-verification.json",
+    "verification-files.sha256"
+  ]
+}

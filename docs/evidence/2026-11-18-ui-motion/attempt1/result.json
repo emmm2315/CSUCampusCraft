@@ -1,0 +1,53 @@
+{
+  "started_at_utc": "2026-11-18T14:30:43.465437+00:00",
+  "started_at_local": "2026-11-18T22:30:43.465437+08:00",
+  "tested_sha": "db87f1edb56962867868a72f650dcd4f7c6c2fa5",
+  "attempt": "attempt1",
+  "executor": "Codex AI, authorized fresh before/after UI acceptance",
+  "scope": "Fresh UI-motion baseline and exact-SHA bounded business regression; no historical result reuse",
+  "phase": "before",
+  "branch": "feat/ui-motion",
+  "runtime_file_count": 209,
+  "runtime_manifest_sha256": "8c64c6f396d2c9ac703103aea7dca690df7d0e7f0947c6d8aa3a424c924392e4",
+  "user_jar_sha256": "c67d5a24f0e304806166303eead0d959a05e9dc38b7e84179a52e7166409ffa5",
+  "admin_jar_sha256": "297758ae23f8b51ea3d0e15eca69376a71ee624b4d0cc654f0e3002aa47f4309",
+  "mysql_port": 52545,
+  "mysql_uuid": "a3ce52ad-e35c-11f1-b586-005056c00001",
+  "mysql_version": "8.4.9",
+  "finished_at_utc": "2026-11-18T14:32:01.587402+00:00",
+  "finished_at_local": "2026-11-18T22:32:01.587402+08:00",
+  "checks": 228,
+  "checks_failed": 0,
+  "p0_matrix": [
+    {
+      "id": "UI-REGRESSION",
+      "required_segments": [
+        "functional",
+        "browser"
+      ],
+      "assertion_plan": "Fresh isolated85 chain +auth/CSRF/admin counts plus real motion/responsiveness/noJS/reduce observations",
+      "result": "PASS",
+      "observed_segments": {
+        "functional": {
+          "passed": true,
+          "detail": {
+            "checks": 198
+          },
+          "at": "2026-11-18T14:31:47.438480+00:00"
+        },
+        "browser": {
+          "passed": true,
+          "detail": {
+            "checks": 3
+          },
+          "at": "2026-11-18T14:32:01.483391+00:00"
+        }
+      },
+      "tested_sha": "db87f1edb56962867868a72f650dcd4f7c6c2fa5"
+    }
+  ],
+  "tracked_processes_stopped": true,
+  "error": null,
+  "overall": "PASS",
+  "runtime_inputs_stable": true
+}

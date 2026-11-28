@@ -1,0 +1,13 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForNavigation: net::ERR_ABORTED; maybe frame was detached?
+=========================== logs ===========================
+waiting for navigation until "networkidle"
+============================================================
+    at C:\Users\Starmetor\.codex\visualizations\2026\11\10\01a1c2de-c7a6-7290-8ee3-510d0f746abe\ui-motion-2026-11-18\verification\motion_browser.cjs:69:254
+    at record (C:\Users\Starmetor\.codex\visualizations\2026\11\10\01a1c2de-c7a6-7290-8ee3-510d0f746abe\ui-motion-2026-11-18\verification\recorder.cjs:28:99)
+    at async main (C:\Users\Starmetor\.codex\visualizations\2026\11\10\01a1c2de-c7a6-7290-8ee3-510d0f746abe\ui-motion-2026-11-18\verification\motion_browser.cjs:69:21)
+
+Node.js v24.22.3

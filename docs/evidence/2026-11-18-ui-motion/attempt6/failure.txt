@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\Starmetor\.codex\visualizations\2026\11\10\01a1c2de-c7a6-7290-8ee3-510d0f746abe\ui-motion-2026-11-18\verification\run_motion.py", line 19, in main
+    h.save('busy-preflight-stdout.log',probe.stdout.decode('utf-8',errors='replace'));h.save('busy-preflight-stderr.log',probe.stderr.decode('utf-8',errors='replace'));h.check('busy preflight real pending then303',probe.returncode==0);h.check('busy preflight seven tables unchanged',a==b)
+                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Starmetor\.codex\visualizations\2026\11\10\01a1c2de-c7a6-7290-8ee3-510d0f746abe\ui-motion-2026-11-18\verification\motion_harness.py", line 149, in check
+    if not passed:raise AssertionError(name)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: busy preflight real pending then303

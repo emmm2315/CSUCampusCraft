@@ -12,7 +12,7 @@
         <h3><a th:href="@{/products/{id}(id=${item.id})}" th:text="${item.name}">校园文创商品</a></h3>
         <p class="product-card-summary muted" th:if="${!#strings.isEmpty(item.summary)}" th:text="${item.summary}">商品介绍</p>
         <div class="product-card-meta">
-            <p class="product-price ef-number" th:text="${'¥' + #numbers.formatDecimal(item.price,1,'NONE',2,'POINT')}">¥0.00</p>
+            <p class="product-price ef-number" th:text="${'¥' + #numbers.formatDecimal(item.price,1,'NONE',2,'POINT')}" data-ef-number>¥0.00</p>
             <span class="stock-badge ef-state" th:classappend="${item.stock == 0 ? 'stock-sold-out' : ''}"
                   th:text="${item.stock == 0 ? '售罄' : '库存 ' + item.stock}">库存</span>
         </div>

@@ -3,12 +3,12 @@
       th:replace="~{fragments/layout :: page('CSUCampusCraft 用户端', ~{::mainContent})}">
 <head><title>CSUCampusCraft 用户端</title></head>
 <body>
-<div th:fragment="mainContent" class="catalog-home" data-page-id="U01">
+<div th:fragment="mainContent" class="catalog-home" data-page-id="U01" data-ef-page="showcase">
     <header class="catalog-home-heading page-heading ef-page-head ef-hero">
         <div class="ef-hero-copy">
             <p class="eyebrow">中南大学校园文创</p>
             <p class="ef-eyebrow">CAMPUS COLLECTION</p>
-            <p class="ef-wordmark" aria-hidden="true">CAMPUS<br><span>CRAFT.</span></p>
+            <p class="ef-wordmark" aria-hidden="true"><span class="ef-wordmark-main">CAMPUS</span><br><span class="ef-wordmark-secondary">CRAFT.</span></p>
             <h1>CSUCampusCraft 用户端</h1>
             <p class="muted">围绕潇湘地标、院系学科、青春社团、热血赛场与毕业季企划原创文具与纪念周边。</p>
             <div class="button-row ef-actions">
@@ -27,7 +27,7 @@
     </header>
 
     <section class="graduation-banner ef-graduation" th:if="${graduationTheme != null}"
-             aria-labelledby="graduation-heading" data-graduation-section>
+             aria-labelledby="graduation-heading" data-graduation-section data-ef-reveal>
         <div>
             <p class="eyebrow">毕业专区 · COMMENCEMENT SPECIAL</p>
             <h2 id="graduation-heading" th:text="${graduationTheme.name + '专区'}">毕业纪念专区</h2>
@@ -52,7 +52,7 @@
             <a th:href="@{/products}">浏览全部商品</a>
         </div>
         <p class="empty-state ef-empty" th:if="${#lists.isEmpty(themes)}">暂无主题，可先浏览全部商品。</p>
-        <ul class="theme-list catalog-themes" th:unless="${#lists.isEmpty(themeNavigation)}">
+        <ul class="theme-list catalog-themes" th:unless="${#lists.isEmpty(themeNavigation)}" data-ef-stagger>
             <li th:each="navigation : ${themeNavigation}" th:attr="data-theme-code=${navigation.theme.code}">
                 <a class="theme-primary"
                    th:href="@{/products(categoryId=${navigation.theme.id},type='ALL',q='',sort='DEFAULT',page=1,size=6)}"
@@ -73,7 +73,7 @@
             <a th:href="@{/products(type='ALL',sort='NEWEST',page=1,size=6)}">查看全部新品</a>
         </div>
         <p class="empty-state ef-empty" th:if="${#lists.isEmpty(newProducts)}">暂无可售商品，稍后再来看看。</p>
-        <div class="catalog-grid" th:unless="${#lists.isEmpty(newProducts)}">
+        <div class="catalog-grid" th:unless="${#lists.isEmpty(newProducts)}" data-ef-stagger>
             <th:block th:each="item : ${newProducts}"><th:block th:replace="~{fragments/catalog :: productCard(${item})}"></th:block></th:block>
         </div>
     </section>
@@ -84,7 +84,7 @@
             <a th:href="@{/products(type='ALL',sort='DEFAULT',page=1,size=6)}">浏览全部商品</a>
         </div>
         <p class="empty-state ef-empty" th:if="${#lists.isEmpty(featuredProducts)}">暂无可售商品，可稍后再来看看。</p>
-        <div class="catalog-grid catalog-grid-featured" th:unless="${#lists.isEmpty(featuredProducts)}">
+        <div class="catalog-grid catalog-grid-featured" th:unless="${#lists.isEmpty(featuredProducts)}" data-ef-stagger>
             <th:block th:each="item : ${featuredProducts}"><th:block th:replace="~{fragments/catalog :: productCard(${item})}"></th:block></th:block>
         </div>
     </section>
