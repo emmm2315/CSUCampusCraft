@@ -1,0 +1,57 @@
+{"at": "2026-11-28T17:00:34.656+08:00", "case": "integration source base", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:34.690+08:00", "case": "tested migration and new seed hashes", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:37.611+08:00", "case": "private datadir initialization", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:38.717+08:00", "case": "private identity", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:42.052+08:00", "case": "new 02 SHOW TABLES and seed counts", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:42.053+08:00", "case": "01 and 02 schema equivalent incl constraints keys indexes", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:42.054+08:00", "case": "new schema checks enforced", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:45.511+08:00", "case": "d2_new GET /", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:45.518+08:00", "case": "d2_new GET /login", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:45.567+08:00", "case": "d2_new POST /login", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:45.574+08:00", "case": "d2_new GET /login", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:45.860+08:00", "case": "d2_new POST /login", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:45.895+08:00", "case": "d2_new GET /", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:45.919+08:00", "case": "d2_new GET /favorites", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:45.941+08:00", "case": "d2_new GET /account", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:45.960+08:00", "case": "d2_new GET /account/addresses", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:46.027+08:00", "case": "d2_new GET /reviews", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:47.511+08:00", "case": "old 7 table seed counts", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:47.943+08:00", "case": "backup completed", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:48.959+08:00", "case": "backup restore all row digests match", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:50.668+08:00", "case": "03 legacy seven data preserved", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:50.668+08:00", "case": "03 new three initially empty", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:50.668+08:00", "case": "03 old SHOW CREATE untouched", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:50.669+08:00", "case": "upgraded metadata identical to new02 and structure01", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:50.669+08:00", "case": "03 CHECK count 42", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.085+08:00", "case": "d2_upgrade GET /", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.090+08:00", "case": "d2_upgrade GET /login", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.138+08:00", "case": "d2_upgrade POST /login", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.144+08:00", "case": "d2_upgrade GET /login", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.427+08:00", "case": "d2_upgrade POST /login", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.471+08:00", "case": "d2_upgrade GET /", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.488+08:00", "case": "d2_upgrade GET /favorites", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.515+08:00", "case": "d2_upgrade GET /account", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.531+08:00", "case": "d2_upgrade GET /account/addresses", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.580+08:00", "case": "d2_upgrade GET /reviews", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.581+08:00", "case": "upgraded extension empty states", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.592+08:00", "case": "literal /admin/reviews follows existing unknown-route 404", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.624+08:00", "case": "d2_upgrade GET /products", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.652+08:00", "case": "d2_upgrade GET /products/1", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.677+08:00", "case": "d2_upgrade GET /cart", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.699+08:00", "case": "d2_upgrade GET /orders", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.735+08:00", "case": "d2_upgrade GET /orders", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.803+08:00", "case": "d2_upgrade GET /orders/DEMO-202611-AL-01", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.831+08:00", "case": "d2_upgrade GET /orders/DEMO-202611-AL-01", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.903+08:00", "case": "d2_upgrade POST /cart/items/1/remove", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.916+08:00", "case": "d2_upgrade POST /cart/items/2/remove", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.928+08:00", "case": "d2_upgrade POST /cart/items/3/remove", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.940+08:00", "case": "d2_upgrade POST /cart/items/4/remove", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.952+08:00", "case": "d2_upgrade POST /cart/items/5/remove", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:54.964+08:00", "case": "d2_upgrade POST /cart/items/6/remove", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:55.025+08:00", "case": "d2_upgrade POST /cart/items", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:55.044+08:00", "case": "d2_upgrade GET /checkout", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:55.044+08:00", "case": "upgraded cart fixture checkout amount", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:56.049+08:00", "case": "repeat fixture has existing data in all ten tables", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:56.094+08:00", "case": "second 03 exits zero", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:56.991+08:00", "case": "second 03 all ten rows and values preserved", "passed": true, "facts": {}}
+{"at": "2026-11-28T17:00:57.612+08:00", "case": "second 03 schema identical", "passed": true, "facts": {}}

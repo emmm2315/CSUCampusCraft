@@ -1,0 +1,8 @@
+{
+  "method": "mysqldump --single-transaction --quick --no-tablespaces --set-gtid-purged=OFF d2_upgrade",
+  "restoredInto": "d2_backup_check",
+  "dumpSHA256": "104dac4d8e9c5e9b2e6eed9061b160e7a23a7ba3f0529951d5a8a7b6eba5fe03",
+  "bytes": 52927,
+  "restoredEqualsSevenTablesBefore": true,
+  "rawBackupArchived": false
+}

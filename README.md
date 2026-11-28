@@ -38,9 +38,13 @@ MySQL 8.4（InnoDB）是项目数据库基线。首版范围与交付标准见[�
 
 ## 准备环境
 
-准备 JDK 21、MySQL 8.4 和 `mysql` 客户端。仓库根目录的 Maven Wrapper 固定 Maven 3.9.16，无需先安装 Maven 或把它加入 PATH。Wrapper 只解决 Maven，不包含 JDK，仍需将 `JAVA_HOME` 指向自己的 JDK 21；本机示例为 `C:/Users/Starmetor/.jdks/ms-21.0.12.1`，其他组员按自己的安装路径替换。代码继续按 Java 17 编译。两个工程都使用 Spring Boot 3.5.15、Spring MVC、Thymeleaf 和 MyBatis-Plus 3.5.7。两个 POM 显式加入 spring-security-crypto，由 Spring Boot 管理版本，供登录模块用 BCryptPasswordEncoder(10) 校验种子散列。可在 IntelliJ IDEA 中分别导入两个 `pom.xml`，或在命令行独立构建。在仓库根目录用 `.\mvnw.cmd -v`（PowerShell）或 `./mvnw -v`（bash）确认 Maven 3.9.16 与预期 JDK。
+准备 JDK 21、MySQL 8.4 和 `mysql` 客户端。已有库升级还需要同版本的 `mysqldump` 备份工具。仓库根目录的 Maven Wrapper 固定 Maven 3.9.16，无需先安装 Maven 或把它加入 PATH。Wrapper 只解决 Maven，不包含 JDK，仍需将 `JAVA_HOME` 指向自己的 JDK 21；本机示例为 `C:/Users/Starmetor/.jdks/ms-21.0.12.1`，其他组员按自己的安装路径替换。代码继续按 Java 17 编译。两个工程都使用 Spring Boot 3.5.15、Spring MVC、Thymeleaf 和 MyBatis-Plus 3.5.7。两个 POM 显式加入 spring-security-crypto，由 Spring Boot 管理版本，供登录模块用 BCryptPasswordEncoder(10) 校验种子散列。可在 IntelliJ IDEA 中分别导入两个 `pom.xml`，或在命令行独立构建。在仓库根目录用 `.\mvnw.cmd -v`（PowerShell）或 `./mvnw -v`（bash）确认 Maven 3.9.16 与预期 JDK。
 
 ## 初始化共享数据库
+
+用户端和管理端共用一个 MySQL 8.4 数据库。新库按路径 A 初始化，已有七表开发库按路径 B 升级。如果旧库尚未迁移，心愿单、地址簿和后台评价治理等页面查询扩展表时会报缺表错误。
+
+### 路径 A · 从空库导入演示数据
 
 启动本机 MySQL。在 PowerShell 用具备建库、建表和授权权限的账号连接。示例使用本机 `root`，客户端以提示方式读取密码。
 
@@ -62,7 +66,38 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON csucampuscraft.* TO 'csucampuscraft'@'12
 mysql --host=127.0.0.1 --port=3306 --user=root --password --default-character-set=utf8mb4 --batch --database=csucampuscraft --execute="SOURCE database/02-schema-with-demo.sql"
 ```
 
-仅验证表结构时将路径换为 `database/01-schema.sql`。两个脚本各自在预先创建的空库执行一次。导入出错时检查客户端错误，确认目标库状态，并在新的空库重试。建表语句分别提交，演示数据在一个事务内提交。应用正常启动关闭自动 SQL 初始化。
+导入成功时，脚本末尾按下表输出实际行数。只需要十张空表时，可在另一全新空库单独执行 `database/01-schema.sql`。MySQL 分别提交各条建表语句，演示数据在同一个事务中提交。新库初始化中途出错时，检查错误并在新的空库重试。
+
+| 表 | 演示行数 | 表 | 演示行数 |
+| --- | ---: | --- | ---: |
+| store_user | 4 | sales_order | 10 |
+| category | 15 | sales_order_item | 20 |
+| product | 60 | user_address | 4 |
+| product_image | 100 | product_favorite | 5 |
+| cart_item | 10 | product_review | 4 |
+
+### 路径 B · 保留已有七表开发数据
+
+1. 停止使用该库的两端应用，核对主机、端口和库名。使用具备备份权限的 MySQL 账号运行下面的命令。文件保存在个人文档目录，包含原库数据。等待备份成功，再执行下一步。
+
+```powershell
+$backupDir = [Environment]::GetFolderPath('MyDocuments')
+$backupFile = Join-Path $backupDir ('csucampuscraft-before-d2-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff') + '.sql')
+mysqldump --host=127.0.0.1 --port=3306 --user=root --password --single-transaction --no-tablespaces --set-gtid-purged=OFF --default-character-set=utf8mb4 --result-file="$backupFile" csucampuscraft
+if ($LASTEXITCODE -ne 0 -or (Get-Item -LiteralPath $backupFile).Length -eq 0) { throw '备份失败，请检查后再迁移' }
+```
+
+2. 在仓库根目录执行迁移。首次升级仅创建 `user_address`、`product_favorite`、`product_review`，三张表初始均为 0 行。旧订单、商品、账号与购物车保留原数据。已有库请使用 03，01 和 02 仅用于空库。
+
+```powershell
+mysql --host=127.0.0.1 --port=3306 --user=root --password --default-character-set=utf8mb4 --batch --database=csucampuscraft --execute="SOURCE database/03-migration-extension-tables.sql"
+if ($LASTEXITCODE -ne 0) { throw '数据库迁移失败，请检查客户端错误' }
+mysql --host=127.0.0.1 --port=3306 --user=root --password --database=csucampuscraft --execute="SHOW TABLES; SELECT COUNT(*) AS check_count FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE CONSTRAINT_SCHEMA = DATABASE() AND CONSTRAINT_TYPE = 'CHECK';"
+```
+
+3. 项目专用库应列出 10 张表、42 项 CHECK。03 使用 `IF NOT EXISTS`，再次运行会保留已有行；同名表若是手工创建的旧定义，请先按数据库设计核对 `SHOW CREATE TABLE`。确认两端 JDBC 指向这一库后，按下节命令重新启动两端。应用启动时不会自动执行迁移。[数据库设计](docs/数据库设计.md) · [两条路径的实测记录](docs/evidence/2026-11-28-db-migration/README.md)
+
+### 双端连接配置
 
 两端读取同一组环境变量。分别启动时，在两个终端或两个 IDEA 运行配置里使用同一套连接信息。
 
@@ -131,7 +166,7 @@ java -jar csucampuscraft-admin/target/csucampuscraft-admin-0.0.1-SNAPSHOT.jar
 | [项目立项与范围](docs/项目立项与范围.md) | 目标、范围和阶段验收口径。 |
 | [需求与业务规则](docs/需求与业务规则.md) | REQ、BR 和可测试的通过标准。 |
 | [页面清单与原型](docs/页面清单与原型.md) | 双端页面、空态和错误态、低保真线框与界面变量。 |
-| [数据库设计](docs/数据库设计.md) | ER 图、七表字典、约束、索引与写入边界。 |
+| [数据库设计](docs/数据库设计.md) | ER 图、十表字典、约束、索引、升级路径与写入边界。 |
 | [系统设计与路由](docs/系统设计与路由.md) | 分层、模块、SSR 路由与未来 REST 映射。 |
 | [开发计划与任务](docs/开发计划与任务.md) | 按 STEP01 至 STEP14 推进的工作顺序、前置条件、具体任务、交付与核对。 |
 | [测试与验收用例](docs/测试与验收用例.md) | INIT 实测、TST 计划、取证和交付门槛。 |

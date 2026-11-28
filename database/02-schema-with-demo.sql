@@ -659,7 +659,8 @@ COMMIT;
 DROP TEMPORARY TABLE _csucampuscraft_demo_orders, _csucampuscraft_demo_items,
     _csucampuscraft_demo_cart, _csucampuscraft_demo_assert;
 
--- 导入后核对：预期 4、15、60、100、10、10、20。
+-- 导入后核对十张表的种子行数（按下方查询顺序）。
+-- 原七表：4、15、60、100、10、10、20。扩展表：user_address=4、product_favorite=5、product_review=4。
 SELECT 'store_user' AS table_name, COUNT(*) AS row_count FROM store_user
 UNION ALL SELECT 'category', COUNT(*) FROM category
 UNION ALL SELECT 'product', COUNT(*) FROM product
