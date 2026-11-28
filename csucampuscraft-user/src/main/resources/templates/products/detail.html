@@ -22,7 +22,14 @@
             <figure class="catalog-cover" data-cover-image>
                 <th:block th:replace="~{fragments/images :: image(${product.coverImage},${product.name})}"></th:block>
             </figure>
-            <p class="field-help" th:if="${!#lists.isEmpty(images)}">提示：点击下方「商品相册」任一预览图可切换主图视角。</p>
+            <!-- 首屏相册缩略条：与下方商品相册同步切换主图 -->
+            <div class="ef-cover-strip ef-js-fill" hidden th:if="${#lists.size(images) > 1}" data-cover-strip aria-label="主图视角切换">
+                <div class="ef-cover-thumb" th:each="imgItem : ${images}"
+                     th:attr="data-thumb-sort=${imgItem.sortOrder}">
+                    <th:block th:replace="~{fragments/images :: image(${imgItem.imagePath},${imgItem.altText ?: product.name})}"></th:block>
+                </div>
+            </div>
+            <p class="field-help" th:if="${!#lists.isEmpty(images)}">提示：点击上方缩略图或下方「<a href="#gallery-heading">商品相册</a>」可切换主图视角。</p>
         </div>
         <div class="catalog-detail-info ef-detail-copy">
             <p class="eyebrow" th:text="${theme.name + ' / ' + category.name}">校园文创</p>

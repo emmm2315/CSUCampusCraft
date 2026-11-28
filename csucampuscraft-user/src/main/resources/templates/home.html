@@ -16,14 +16,40 @@
                 <a class="button button-secondary" th:href="@{/topics}">探索校园文化专题 →</a>
             </div>
         </div>
-        <form class="catalog-search ef-hero-search" method="get" th:action="@{/products}" role="search">
-            <label for="home-query">搜索校园文创</label>
-            <div class="catalog-search-controls">
-                <input id="home-query" type="search" name="q" placeholder="输入商品名称（如：方格本、礼盒）" aria-describedby="home-query-help">
-                <button type="submit">搜索</button>
+        <div class="ef-hero-aside">
+            <!-- 首屏精选文创速览，消除右侧空白并直达真实单品 -->
+            <div class="ef-hero-showcase" th:if="${!#lists.isEmpty(featuredProducts)}" aria-label="精选文创速览">
+                <div class="ef-hero-showcase-head">
+                    <span class="ef-eyebrow">CURATED SPECIMENS</span>
+                    <span class="ef-metadata small muted" th:if="${!#lists.isEmpty(themes)}"><strong th:text="${#lists.size(themes)}">5</strong> 大校园主题在售</span>
+                </div>
+                <div class="ef-hero-showcase-grid">
+                    <a class="ef-hero-mini-card" th:each="spot, iterStat : ${featuredProducts}" th:if="${iterStat.index < 3}"
+                       th:href="@{/products/{id}(id=${spot.id})}">
+                        <span class="ef-hero-mini-thumb">
+                            <th:block th:replace="~{fragments/images :: image(${spot.coverImage},${spot.name})}"></th:block>
+                        </span>
+                        <span class="ef-hero-mini-title" th:text="${spot.name}">精选单品</span>
+                        <strong class="ef-hero-mini-price ef-number" th:text="${'¥' + #numbers.formatDecimal(spot.price,1,'NONE',2,'POINT')}">¥0.00</strong>
+                    </a>
+                </div>
             </div>
-            <p id="home-query-help" class="field-help">支持名称字面匹配，最多 120 个字符</p>
-        </form>
+            <form class="catalog-search ef-hero-search" method="get" th:action="@{/products}" role="search">
+                <label for="home-query">搜索校园文创</label>
+                <div class="catalog-search-controls">
+                    <input id="home-query" type="search" name="q" placeholder="输入商品名称（如：方格本、礼盒）" aria-describedby="home-query-help">
+                    <button type="submit">搜索</button>
+                </div>
+                <p id="home-query-help" class="field-help">支持名称字面匹配，最多 120 个字符</p>
+                <div class="ef-hero-tags" aria-label="常用检索词">
+                    <span class="field-help">热搜：</span>
+                    <a class="ef-tag-link" th:href="@{/products(q='方格本')}">方格本</a>
+                    <a class="ef-tag-link" th:href="@{/products(q='徽章')}">徽章</a>
+                    <a class="ef-tag-link" th:href="@{/products(q='礼盒')}">毕业礼盒</a>
+                    <a class="ef-tag-link" th:href="@{/products(q='书签')}">书签</a>
+                </div>
+            </form>
+        </div>
     </header>
 
     <section class="graduation-banner ef-graduation" th:if="${graduationTheme != null}"

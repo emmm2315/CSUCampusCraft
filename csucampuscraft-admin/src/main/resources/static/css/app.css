@@ -1522,6 +1522,510 @@ table > tbody > tr > td:first-child:not([colspan])::after {
     margin-top: 4px;
 }
 
+/* === UI/UX 深度精修：浏览器原生表面、信息层级、响应式与双端操作效率 === */
+
+/* 1) 浏览器原生表面统一主题化（滚动条、光标、只读态与锚点留白） */
+html {
+    scroll-padding-top: 96px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ef-control-rule) var(--ef-paper);
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--ef-paper); }
+::-webkit-scrollbar-thumb { background: var(--ef-control-rule); border: 2px solid var(--ef-paper); }
+::-webkit-scrollbar-thumb:hover { background: var(--ef-ink); }
+input, textarea { caret-color: var(--ef-trace); }
+select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+    appearance: none;
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%23161616' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 13px center;
+    background-size: 12px 8px;
+}
+:root[data-theme="dark"] select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%23EDEDED' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E");
+}
+select::picker-icon {
+    display: none;
+}
+input[readonly], textarea[readonly] {
+    border-style: dashed;
+    color: var(--ef-ink-2);
+}
+
+/* 2) 顶栏主次导航分区与移动端紧凑化排布 */
+.site-header-inner {
+    min-height: 74px;
+    padding-block: 10px;
+}
+@media (min-width: 1101px) {
+    .site-nav > .app-label:first-of-type {
+        margin-inline-start: 10px;
+        padding-inline-start: 14px;
+        border-left: 1px solid #4A4A44;
+    }
+}
+.site-nav [data-current-user] {
+    color: #EDEDED;
+    font-weight: 650;
+}
+@media (max-width: 760px) {
+    .site-header-inner {
+        padding-block: 10px 12px;
+        gap: 10px;
+    }
+    .site-nav {
+        gap: 6px;
+    }
+    .site-nav > a {
+        flex: 0 1 auto;
+        padding: 8px 11px;
+        font-size: 13.5px;
+        background: #242421;
+        border: 1px solid #383833;
+    }
+    .site-nav > a[aria-current="page"] {
+        border-color: var(--ef-signal);
+    }
+    .site-nav [data-current-user] {
+        border-left: 0;
+        background: #242421;
+        padding: 6px 10px;
+    }
+}
+
+/* 3) 页面纵向节奏压缩与主行动按钮信号边标识 */
+.main-content {
+    padding-block: clamp(22px, 3vw, 38px) 64px;
+}
+.page-heading, .ef-page-head {
+    gap: 8px;
+    margin-bottom: 22px;
+}
+.ef-page-head {
+    padding-bottom: 18px;
+}
+.eyebrow, .ef-eyebrow {
+    line-height: 1.35;
+}
+:is(
+    .ef-hero .ef-actions > .button:first-child,
+    [data-add-cart] button[type="submit"],
+    [data-checkout-link],
+    [data-submit-order],
+    [data-open-payment],
+    [data-payment-result="SUCCESS"],
+    [data-confirm-receipt],
+    .ef-auth form button[type="submit"],
+    .ef-btn.go
+):not(:disabled):not([aria-disabled="true"]) {
+    box-shadow: inset 4px 0 0 var(--ef-signal);
+    padding-left: 22px;
+}
+:root[data-theme="dark"] :is(
+    .ef-hero .ef-actions > .button:first-child,
+    [data-add-cart] button[type="submit"],
+    [data-checkout-link],
+    [data-submit-order],
+    [data-open-payment],
+    [data-payment-result="SUCCESS"],
+    [data-confirm-receipt],
+    .ef-auth form button[type="submit"],
+    .ef-btn.go
+):not(:disabled):not([aria-disabled="true"]) {
+    box-shadow: inset 4px 0 0 var(--ef-signal), inset 5px 0 0 #161616;
+}
+
+/* 4) U01 首页首屏：消除右侧留白、精选实物速览条与完整搜索栏 */
+.catalog-home-heading.ef-hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(340px, .9fr);
+    align-items: center;
+    gap: clamp(24px, 3.8vw, 52px);
+    padding-bottom: 28px;
+}
+.ef-wordmark {
+    margin: 10px 0 16px;
+    font-size: clamp(48px, 6.2vw, 98px);
+    line-height: .88;
+}
+.ef-hero-aside {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+    width: 100%;
+}
+.ef-hero-showcase {
+    display: grid;
+    gap: 10px;
+    padding: 14px 16px;
+    background: var(--ef-panel);
+    border: 1px solid var(--ef-rule);
+    border-top: 4px solid var(--ef-ink);
+}
+.ef-hero-showcase-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.ef-hero-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+.ef-hero-mini-card {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 8px;
+    min-width: 0;
+    background: var(--ef-paper);
+    border: 1px solid var(--ef-rule);
+    text-decoration: none;
+    transition: border-color 160ms var(--ef-snap), background-color 160ms var(--ef-snap), transform 160ms var(--ef-snap);
+}
+.ef-hero-mini-card:hover, .ef-hero-mini-card:focus-visible {
+    border-color: var(--ef-ink);
+    background: var(--ef-panel);
+    text-decoration: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .ef-hero-mini-card:hover { transform: translateY(-2px); }
+}
+.ef-hero-mini-thumb .catalog-image {
+    background: var(--ef-panel);
+    border-color: var(--ef-rule);
+}
+.ef-hero-mini-title {
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.35;
+    color: var(--ef-ink);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+}
+.ef-hero-mini-price {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ef-ink);
+}
+.ef-hero-search {
+    padding: 18px 20px;
+}
+.ef-hero-search label {
+    margin-bottom: 6px;
+}
+.ef-hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding-top: 2px;
+}
+.ef-tag-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    color: var(--ef-ink);
+    background: var(--ef-paper);
+    border: 1px solid var(--ef-rule);
+    transition: background-color 150ms var(--ef-mech), color 150ms var(--ef-mech), border-color 150ms var(--ef-mech);
+}
+.ef-tag-link:hover {
+    background: var(--ef-signal);
+    color: var(--ef-on-signal);
+    border-color: var(--ef-ink);
+    text-decoration: none;
+}
+@media (max-width: 900px) {
+    .catalog-home-heading.ef-hero {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 480px) {
+    .ef-hero-showcase-grid {
+        gap: 8px;
+    }
+    .ef-hero-mini-card {
+        padding: 6px;
+    }
+}
+
+/* 5) 筛选面板基线严格顶对齐与首屏密度优化（U02, U07, A04, A06, A08, A11） */
+.catalog-filter-form {
+    align-items: start;
+    gap: 14px 16px;
+    margin-top: 14px;
+}
+.catalog-filter-panel,
+[data-page-id="U07"] .orders-filter-panel,
+.panel.ef-form-section {
+    padding: 18px 22px;
+}
+[data-page-id="U07"] .orders-filter-panel {
+    border-top: 4px solid var(--ef-ink);
+}
+.catalog-results-heading {
+    margin-block: 20px 0;
+    padding-block: 0 14px;
+}
+.catalog-list-page .product-card {
+    padding: 16px 20px;
+    grid-template-columns: 172px minmax(0, 1fr);
+    gap: 22px;
+}
+
+/* 6) U03 商品详情：首屏同步缩略条与选购决策框 */
+.ef-cover-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(76px, 96px));
+    gap: 10px;
+}
+.ef-cover-thumb {
+    padding: 5px;
+    background: var(--ef-panel);
+    border: 1px solid var(--ef-rule);
+    border-top: 3px solid var(--ef-rule);
+    cursor: pointer;
+    transition: border-color 150ms var(--ef-mech), background-color 150ms var(--ef-mech);
+}
+.ef-cover-thumb:hover, .ef-cover-thumb.is-selected {
+    border-color: var(--ef-ink);
+    border-top-color: var(--ef-signal);
+}
+[data-page-id="U03"] .catalog-purchase {
+    padding: 20px 22px;
+    background: var(--ef-panel);
+    border: 1px solid var(--ef-rule);
+    border-top: 4px solid var(--ef-ink);
+}
+[data-page-id="U03"] .catalog-purchase h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+[data-page-id="U03"] .purchase-controls {
+    align-items: flex-end;
+    gap: 12px;
+}
+[data-page-id="U03"] .purchase-controls .form-field {
+    width: 116px;
+    margin-bottom: 0;
+}
+[data-page-id="U03"] .purchase-controls > button {
+    margin-top: 0;
+    min-width: 168px;
+}
+[data-page-id="U03"] .purchase-controls:has(.field-error) {
+    align-items: flex-start;
+}
+[data-page-id="U03"] .purchase-controls:has(.field-error) > button {
+    margin-top: 30px;
+}
+[data-page-id="U03"] .catalog-purchase #purchase-help {
+    margin-top: 10px;
+}
+@media (max-width: 600px) {
+    [data-page-id="U03"] .purchase-controls {
+        align-items: stretch;
+    }
+    [data-page-id="U03"] .purchase-controls .form-field,
+    [data-page-id="U03"] .purchase-controls > button {
+        width: 100%;
+        margin-top: 0;
+    }
+}
+
+/* 7) U05 购物车：桌面双栏吸顶结算与紧凑行高 */
+[data-page-id="U05"] .cart-table td {
+    padding: 14px 14px;
+}
+[data-page-id="U05"] .cart-product p {
+    margin-top: 4px;
+}
+[data-page-id="U05"] .cart-remove-help {
+    margin-top: 6px;
+    font-size: 12px;
+}
+@media (min-width: 1080px) {
+    [data-page-id="U05"]:has(.cart-table-container) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 336px;
+        gap: 20px 24px;
+        align-items: start;
+    }
+    [data-page-id="U05"]:has(.cart-table-container) > :is(.cart-heading, .error-summary, .cart-failed-target, .alert) {
+        grid-column: 1 / -1;
+        margin-bottom: 0;
+    }
+    [data-page-id="U05"] .cart-table {
+        min-width: 0;
+    }
+    [data-page-id="U05"]:has(.cart-table-container) > .cart-summary {
+        position: sticky;
+        top: 24px;
+        margin-top: 0;
+        flex-direction: column;
+        gap: 18px;
+    }
+    [data-page-id="U05"]:has(.cart-table-container) .cart-checkout {
+        width: 100%;
+        max-width: none;
+    }
+    [data-page-id="U05"]:has(.cart-table-container) .cart-checkout > :is(.button, button) {
+        width: 100%;
+    }
+}
+
+/* 8) U04/A01 登录页职责清单与双栏平衡 */
+.ef-quick-accounts > span:first-child {
+    flex: 1 1 100%;
+    font-size: 13px;
+}
+.ef-auth-highlights {
+    list-style: none;
+    padding: 16px 0 0;
+    margin: 8px 0 0;
+    border-top: 1px solid var(--ef-rule);
+    display: grid;
+    gap: 10px;
+}
+.ef-auth-highlights li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--ef-ink);
+}
+.ef-auth-highlights li strong {
+    display: inline-block;
+    padding: 1px 6px;
+    background: var(--ef-ink);
+    color: var(--ef-panel);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+/* 9) A02 管理控制台：修复 Bento 栅格对齐与 3x2 运营预警矩阵 */
+@media (min-width: 901px) {
+    .admin-dashboard .ef-dashboard .ef-dashboard-stat:nth-child(1) {
+        grid-column: 1 / 5;
+        grid-row: 1 / 3;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 24px;
+    }
+    .admin-dashboard .ef-dashboard .ef-dashboard-stat:nth-child(1) :is(.dashboard-count-label, .dashboard-count-value) {
+        align-self: flex-start;
+    }
+    .admin-dashboard .ef-dashboard .ef-dashboard-stat:nth-child(2) {
+        grid-column: 5 / 9;
+        grid-row: 1;
+    }
+    .admin-dashboard .ef-dashboard .ef-dashboard-stat:nth-child(3) {
+        grid-column: 9 / 13;
+        grid-row: 1;
+    }
+    .admin-dashboard .ef-dashboard .ef-dashboard-stat:nth-child(4) {
+        grid-column: 5 / 9;
+        grid-row: 2;
+    }
+    .admin-dashboard .ef-dashboard .ef-dashboard-stat:nth-child(5) {
+        grid-column: 9 / 13;
+        grid-row: 2;
+    }
+    .ef-pulse-section .ef-account-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .dashboard-module-grid.ef-records {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+    .dashboard-module-grid.ef-records > a {
+        padding: 18px 20px;
+        background: var(--ef-panel);
+        border: 1px solid var(--ef-rule);
+        border-left: 4px solid var(--ef-ink);
+    }
+    .dashboard-module-grid.ef-records > a:hover {
+        border-color: var(--ef-ink);
+        border-left-color: var(--ef-signal);
+        background: var(--ef-chip);
+    }
+}
+
+/* 10) 表格密度、状态徽标语义区分与订单四步进度连接线 */
+th, td {
+    padding: 13px 16px;
+}
+td .ef-actions, .admin-row-actions.ef-actions {
+    margin-top: 0;
+}
+caption {
+    padding: 14px 16px;
+}
+table > tbody > tr > td:first-child:not([colspan])::after {
+    margin-top: 6px;
+}
+:is([data-order-status="PENDING_PAYMENT"], [data-order-status="PAID"]) :is(.order-status, .admin-order-status) {
+    border-left: 5px solid var(--ef-signal);
+    background: var(--ef-panel);
+}
+:is([data-order-status="COMPLETED"], [data-customer-status="ENABLED"]) :is(.order-status, .admin-order-status, .customer-status) {
+    background: var(--ef-ink);
+    color: var(--ef-panel);
+    border-color: var(--ef-ink);
+}
+:is([data-order-status="CANCELLED"], [data-customer-status="DISABLED"]) :is(.order-status, .admin-order-status, .customer-status) {
+    background: var(--ef-chip);
+    color: var(--ef-ink-2);
+    border-style: dashed;
+}
+@media (min-width: 901px) {
+    .ef-stepper {
+        gap: 16px;
+    }
+    .ef-step {
+        position: relative;
+    }
+    .ef-step:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: -17px;
+        width: 16px;
+        height: 2px;
+        background: var(--ef-rule);
+        pointer-events: none;
+    }
+    .ef-step.is-done:not(:last-child)::after {
+        background: var(--ef-ink);
+    }
+}
+[data-page-id="A03"] td > .ef-form {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--ef-rule);
+}
+[data-page-id="A03"] td > .ef-form .field-help {
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
 /* Endfield motion enhancement. Static markup stays visible without this script.
    Current-page sequence is authored once; no scroll-triggered reveal. */
 :root {

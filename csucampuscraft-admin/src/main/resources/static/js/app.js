@@ -176,36 +176,51 @@
 
         const coverImg = document.querySelector("[data-cover-image] img");
         const galleryItems = [...document.querySelectorAll("[data-product-gallery] .ef-gallery-item")];
+        const stripThumbs = [...document.querySelectorAll("[data-cover-strip] .ef-cover-thumb")];
         if (!(coverImg instanceof HTMLImageElement) || galleryItems.length === 0) return;
 
-        function selectFigure(selected) {
-            galleryItems.forEach((figure) => {
-                const isSelected = figure === selected;
+        // 同步更新下方相册与首屏缩略条的选中态
+        function selectByIndex(activeIndex) {
+            galleryItems.forEach((figure, idx) => {
+                const isSelected = idx === activeIndex;
                 figure.classList.toggle("is-selected", isSelected);
                 figure.setAttribute("aria-pressed", String(isSelected));
             });
+            stripThumbs.forEach((chip, idx) => {
+                const isSelected = idx === activeIndex;
+                chip.classList.toggle("is-selected", isSelected);
+                chip.setAttribute("aria-pressed", String(isSelected));
+            });
         }
 
-        galleryItems.forEach((figure, index) => {
-            const thumb = figure.querySelector("img");
-            if (!(thumb instanceof HTMLImageElement)) return;
-            figure.tabIndex = 0;
-            figure.setAttribute("role", "button");
-            figure.setAttribute("aria-label", thumb.alt ? "查看图片 " + (index + 1) + "：" + thumb.alt : "查看图片 " + (index + 1));
+        function bindThumbControl(node, thumb, index) {
+            node.tabIndex = 0;
+            node.setAttribute("role", "button");
+            node.setAttribute("aria-label", thumb.alt ? "查看图片 " + (index + 1) + "：" + thumb.alt : "查看图片 " + (index + 1));
             const activate = () => {
                 coverImg.src = thumb.currentSrc || thumb.src;
                 coverImg.alt = thumb.alt || coverImg.alt;
-                selectFigure(figure);
+                selectByIndex(index);
             };
-            figure.addEventListener("click", activate);
-            figure.addEventListener("keydown", (event) => {
+            node.addEventListener("click", activate);
+            node.addEventListener("keydown", (event) => {
                 if (event.key === "Enter" || event.key === " ") {
                     event.preventDefault();
                     activate();
                 }
             });
+        }
+
+        galleryItems.forEach((figure, index) => {
+            const thumb = figure.querySelector("img");
+            if (thumb instanceof HTMLImageElement) bindThumbControl(figure, thumb, index);
         });
-        selectFigure(galleryItems.find((figure) => figure.querySelector("img")?.src === coverImg.src));
+        stripThumbs.forEach((chip, index) => {
+            const thumb = chip.querySelector("img");
+            if (thumb instanceof HTMLImageElement) bindThumbControl(chip, thumb, index);
+        });
+        const initialIndex = galleryItems.findIndex((figure) => figure.querySelector("img")?.src === coverImg.src);
+        selectByIndex(initialIndex >= 0 ? initialIndex : 0);
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initVisualHelpers, { once: true });
     else initVisualHelpers();
