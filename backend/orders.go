@@ -16,11 +16,22 @@ func (s *Shipping) validate() {
 func lockBasket(r *request) json.RawMessage {
 	var ids []int64
 	r.scan(&ids, "SELECT p.id"+lines+" ORDER BY p.id FOR UPDATE OF p", r.uid)
-	require(len(ids) > 0 && r.count("SELECT count(*)"+lines+" AND (p.status<>'ON_SALE' OR p.stock<c.quantity)", r.uid) == 0, 409, "购物车为空或商品不可购买，请重新确认")
+	if len(ids) == 0 || r.count("SELECT count(*)"+lines+" AND (p.status<>'ON_SALE' OR p.stock<c.quantity)", r.uid) > 0 {
+		return nil
+	}
 	return r.list("SELECT c.id,c.product_id,c.quantity,c.version,p.price"+lines+" ORDER BY p.id", r.uid)
+}
+
+// Return a conflict after committing only the invalidation, before any order writes.
+func discard(r *request) failure {
+	r.exec("UPDATE web_session SET confirmation=NULL,confirmation_key=NULL,confirmed_until=NULL WHERE token=?", r.token)
+	return failure{409, "购物车或商品已变化，请重新确认"}
 }
 func confirm(r *request) any {
 	snap := lockBasket(r)
+	if snap == nil {
+		return discard(r)
+	}
 	key := random()
 	r.exec("UPDATE web_session SET confirmation=?::jsonb,confirmation_key=?,confirmed_until=now()+interval '10 minutes' WHERE token=?", string(snap), key, r.token)
 	return M{"key": key, "items": basket(r), "total": r.one("SELECT sum(p.price*c.quantity) amount"+lines, r.uid)}
@@ -33,7 +44,15 @@ func place(r *request) any {
 	r.bind(&in)
 	in.validate()
 	snap := lockBasket(r)
-	require(r.count("SELECT count(*) FROM web_session WHERE token=? AND confirmation_key=? AND confirmed_until>clock_timestamp() AND confirmation=?::jsonb", r.token, in.Key, string(snap)) == 1, 409, "确认已过期或商品已变化，请重新结算")
+	if snap == nil {
+		return discard(r)
+	}
+	if r.count("SELECT count(*) FROM web_session WHERE token=? AND confirmation_key=? AND confirmed_until>clock_timestamp() AND confirmation=?::jsonb", r.token, in.Key, string(snap)) != 1 {
+		if r.count("SELECT count(*) FROM web_session WHERE token=? AND confirmation_key=?", r.token, in.Key) == 1 {
+			return discard(r)
+		}
+		panic(failure{409, "请使用最新的结算确认"})
+	}
 	no := "CC" + random()[:24]
 	var id int64
 	r.scan(&id, "INSERT INTO sales_order(order_no,user_id,total_amount,receiver_name,receiver_phone,receiver_address) SELECT ?,?,sum(p.price*c.quantity),?,?,?"+lines+" RETURNING id", no, r.uid, in.Name, in.Phone, in.Address, r.uid)

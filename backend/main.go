@@ -135,6 +135,10 @@ func wrap(db *gorm.DB, role string, private bool, fn endpoint) gin.HandlerFunc {
 		if out == nil {
 			out = M{"ok": true}
 		}
+		if f, ok := out.(failure); ok {
+			c.JSON(f.status, M{"error": f.text})
+			return
+		}
 		c.JSON(200, out)
 	}
 }

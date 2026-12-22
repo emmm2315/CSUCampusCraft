@@ -106,11 +106,17 @@ func TestShop(t *testing.T) {
 	}
 	a.call(path+"/repeat", "{}", 200)
 	next := a.call("/checkout", "{}", 200)
+	check(db.Exec("UPDATE product SET stock=0 WHERE id=1").Error)
+	a.call("/checkout", "{}", 409)
+	check(db.Exec("UPDATE product SET stock=8 WHERE id=1").Error)
+	a.call("/orders", strings.Replace(data, c["key"].(string), next["key"].(string), 1), 409)
+	next = a.call("/checkout", "{}", 200)
 	check(db.Exec("UPDATE product SET price=price+1 WHERE id=1").Error)
 	a.call("/orders", strings.Replace(data, c["key"].(string), next["key"].(string), 1), 409)
 	check(db.Exec("DELETE FROM cart_item").Error)
 	check(db.Exec("UPDATE product SET stock=1 WHERE id=1").Error)
 	race(t, db, a, b)
+	testAdmin(t, db, a, b, admin)
 }
 func race(t *testing.T, db *gorm.DB, a, b *client) {
 	var wg sync.WaitGroup
