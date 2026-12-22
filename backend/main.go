@@ -195,6 +195,7 @@ func router(db *gorm.DB) *gin.Engine {
 		})
 	}
 	a.catalog()
+	a.cart()
 	return a.e
 }
 func openDB(dsn string) *gorm.DB {
