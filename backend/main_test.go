@@ -1,0 +1,145 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"golang.org/x/crypto/bcrypt"
+	"gorm.io/gorm"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"strings"
+	"sync"
+	"testing"
+)
+
+type client struct {
+	t      *testing.T
+	h      http.Handler
+	cookie *http.Cookie
+}
+
+func (c *client) call(path, data string, status int) M {
+	c.t.Helper()
+	method := "GET"
+	if data != "" {
+		method = "POST"
+	}
+	req := httptest.NewRequest(method, "/api/v1"+path, strings.NewReader(data))
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("X-Campus-Request", "1")
+	if c.cookie != nil {
+		req.AddCookie(c.cookie)
+	}
+	w := httptest.NewRecorder()
+	c.h.ServeHTTP(w, req)
+	if w.Code != status {
+		c.t.Fatalf("%s got %d want %d: %.160s", path, w.Code, status, w.Body.String())
+	}
+	if cookies := w.Result().Cookies(); len(cookies) > 0 {
+		c.cookie = cookies[0]
+	}
+	out := M{}
+	json.Unmarshal(w.Body.Bytes(), &out)
+	return out
+}
+func TestShop(t *testing.T) {
+	dsn := os.Getenv("TEST_DATABASE_URL")
+	if dsn == "" {
+		t.Skip("requires disposable PostgreSQL database")
+	}
+	db := openDB(dsn)
+	sqlDB, _ := db.DB()
+	defer sqlDB.Close()
+	schema := "test_" + random()[:12]
+	check(db.Exec("CREATE SCHEMA " + schema).Error)
+	defer db.Exec("DROP SCHEMA " + schema + " CASCADE")
+	sep := "?"
+	if strings.Contains(dsn, "?") {
+		sep = "&"
+	}
+	db = openDB(dsn + sep + "search_path=" + schema)
+	pool, _ := db.DB()
+	defer pool.Close()
+	for _, name := range []string{"schema.sql", "sessions.sql", "demo.sql"} {
+		b, e := os.ReadFile(name)
+		check(e)
+		_, e = pool.Exec(string(b))
+		check(e)
+	}
+	hash, _ := bcrypt.GenerateFromPassword([]byte("TestOnly-123"), bcrypt.MinCost)
+	check(db.Exec("UPDATE store_user SET password_hash=?", string(hash)).Error)
+	h := router(db)
+	loginAs := func(name, prefix string) *client {
+		c := &client{t, h, nil}
+		c.call(prefix+"/login", fmt.Sprintf(`{"username":"%s","password":"TestOnly-123"}`, name), 200)
+		return c
+	}
+	a := loginAs("alice", "")
+	b := loginAs("bob", "")
+	admin := loginAs("admin", "/admin")
+	a.call("/admin/orders", "", 401)
+	a.call("/products/1", "", 200)
+	a.call("/products?q=100%25", "", 200)
+	check(db.Exec("DELETE FROM cart_item").Error)
+	var box int
+	db.Raw("SELECT id FROM product WHERE sku='CSU-GRAD-BOX-01'").Scan(&box)
+	a.call("/cart", `{"productId":1,"quantity":2}`, 200)
+	a.call("/cart", fmt.Sprintf(`{"productId":%d,"quantity":1}`, box), 200)
+	c := a.call("/checkout", "{}", 200)
+	if c["total"].(M)["amount"] != 85.0 {
+		t.Fatal(c)
+	}
+	data := fmt.Sprintf(`{"key":"%s","name":"林","phone":"12345","address":"校园路","total":1}`, c["key"])
+	id := a.call("/orders", data, 200)["id"]
+	path := fmt.Sprintf("/orders/%.0f", id)
+	a.call("/orders", data, 409)
+	b.call(path, "", 404)
+	a.call(path+"/fail", "{}", 200)
+	a.call(path+"/pay", "{}", 200)
+	a.call(path+"/pay", "{}", 200)
+	a.call(path+"/cancel", "{}", 409)
+	admin.call("/admin"+path+"/ship", "{}", 200)
+	a.call(path+"/complete", "{}", 200)
+	if a.call(path, "", 200)["order"].(M)["total_amount"] != 85.0 {
+		t.Fatal("client price used")
+	}
+	a.call(path+"/repeat", "{}", 200)
+	next := a.call("/checkout", "{}", 200)
+	check(db.Exec("UPDATE product SET price=price+1 WHERE id=1").Error)
+	a.call("/orders", strings.Replace(data, c["key"].(string), next["key"].(string), 1), 409)
+	check(db.Exec("DELETE FROM cart_item").Error)
+	check(db.Exec("UPDATE product SET stock=1 WHERE id=1").Error)
+	race(t, db, a, b)
+}
+func race(t *testing.T, db *gorm.DB, a, b *client) {
+	var wg sync.WaitGroup
+	results := make(chan int, 2)
+	start := make(chan bool)
+	for _, c := range []*client{a, b} {
+		c.call("/cart", `{"productId":1,"quantity":1}`, 200)
+		key := c.call("/checkout", "{}", 200)["key"]
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			<-start
+			req := httptest.NewRequest("POST", "/api/v1/orders", strings.NewReader(fmt.Sprintf(`{"key":"%s","name":"A","phone":"12345","address":"B"}`, key)))
+			req.AddCookie(c.cookie)
+			req.Header.Set("X-Campus-Request", "1")
+			w := httptest.NewRecorder()
+			c.h.ServeHTTP(w, req)
+			results <- w.Code
+		}()
+	}
+	close(start)
+	wg.Wait()
+	codes := map[int]int{}
+	codes[<-results]++
+	codes[<-results]++
+	var stock, rows int
+	db.Raw("SELECT stock FROM product WHERE id=1").Scan(&stock)
+	db.Raw("SELECT count(*) FROM cart_item").Scan(&rows)
+	if codes[200] != 1 || codes[409] != 1 || stock != 0 || rows != 1 {
+		t.Fatal(codes, stock, rows)
+	}
+}
