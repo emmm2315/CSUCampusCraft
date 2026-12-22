@@ -3,6 +3,9 @@ import {ref,computed,watch,onMounted} from 'vue'
 import {useRoute,useRouter} from 'vue-router'
 import {api,auth,refresh,notice,run,busy} from './api'
 import Catalog from './Catalog.vue'
+import Admin from './Admin.vue'
+import Inventory from './Inventory.vue'
+import Account from './Account.vue'
 import Orders from './Orders.vue'
 import Cart from './Cart.vue'
 const route=useRoute(),router=useRouter()
@@ -50,6 +53,9 @@ onMounted(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&route
 <Catalog v-else-if="['/','/topics','/favorites'].includes(route.path)||route.path.startsWith('/products')" :key="route.fullPath"/>
 <Cart v-else-if="['/cart','/checkout'].includes(route.path)" :key="route.fullPath"/>
 <Orders v-else-if="/^\/(admin\/)?orders(\/\d+)?$/.test(route.path)" :key="route.fullPath"/>
+<Account v-else-if="route.path==='/account'" :key="route.fullPath"/>
+<Inventory v-else-if="route.path==='/admin/products'" :key="route.fullPath"/>
+<Admin v-else-if="admin" :key="route.fullPath"/>
 <p v-else>未找到页面</p>
 </template>
 </main><footer class="wrap">CSU CAMPUS CRAFT　 /　中南大学校园文创商城　·　教学模拟</footer>
