@@ -1,0 +1,22 @@
+name: csu-campus-craft
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: craft
+      POSTGRES_PASSWORD: ${CRAFT_DB_PASSWORD:?Set CRAFT_DB_PASSWORD}
+      POSTGRES_DB: craft
+    ports:
+      - "127.0.0.1:55438:5432"
+    volumes:
+      - campus-data:/var/lib/postgresql/data
+      - ./backend/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./backend/sessions.sql:/docker-entrypoint-initdb.d/02-sessions.sql:ro
+      - ./backend/demo.sql:/docker-entrypoint-initdb.d/03-demo.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "craft", "-d", "craft"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  campus-data:
