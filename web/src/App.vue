@@ -3,6 +3,8 @@ import {ref,computed,watch,onMounted} from 'vue'
 import {useRoute,useRouter} from 'vue-router'
 import {api,auth,refresh,notice,run,busy} from './api'
 import Catalog from './Catalog.vue'
+import Orders from './Orders.vue'
+import Cart from './Cart.vue'
 const route=useRoute(),router=useRouter()
 const admin=computed(()=>route.path==='/admin'||route.path.startsWith('/admin/'))
 const prefix=computed(()=>admin.value?'/admin':'')
@@ -46,6 +48,8 @@ onMounted(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&route
 <label>密码<input v-model="credentials.password" type="password" autocomplete="current-password" required></label>
 <button class="primary" :disabled="busy">登录 →</button></form>
 <Catalog v-else-if="['/','/topics','/favorites'].includes(route.path)||route.path.startsWith('/products')" :key="route.fullPath"/>
+<Cart v-else-if="['/cart','/checkout'].includes(route.path)" :key="route.fullPath"/>
+<Orders v-else-if="/^\/(admin\/)?orders(\/\d+)?$/.test(route.path)" :key="route.fullPath"/>
 <p v-else>未找到页面</p>
 </template>
 </main><footer class="wrap">CSU CAMPUS CRAFT　 /　中南大学校园文创商城　·　教学模拟</footer>
