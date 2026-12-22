@@ -1,5 +1,11 @@
 # CSUCampusCraft 校园文创商城
 
+本分支提供 **Go + Gin + GORM + PostgreSQL** 后端和 **Vue 3 + TypeScript + Vite** 前端。运行 `./start-separated.ps1` 启动本地演示，访问[商城](http://127.0.0.1:4189/)和[管理端](http://127.0.0.1:4189/admin)。运行 `./start-separated.ps1 -Stop` 停止，保留数据。
+
+[分离版使用说明](docs/前后端分离.md)包含环境、接口、存量迁移、测试及覆盖范围。以下记录属于原 Java 教学版。
+
+## 原 Java 教学版
+
 CSUCampusCraft 是《软件开发架构平台》实验一的双端商城项目，以中南大学地标和院系为商品设计题材。当前版本提供两个独立的 Spring Boot 工程，通过 MyBatis-Plus 读取同一个 MySQL 数据库，并用 Thymeleaf 渲染校园主题。
 
 | 工程目录 | Maven 项目 | 本机首页 | 会话 Cookie |
