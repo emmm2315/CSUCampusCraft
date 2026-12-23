@@ -48,11 +48,11 @@ const router = createRouter({
       component: () => import("./Inventory.vue"),
       meta: { private: true },
     },
-    {
-      path: "/login",
-      alias: ["/admin/login", "/register"],
+    // Distinct route records let visitors switch forms without a page reload.
+    ...["/login", "/admin/login", "/register"].map((path) => ({
+      path,
       component: () => import("./Access.vue"),
-    },
+    })),
     { path: "/:pathMatch(.*)*", component: { render: () => "未找到页面" } },
   ],
   scrollBehavior: (_to, _from, pos) => pos || { top: 0 },

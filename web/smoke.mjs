@@ -62,7 +62,18 @@ try {
     ),
     "0px",
   );
-  await visit("/register", "input[autocomplete=username]");
+  await visit("/login", "input[autocomplete=username]");
+  for (const [label, path, title] of [
+    ["管理端登录", "/admin/login", "管理端登录"],
+    ["用户登录", "/login", "欢迎回来"],
+    ["免费注册", "/register", "创建账号"],
+    ["立即登录", "/login", "欢迎回来"],
+    ["免费注册", "/register", "创建账号"],
+  ]) {
+    await page.getByRole("link", { name: new RegExp(label) }).click();
+    await page.waitForURL(base + path);
+    await page.getByRole("heading", { name: title, exact: true }).waitFor();
+  }
   const registered = "craft_" + Date.now();
   await page.getByLabel("用户名", { exact: true }).fill(registered);
   await page.getByLabel("密码", { exact: true }).fill(password);
