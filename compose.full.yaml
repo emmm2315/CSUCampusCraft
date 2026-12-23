@@ -1,0 +1,19 @@
+services:
+  postgres:
+    ports: !reset []
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: "postgres://craft:${CRAFT_DB_PASSWORD:?Set CRAFT_DB_PASSWORD}@postgres:5432/craft?sslmode=disable"
+      LISTEN_ADDR: ":8090"
+    depends_on:
+      postgres:
+        condition: service_healthy
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    ports:
+      - "127.0.0.1:${CRAFT_WEB_PORT:-4190}:80"
+    depends_on:
+      - api

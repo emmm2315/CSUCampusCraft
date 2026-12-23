@@ -26,23 +26,24 @@
             <a th:if="${authenticated}" th:href="@{/orders}" data-admin-orders-link>订单管理</a>
             <a th:if="${authenticated}" th:href="@{/customers}" data-admin-customers-link>顾客管理</a>
             <a th:if="${authenticated}" th:href="@{/reviews}" data-admin-reviews-link>评价治理</a>
-            <span class="app-label" th:text="${appId == 'admin' ? '管理端' : '用户端'}">用户端</span>
+            <span class="app-label ef-nav-aux" th:text="${appId == 'admin' ? '管理端' : '用户端'}">用户端</span>
             <span class="nav-placeholder" th:if="${appId == 'user'}"
                   th:attr="aria-label=${'购物车，' + (cartQuantity ?: 0) + ' 件'}">
                 购物车 <span id="cart-quantity" class="quantity-badge"
                            th:attr="data-cart-quantity=${cartQuantity ?: 0}" th:text="${cartQuantity ?: 0}">0</span>
             </span>
 
-            <a th:unless="${authenticated}" th:href="@{/login}">登录</a>
-            <span th:if="${authenticated}" class="app-label" data-current-user
+            <a th:unless="${authenticated}" class="ef-nav-auth" th:href="@{/login}">登录</a>
+            <span th:if="${authenticated}" class="app-label ef-nav-aux" data-current-user
                   th:text="${currentUser.displayName}">当前账号</span>
-            <form th:if="${authenticated}" method="post" th:action="@{/logout}" data-submit-state>
+            <form class="ef-nav-aux" th:if="${authenticated}" method="post" th:action="@{/logout}" data-submit-state>
                 <th:block th:replace="~{fragments/fields :: csrf}"></th:block>
                 <button type="submit" class="button-secondary">退出</button>
             </form>
-            <button class="button-secondary ef-theme-toggle" type="button" hidden aria-pressed="false" aria-label="切换为深色外观"><span class="ef-theme-label">深色外观</span></button>
+            <button class="button-secondary ef-theme-toggle ef-nav-aux" type="button" hidden aria-pressed="false" aria-label="切换为深色外观"><span class="ef-theme-label">深色外观</span></button>
         </nav>
     </div>
+    <div class="ef-scroll-bar" aria-hidden="true"><i></i></div>
 </header>
 <div class="container global-alerts" aria-label="全局提示区">
     <th:block th:replace="~{fragments/alerts :: global}"></th:block>

@@ -17,6 +17,14 @@
 
     <th:block th:replace="~{fragments/alerts :: summary(${errorAnchors})}"></th:block>
 
+    <div class="panel ef-mobile-summary-bar" aria-label="结算金额与收货快捷跳转">
+        <div class="ef-mobile-summary-copy">
+            <span class="field-help" th:text="${'整车合计（' + checkout.itemCount + ' 种 · ' + checkout.quantity + ' 件）'}">整车合计</span>
+            <strong class="ef-number" th:text="${'¥' + #numbers.formatDecimal(checkout.total,1,'NONE',2,'POINT')}">¥0.00</strong>
+        </div>
+        <a class="button ef-jump-btn" href="#checkout-shipping-title">填写收货信息 ↓</a>
+    </div>
+
     <div class="checkout-grid">
         <section class="checkout-overview" aria-labelledby="checkout-items-title" data-ef-reveal>
             <div class="checkout-section-heading">

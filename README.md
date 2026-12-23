@@ -1,5 +1,13 @@
 # CSUCampusCraft 校园文创商城
 
+本分支提供 **Go + Gin + GORM + PostgreSQL** 后端和 **Vue 3 + TypeScript + Vite** 前端。运行 `./start-separated.ps1` 启动本地演示，访问[商城](http://127.0.0.1:4189/)和[管理端](http://127.0.0.1:4189/admin)。运行 `./start-separated.ps1 -Stop` 停止，保留数据。
+
+[分离版使用说明](docs/前后端分离.md)包含环境、接口、存量迁移、测试及覆盖范围。第二阶段已提供 Pinia 会话管理、服务端分页、[OpenAPI 文档](http://127.0.0.1:4189/api/openapi.json)、增量迁移及[全容器运行方式](docs/前后端分离.md#全容器运行)。以下记录属于原 Java 教学版。
+
+[持续集成指南](docs/持续集成.md) 结合本项目的 GitHub Actions 配置，说明推送后如何执行并行构建、数据库测试和浏览器验证。
+
+## 原 Java 教学版
+
 CSUCampusCraft 是《软件开发架构平台》实验一的双端商城项目，以中南大学地标和院系为商品设计题材。当前版本提供两个独立的 Spring Boot 工程，通过 MyBatis-Plus 读取同一个 MySQL 数据库，并用 Thymeleaf 渲染校园主题。
 
 | 工程目录 | Maven 项目 | 本机首页 | 会话 Cookie |
@@ -152,6 +160,14 @@ java -jar csucampuscraft-user/target/csucampuscraft-user-0.0.1-SNAPSHOT.jar
 
 ```powershell
 java -jar csucampuscraft-admin/target/csucampuscraft-admin-0.0.1-SNAPSHOT.jar
+```
+
+日常演示或答辩联调时，也可直接在仓库根目录使用一键辅助脚本完成按需打包、安全口令输入、双端并行拉起与停止（不改变数据库任何内容）：
+
+```powershell
+.\start-demo.ps1 -OpenBrowser
+# 演示结束后一键停止双端进程：
+.\start-demo.ps1 -Stop
 ```
 
 打开上表两个首页。当前用户端为 U01 公开目录首页，提供主题、新品、精选和毕业专区；管理端未登录先进入登录页，用本端管理员教学账号登录后进入 A02 真实控制台。M0 双端主题初始化页的历史行为见原始实测证据。仅结构库没有种子账号：用户端公开页展示空态，管理端可打开登录页但没有可用教学账号；日常身份联调应使用演示库。用户端还可打开公开专题 `/topics` 和当前账号的心愿单、个人中心及地址簿。管理端评价治理入口为 8081 上的 `/reviews`。同一浏览器可同时登录两端，分别使用各自的会话。建议用独立演示库走[答辩脚本](docs/答辩演示脚本.md)中的 85 元交易链路。

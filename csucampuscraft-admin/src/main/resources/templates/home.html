@@ -4,7 +4,24 @@
 <body>
 <div th:fragment="mainContent" data-page-id="A02" class="admin-dashboard ef-admin-page"
      th:attr="data-on-sale-count=${dashboardSummary.onSaleProductCount},data-draft-count=${dashboardSummary.draftProductCount},data-paid-order-count=${dashboardSummary.paidOrderCount},data-enabled-customer-count=${dashboardSummary.enabledCustomerCount},data-disabled-customer-count=${dashboardSummary.disabledCustomerCount}" data-ef-page="console">
-    <header class="page-heading ef-page-head"><p class="eyebrow">CSUCampusCraft 管理端</p><p class="ef-eyebrow" aria-hidden="true">MANAGEMENT CONSOLE</p><h1 class="ef-page-title">管理控制台</h1><p class="muted">当前管理员：<span th:text="${currentUser.displayName}">管理员</span>。查看当前业务数量与库存履约预警，进入相应列表继续处理。</p></header>
+    <header class="page-heading ef-page-head"><p class="eyebrow">CSUCampusCraft 管理端</p><p class="ef-eyebrow" aria-hidden="true">MANAGEMENT CONSOLE</p><h1 class="ef-page-title">管理控制台</h1><p class="muted">当前管理员：<span th:text="${currentUser.displayName}">管理员</span>。优先处理待发货与待回复事项，核对库存预警与当前计数。</p></header>
+    <section class="ef-priority-strip" aria-label="优先待办直达">
+        <a class="panel ef-priority-card" th:classappend="${dashboardSummary.paidOrderCount > 0 ? 'is-attention' : ''}" th:href="@{/orders(status='PAID')}">
+            <span class="ef-priority-meta"><span class="ef-eyebrow" aria-hidden="true">PRIORITY 01</span><strong>待发货订单</strong></span>
+            <strong class="ef-priority-value ef-number" th:text="${dashboardSummary.paidOrderCount}">0</strong>
+            <span class="small">核对快照并模拟发货 →</span>
+        </a>
+        <a class="panel ef-priority-card" th:if="${operationalStats != null}" th:classappend="${operationalStats.pendingReplyReviewCount > 0 ? 'is-attention' : ''}" th:href="@{/reviews(status='VISIBLE',unreplied='true')}">
+            <span class="ef-priority-meta"><span class="ef-eyebrow" aria-hidden="true">PRIORITY 02</span><strong>待回复顾客评价</strong></span>
+            <strong class="ef-priority-value ef-number" th:text="${operationalStats.pendingReplyReviewCount}">0</strong>
+            <span class="small">进入评价治理撰写回复 →</span>
+        </a>
+        <a class="panel ef-priority-card" th:if="${operationalStats != null}" th:classappend="${(operationalStats.lowStockOnSaleCount + operationalStats.soldOutOnSaleCount) > 0 ? 'is-attention' : ''}" th:href="@{/products(status='ON_SALE',stockAlert=${operationalStats.soldOutOnSaleCount > 0 ? 'SOLD_OUT' : 'LOW'})}">
+            <span class="ef-priority-meta"><span class="ef-eyebrow" aria-hidden="true">PRIORITY 03</span><strong>库存补货关注</strong></span>
+            <strong class="ef-priority-value ef-number" th:text="${operationalStats.lowStockOnSaleCount + operationalStats.soldOutOnSaleCount}">0</strong>
+            <span class="small" th:text="${'紧张 ' + operationalStats.lowStockOnSaleCount + ' · 售罄 ' + operationalStats.soldOutOnSaleCount + ' →'}">查看库存预警 →</span>
+        </a>
+    </section>
     <section aria-labelledby="dashboard-counts-title"><div class="dashboard-section-heading ef-section-head"><h2 id="dashboard-counts-title" class="ef-section-head">当前数量</h2><a th:href="@{/}" data-dashboard-refresh>刷新统计</a></div>
         <div class="dashboard-count-grid ef-dashboard" data-dashboard-counts data-ef-stagger>
             <a class="panel dashboard-count-card ef-dashboard-stat ef-dashboard-primary" th:href="@{/products(status='ON_SALE')}" data-dashboard-card="on-sale-products"><span class="dashboard-count-label">上架商品</span><strong class="dashboard-count-value ef-number" data-dashboard-count th:text="${dashboardSummary.onSaleProductCount}" data-ef-number>—</strong><span class="field-help">包含售罄商品</span><span class="dashboard-card-action">查看上架商品 →</span></a>
@@ -21,17 +38,22 @@
             <div><p class="ef-eyebrow">OPERATIONAL PULSE</p><h2 id="dashboard-pulse-title">运营预警与互动追踪</h2></div>
         </div>
         <div class="ef-account-stats" data-ef-stagger>
-            <a class="panel ef-stat-tile" th:href="@{/products(status='ON_SALE',stockAlert='LOW')}">
+            <a class="panel ef-stat-tile" th:classappend="${operationalStats.pendingReplyReviewCount > 0 ? 'is-attention' : ''}" th:href="@{/reviews(status='VISIBLE',unreplied='true')}">
+                <span class="field-help">待回复顾客评价</span>
+                <strong class="ef-number" th:text="${operationalStats.pendingReplyReviewCount}">0</strong>
+                <span class="small">进入评价治理 →</span>
+            </a>
+            <a class="panel ef-stat-tile" th:classappend="${operationalStats.lowStockOnSaleCount > 0 ? 'is-attention' : ''}" th:href="@{/products(status='ON_SALE',stockAlert='LOW')}">
                 <span class="field-help">库存紧张（1–5 件）</span>
                 <strong class="ef-number" th:text="${operationalStats.lowStockOnSaleCount}">0</strong>
                 <span class="small">筛选并补货 →</span>
             </a>
-            <a class="panel ef-stat-tile" th:href="@{/products(status='ON_SALE',stockAlert='SOLD_OUT')}">
+            <a class="panel ef-stat-tile" th:classappend="${operationalStats.soldOutOnSaleCount > 0 ? 'is-attention' : ''}" th:href="@{/products(status='ON_SALE',stockAlert='SOLD_OUT')}">
                 <span class="field-help">上架售罄（0 件）</span>
                 <strong class="ef-number" th:text="${operationalStats.soldOutOnSaleCount}">0</strong>
                 <span class="small">查看缺货商品 →</span>
             </a>
-            <a class="panel ef-stat-tile" th:href="@{/orders(status='SHIPPED')}">
+            <a class="panel ef-stat-tile" th:classappend="${operationalStats.shippedOrderCount > 0 ? 'is-attention' : ''}" th:href="@{/orders(status='SHIPPED')}">
                 <span class="field-help">已发货待确认</span>
                 <strong class="ef-number" th:text="${operationalStats.shippedOrderCount}">0</strong>
                 <span class="small">追踪在途订单 →</span>
@@ -45,11 +67,6 @@
                 <span class="field-help">公开展示评价</span>
                 <strong class="ef-number" th:text="${operationalStats.visibleReviewCount}">0</strong>
                 <span class="small">查看公开评价 →</span>
-            </a>
-            <a class="panel ef-stat-tile" th:href="@{/reviews(status='VISIBLE',unreplied='true')}">
-                <span class="field-help">待回复顾客评价</span>
-                <strong class="ef-number" th:text="${operationalStats.pendingReplyReviewCount}">0</strong>
-                <span class="small">进入评价治理 →</span>
             </a>
         </div>
     </section>
