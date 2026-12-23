@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ShippingFields from "./components/ShippingFields.vue";
 import ConfirmAction from "./components/ConfirmAction.vue";
 import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
@@ -122,19 +123,12 @@ function address(action = "") {
       <form class="panel" @submit.prevent="address()">
         <h3>新增地址</h3>
         <label>标签<input v-model="form.label" maxlength="20" /></label>
-        <label
-          >收货人<input v-model="form.name" required maxlength="50" /></label
-        ><label
-          >电话<input
-            v-model="form.phone"
-            required
-            type="tel"
-            minlength="5"
-            maxlength="30"
-        /></label>
-        <label
-          >详细地址<input v-model="form.address" maxlength="255" required
-        /></label>
+        <ShippingFields
+          address-book
+          v-model:name="form.name"
+          v-model:phone="form.phone"
+          v-model:address="form.address"
+        />
         <label class="row"
           ><input type="checkbox" v-model="form.default" />设为默认</label
         ><button class="primary">添加地址</button>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ShippingFields from "./components/ShippingFields.vue";
 import { ref, computed, onMounted } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import { api, money, fallback, type Line, type Address } from "./api";
@@ -114,22 +115,11 @@ function submit() {
           </button>
         </div>
         <div class="row">
-          <label
-            >收货人<input
-              v-model="shipping.name"
-              required
-              maxlength="50" /></label
-          ><label
-            >电话<input
-              v-model="shipping.phone"
-              required
-              maxlength="30" /></label
-          ><label class="grow"
-            >收货地址<input
-              v-model="shipping.address"
-              required
-              maxlength="255" /></label
-          ><button class="primary" :disabled="busy || !key">提交订单</button>
+          <ShippingFields
+            v-model:name="shipping.name"
+            v-model:phone="shipping.phone"
+            v-model:address="shipping.address"
+          /><button class="primary" :disabled="busy || !key">提交订单</button>
         </div>
       </form>
     </section>
