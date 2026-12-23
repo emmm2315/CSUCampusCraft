@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const assetBase = import.meta.env.BASE_URL;
 import Pager from "./components/Pager.vue";
 import { ref, computed, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -105,7 +106,7 @@ function favorite(productId: number, save: boolean) {
         tabindex="0"
         @keydown.left="step(-1)"
         @keydown.right="step(1)"
-        :src="'/' + gallery[slide]"
+        :src="assetBase + gallery[slide]"
         @error="fallback"
         :alt="detail.product.name"
       />
@@ -174,7 +175,9 @@ function favorite(productId: number, save: boolean) {
       <RouterLink
         class="art"
         :to="graduation ? '/products?theme=' + graduation.id : '/products'"
-        ><img src="/images/themes/graduation-box.svg" alt="毕业纪念礼盒"
+        ><img
+          :src="assetBase + 'images/themes/graduation-box.svg'"
+          alt="毕业纪念礼盒"
       /></RouterLink>
     </section>
     <h1 v-else>
@@ -196,7 +199,7 @@ function favorite(productId: number, save: boolean) {
             v-for="p in items.filter((p) => p.theme_id === t.id).slice(0, 3)"
             :to="'/products/' + p.id"
             ><img
-              :src="'/' + p.cover_image"
+              :src="assetBase + p.cover_image"
               @error="fallback"
               :alt="p.name"
             /><b>{{ p.name }}</b></RouterLink
@@ -258,7 +261,7 @@ function favorite(productId: number, save: boolean) {
             <RouterLink
               :to="p.status === 'ON_SALE' ? '/products/' + p.id : '/favorites'"
               ><img
-                :src="'/' + p.cover_image"
+                :src="assetBase + p.cover_image"
                 @error="fallback"
                 :alt="p.name"
               /><small>{{ p.theme }} / {{ p.category }}</small>

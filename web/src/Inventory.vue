@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const assetBase = import.meta.env.BASE_URL;
 import Pager from "./components/Pager.vue";
 import { ref, onMounted } from "vue";
 import { useRoute } from "vue-router";
@@ -188,7 +189,7 @@ function editImage(g: Gallery) {
       <div v-for="g in images" class="line row">
         <img
           class="thumb"
-          :src="'/' + g.image_path"
+          :src="assetBase + g.image_path"
           @error="fallback"
           :alt="g.alt_text"
         /><span class="grow">{{ g.sort_order }} · {{ g.image_path }}</span
@@ -243,7 +244,7 @@ function editImage(g: Gallery) {
     <div class="line row" v-for="p in items" :key="p.id">
       <img
         class="thumb"
-        :src="'/' + p.cover_image"
+        :src="assetBase + p.cover_image"
         @error="fallback"
         :alt="p.name"
       />

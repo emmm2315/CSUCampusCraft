@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const assetBase = import.meta.env.BASE_URL;
 import ShippingFields from "./components/ShippingFields.vue";
 import { ref, computed, onMounted } from "vue";
 import { useRouter, useRoute } from "vue-router";
@@ -69,7 +70,7 @@ function submit() {
       <article v-for="l in items" :key="l.id" class="line row">
         <img
           class="thumb"
-          :src="'/' + l.cover_image"
+          :src="assetBase + l.cover_image"
           :alt="l.name"
           @error="fallback"
         />

@@ -108,11 +108,11 @@ export const labels: Record<string, string> = {
 export function fallback(e: Event) {
   const el = e.target as HTMLImageElement;
   if (!el.src.endsWith("/catalog-placeholder.svg"))
-    el.src = "/images/catalog-placeholder.svg";
+    el.src = import.meta.env.BASE_URL + "images/catalog-placeholder.svg";
 }
 export async function api<T>(path: string, data?: unknown): Promise<T> {
   const resp = await fetch(
-    "/api/v1" + path,
+    import.meta.env.BASE_URL + "api/v1" + path,
     data === undefined
       ? {}
       : {

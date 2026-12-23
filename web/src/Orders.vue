@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const assetBase = import.meta.env.BASE_URL;
 import ConfirmAction from "./components/ConfirmAction.vue";
 import Pager from "./components/Pager.vue";
 import { onMounted, ref } from "vue";
@@ -142,7 +143,7 @@ function review(id: number) {
       <div class="row">
         <img
           class="thumb"
-          :src="'/' + i.cover_image_snapshot"
+          :src="assetBase + i.cover_image_snapshot"
           @error="fallback"
           :alt="i.product_name_snapshot"
         /><b class="grow">{{ i.product_name_snapshot }}</b

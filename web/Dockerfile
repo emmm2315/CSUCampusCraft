@@ -6,6 +6,7 @@ COPY web/src ./src
 COPY web/index.html web/tsconfig.json web/vite.config.ts ./
 COPY assets /src/assets
 COPY csucampuscraft-user/src/main/resources/static/css/fonts /src/csucampuscraft-user/src/main/resources/static/css/fonts
+ARG CRAFT_BASE=/
 RUN npm run build
 
 FROM nginx:alpine
