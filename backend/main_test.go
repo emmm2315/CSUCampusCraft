@@ -129,6 +129,7 @@ func TestShop(t *testing.T) {
 		t.Fatal(c)
 	}
 	data := fmt.Sprintf(`{"key":"%s","name":"林","phone":"12345","address":"校园路","total":1}`, c["key"])
+	verifyRollback(t, db, a, data)
 	id := a.call("/orders", data, 200)["id"]
 	path := fmt.Sprintf("/orders/%.0f", id)
 	a.call("/orders", data, 409)
