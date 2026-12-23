@@ -3,8 +3,6 @@ import { computed, ref, onMounted } from "vue";
 import { useRoute } from "vue-router";
 import {
   api,
-  run,
-  notice,
   money,
   fallback,
   labels,
@@ -13,6 +11,8 @@ import {
   type Category,
   type Gallery,
 } from "./api";
+import { useSession } from "./store";
+const { run, notice } = useSession();
 const route = useRoute(),
   items = ref<Product[]>([]),
   categories = ref<Category[]>([]),

@@ -1,15 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, onMounted } from "vue";
 import { useRoute } from "vue-router";
-import {
-  api,
-  notice,
-  run,
-  labels,
-  type User,
-  type Review,
-  type Category,
-} from "./api";
+import { api, labels, type User, type Review, type Category } from "./api";
+import { useSession } from "./store";
+const { notice, run } = useSession();
 const route = useRoute(),
   path = route.path;
 const dashboard = ref<Record<string, number>>({}),

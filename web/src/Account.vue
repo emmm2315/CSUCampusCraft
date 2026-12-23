@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
-import { api, auth, notice, refresh, run, type Address } from "./api";
+import { api, type Address } from "./api";
+import { useSession } from "./store";
+const { auth, notice, refresh, run } = useSession();
 const router = useRouter(),
   user = auth.value.user!;
 const profile = ref({

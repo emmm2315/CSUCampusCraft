@@ -3,17 +3,14 @@ import { ref, computed, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import {
   api,
-  auth,
-  refresh,
-  run,
   money,
-  notice,
   fallback,
-  busy,
   type Product,
   type Category,
   type Detail,
 } from "./api";
+import { useSession } from "./store";
+const { auth, refresh, run, notice, busy } = useSession();
 const route = useRoute(),
   router = useRouter();
 const home = route.path === "/",

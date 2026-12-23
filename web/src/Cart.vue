@@ -1,17 +1,9 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from "vue";
 import { useRouter, useRoute } from "vue-router";
-import {
-  api,
-  refresh,
-  run,
-  notice,
-  busy,
-  money,
-  fallback,
-  type Line,
-  type Address,
-} from "./api";
+import { api, money, fallback, type Line, type Address } from "./api";
+import { useSession } from "./store";
+const { refresh, run, notice, busy } = useSession();
 const router = useRouter(),
   checkout = useRoute().path === "/checkout";
 const items = ref<Line[]>([]),

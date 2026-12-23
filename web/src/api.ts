@@ -1,4 +1,3 @@
-import { ref } from "vue";
 export interface Product {
   id: number;
   sku: string;
@@ -92,12 +91,6 @@ export interface OrderItem {
   content: string;
   admin_reply: string;
 }
-export const auth = ref<{ user: User | null; quantity: number }>({
-  user: null,
-  quantity: 0,
-});
-export const notice = ref(""),
-  busy = ref(false);
 export const money = (n: number) => "¥" + Number(n).toFixed(2);
 export const labels: Record<string, string> = {
   DRAFT: "草稿",
@@ -131,26 +124,15 @@ export async function api<T>(path: string, data?: unknown): Promise<T> {
           body: JSON.stringify(data),
         },
   );
+  if (!resp.headers.get("content-type")?.includes("application/json"))
+    throw Error("服务暂不可用，请稍后重试");
   const value = await resp.json();
   if (!resp.ok) {
     if (resp.status === 401 && !path.endsWith("/login"))
-      window.dispatchEvent(new Event("expired"));
+      window.dispatchEvent(
+        new CustomEvent("expired", { detail: path.startsWith("/admin/") }),
+      );
     throw Error(value.error || "操作未完成");
   }
   return value;
-}
-export async function refresh(admin = false) {
-  auth.value = await api((admin ? "/admin" : "") + "/session");
-}
-export async function run(fn: () => Promise<void>) {
-  if (busy.value) return;
-  busy.value = true;
-  notice.value = "";
-  try {
-    await fn();
-  } catch (e) {
-    notice.value = (e as Error).message;
-  } finally {
-    busy.value = false;
-  }
 }

@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { api, auth, refresh, notice, run, busy } from "./api";
+import { api } from "./api";
+import { useSession } from "./store";
+const { auth, refresh, notice, run, busy, reset } = useSession();
 const route = useRoute(),
   router = useRouter();
 const admin = computed(
@@ -41,7 +43,12 @@ function enter() {
       query: { next: route.fullPath },
     });
 }
-window.addEventListener("expired", enter);
+window.addEventListener("expired", (e) => {
+  if ((e as CustomEvent<boolean>).detail === admin.value) {
+    reset(admin.value);
+    enter();
+  }
+});
 let seq = 0;
 watch(
   () => route.fullPath,
@@ -51,10 +58,11 @@ watch(
     notice.value = "";
     credentials.value.password = "";
     try {
-      const state = await api<typeof auth.value>(prefix.value + "/session");
+      reset(admin.value);
+      await refresh(admin.value);
       if (seq !== current) return;
-      auth.value = state;
-      if (route.meta.private && !state.user) return enter();
+
+      if (route.meta.private && !auth.value.user) return enter();
       ready.value = true;
     } catch (e) {
       notice.value = "连接失败，请检查 API 后重试";

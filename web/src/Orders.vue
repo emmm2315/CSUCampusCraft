@@ -3,15 +3,14 @@ import { onMounted, ref } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import {
   api,
-  notice,
-  run,
-  busy,
   money,
   labels,
   fallback,
   type Order,
   type OrderItem,
 } from "./api";
+import { useSession } from "./store";
+const { notice, run, busy } = useSession();
 const route = useRoute(),
   router = useRouter(),
   admin = route.path.startsWith("/admin");
