@@ -142,6 +142,11 @@ func TestShop(t *testing.T) {
 	a.call(path+"/cancel", "{}", 409)
 	admin.call("/admin"+path+"/ship", "{}", 200)
 	a.call(path+"/complete", "{}", 200)
+	itemID := a.call(path, "", 200)["items"].([]any)[0].(M)["id"]
+	reviewPath := fmt.Sprintf("/reviews/%.0f", itemID)
+	b.call(reviewPath, `{"rating":5,"content":"测试"}`, 404)
+	a.call(reviewPath, `{"rating":5,"content":"测试"}`, 200)
+	a.call(reviewPath, `{"rating":5,"content":"测试"}`, 409)
 	if a.call(path, "", 200)["order"].(M)["total_amount"] != 85.0 {
 		t.Fatal("client price used")
 	}
