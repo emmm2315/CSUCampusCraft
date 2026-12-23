@@ -40,7 +40,7 @@ try {
     await visit(prefix + "/login", "input[type=password]");
     await page.getByLabel("用户名").fill(name);
     await page.getByLabel("密码").fill(password);
-    await page.locator("form button").click();
+    await page.locator("form button[type=submit]").click();
     await page.waitForURL(base + (prefix || "/"));
   }
   await visit("/", ".hero");
@@ -62,6 +62,15 @@ try {
     ),
     "0px",
   );
+  await visit("/register", "input[autocomplete=username]");
+  const registered = "craft_" + Date.now();
+  await page.getByLabel("用户名", { exact: true }).fill(registered);
+  await page.getByLabel("密码", { exact: true }).fill(password);
+  await page.getByLabel("确认密码", { exact: true }).fill(password);
+  await page.getByRole("button", { name: /注册并登录/ }).click();
+  await page.waitForURL(base + "/");
+  await page.getByRole("button", { name: /退出/ }).click();
+  await page.getByRole("link", { name: "登录", exact: true }).first().waitFor();
   await login("alice");
   await visit("/products/1", "img.cover");
   await page.getByRole("button", { name: "加入购物车" }).click();
@@ -105,7 +114,7 @@ try {
   await visit("/admin/login", "input[type=password]");
   await page.getByLabel("用户名").fill("admin");
   await page.getByLabel("密码").fill(password);
-  await page.locator("form button").click();
+  await page.locator("form button[type=submit]").click();
   await page.waitForURL(base + "/admin");
   await page.locator(".card").first().waitFor();
   await visit("/admin/products", ".thumb");

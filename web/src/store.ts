@@ -3,7 +3,7 @@ import { defineStore, storeToRefs } from "pinia";
 import { api, type User } from "./api";
 
 export const useSessionStore = defineStore("session", () => {
-  const auth = ref<{ user: User | null; quantity: number }>({
+  const auth = ref<{ user: User | null; quantity: number; siteKey?: string }>({
     user: null,
     quantity: 0,
   });

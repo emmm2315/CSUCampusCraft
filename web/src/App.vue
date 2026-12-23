@@ -4,7 +4,7 @@ import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { api } from "./api";
 import { useSession } from "./store";
-const { auth, refresh, notice, run, busy, reset } = useSession();
+const { auth, refresh, notice, run, reset } = useSession();
 const route = useRoute(),
   router = useRouter();
 const admin = computed(
@@ -13,8 +13,7 @@ const admin = computed(
 const prefix = computed(() => (admin.value ? "/admin" : ""));
 const login = computed(() => route.path === prefix.value + "/login");
 const dark = ref(localStorage.getItem("craft-theme") === "dark");
-const credentials = ref({ username: "", password: "" }),
-  ready = ref(false);
+const ready = ref(false);
 const links = computed<Record<string, string>>(() =>
   admin.value
     ? {
@@ -57,7 +56,7 @@ watch(
     const current = ++seq;
     ready.value = false;
     notice.value = "";
-    credentials.value.password = "";
+
     try {
       reset(admin.value);
       await refresh(admin.value);
@@ -71,21 +70,6 @@ watch(
   },
   { immediate: true },
 );
-function signIn() {
-  run(async () => {
-    try {
-      await api(prefix.value + "/login", credentials.value);
-    } finally {
-      credentials.value.password = "";
-    }
-    const next = String(route.query.next || "");
-    await router.replace(
-      /^\/(?![\/\\])/.test(next) && next.startsWith("/admin") === admin.value
-        ? next
-        : prefix.value || "/",
-    );
-  });
-}
 function signOut() {
   run(async () => {
     await api(prefix.value + "/logout", {});
@@ -163,25 +147,7 @@ onUnmounted(() => {
   <main id="content" tabindex="-1" class="wrap">
     <Feedback />
     <template v-if="ready">
-      <form v-if="login" class="panel login" @submit.prevent="signIn">
-        <small>CSU / ACCESS</small>
-        <h1>{{ admin ? "管理端" : "用户端" }}登录</h1>
-        <label
-          >用户名<input
-            v-model.trim="credentials.username"
-            autocomplete="username"
-            required
-        /></label>
-        <label
-          >密码<input
-            v-model="credentials.password"
-            type="password"
-            autocomplete="current-password"
-            required
-        /></label>
-        <button class="primary" :disabled="busy">登录 →</button>
-      </form>
-      <RouterView v-else :key="route.fullPath" />
+      <RouterView :key="route.fullPath" />
     </template>
   </main>
   <footer class="wrap">

@@ -50,8 +50,8 @@ const router = createRouter({
     },
     {
       path: "/login",
-      alias: "/admin/login",
-      component: { render: () => null },
+      alias: ["/admin/login", "/register"],
+      component: () => import("./Access.vue"),
     },
     { path: "/:pathMatch(.*)*", component: { render: () => "未找到页面" } },
   ],
