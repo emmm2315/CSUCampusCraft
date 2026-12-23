@@ -6,6 +6,7 @@ import {
   money,
   fallback,
   type Product,
+  type Page,
   type Category,
   type Detail,
 } from "./api";
@@ -28,16 +29,10 @@ const filters = ref({
   sort: String(route.query.sort || ""),
   type: String(route.query.type || ""),
 });
-const filtered = computed(() =>
-  items.value.filter(
-    (p) => !filters.value.type || p.category === filters.value.type,
-  ),
-);
+const total = ref(0);
 const page = Math.max(1, Number(route.query.page) || 1);
 const shown = computed(() =>
-  home
-    ? items.value.slice(0, 4)
-    : filtered.value.slice((page - 1) * 12, page * 12),
+  favorites ? items.value.slice((page - 1) * 12, page * 12) : items.value,
 );
 const quantity = ref(1),
   slide = ref(0);
@@ -52,17 +47,20 @@ function step(n: number) {
 function search() {
   router.push({ path: "/products", query: { ...filters.value } });
 }
-function loadProducts() {
-  return api<Product[]>(
-    favorites
-      ? "/favorites"
-      : "/products?" +
-          new URLSearchParams({
-            theme: filters.value.theme,
-            sort: filters.value.sort,
-            q: filters.value.q,
-          }),
-  );
+async function loadProducts() {
+  if (favorites || topics) {
+    const rows = await api<Product[]>(favorites ? "/favorites" : "/products");
+    total.value = rows.length;
+    return rows;
+  }
+  const query = new URLSearchParams({
+    ...filters.value,
+    page: String(home ? 1 : page),
+    size: home ? "4" : "12",
+  });
+  const result = await api<Page<Product>>("/products?" + query);
+  total.value = result.total;
+  return result.items;
 }
 onMounted(async () => {
   try {
@@ -73,7 +71,9 @@ onMounted(async () => {
     categories.value = await api("/categories");
     items.value = await loadProducts();
     if (home)
-      latest.value = (await api<Product[]>("/products?sort=new")).slice(0, 3);
+      latest.value = (
+        await api<Page<Product>>("/products?sort=new&size=3")
+      ).items;
   } catch (e) {
     notice.value = (e as Error).message;
   }
@@ -238,7 +238,7 @@ function favorite(productId: number, save: boolean) {
               { name: '精选推荐', list: shown },
               { name: '新品上架', list: latest },
             ]
-          : [{ name: filtered.length + ' 件商品', list: shown }]"
+          : [{ name: total + ' 件商品', list: shown }]"
         :key="group.name"
       >
         <h2>{{ group.name }}</h2>
@@ -273,10 +273,10 @@ function favorite(productId: number, save: boolean) {
           暂无商品，<RouterLink to="/products">浏览全部 →</RouterLink>
         </p>
       </section>
-      <div class="row" v-if="!home && filtered.length > 12">
+      <div class="row" v-if="!home && total > 12">
         <RouterLink
           class="btn"
-          v-for="n in Math.ceil(filtered.length / 12)"
+          v-for="n in Math.ceil(total / 12)"
           :class="{ primary: n === page }"
           :to="{ query: { ...route.query, page: n } }"
           >{{ n }}</RouterLink

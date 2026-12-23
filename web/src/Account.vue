@@ -23,7 +23,7 @@ async function load() {
 onMounted(async () => {
   try {
     await load();
-    orders.value = (await api<unknown[]>("/orders")).length;
+    orders.value = (await api<{ total: number }>("/orders?size=1")).total;
     favorites.value = (await api<unknown[]>("/favorites")).length;
   } catch (e) {
     notice.value = (e as Error).message;

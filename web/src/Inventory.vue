@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, onMounted } from "vue";
+import { ref, onMounted } from "vue";
 import { useRoute } from "vue-router";
 import {
   api,
@@ -7,6 +7,7 @@ import {
   fallback,
   labels,
   type Product,
+  type Page,
   type Detail,
   type Category,
   type Gallery,
@@ -41,13 +42,18 @@ const form = ref({ ...empty }),
   page = ref(1),
   stock = ref<Record<number, number>>({});
 const image = ref({ imageId: 0, path: "", alt: "", sort: 0 });
-const visible = computed(() =>
-  items.value.slice((page.value - 1) * 10, page.value * 10),
-);
+const total = ref(0);
 async function load() {
-  items.value = await api(
-    "/admin/products?" + new URLSearchParams(filters.value),
+  const data = await api<Page<Product>>(
+    "/admin/products?" +
+      new URLSearchParams({
+        ...filters.value,
+        page: String(page.value),
+        size: "10",
+      }),
   );
+  total.value = data.total;
+  items.value = data.items;
 }
 onMounted(async () => {
   try {
@@ -233,7 +239,7 @@ function editImage(g: Gallery) {
         新建商品
       </button>
     </form>
-    <div class="line row" v-for="p in visible" :key="p.id">
+    <div class="line row" v-for="p in items" :key="p.id">
       <img
         class="thumb"
         :src="'/' + p.cover_image"
@@ -270,10 +276,13 @@ function editImage(g: Gallery) {
         /><button>补货</button>
       </form>
     </div>
-    <p v-if="!visible.length">暂无商品</p>
+    <p v-if="!items.length">暂无商品</p>
     <button
-      v-for="n in Math.ceil(items.length / 10)"
-      @click="page = n"
+      v-for="n in Math.ceil(total / 10)"
+      @click="
+        page = n;
+        run(load);
+      "
       :class="{ primary: n === page }"
     >
       {{ n }}

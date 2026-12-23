@@ -30,7 +30,7 @@ func ordersList(r *request) any {
 		q += " AND lower(o.order_no)=lower(?)"
 		args = append(args, s)
 	}
-	return r.list(q+" ORDER BY o.created_at DESC,o.id DESC", args...)
+	return r.page(q+" ORDER BY o.created_at DESC,o.id DESC", args...)
 }
 func orderDetail(r *request) any {
 	id := r.id()

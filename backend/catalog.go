@@ -24,6 +24,15 @@ func products(r *request) any {
 			q += " AND p.stock=0"
 		}
 	}
+	if kind := r.Query("type"); kind != "" {
+		require(kind == "文具" || kind == "纪念周边", 400, "类型无效")
+		suffix := "_STATIONERY"
+		if kind == "纪念周边" {
+			suffix = "_SOUVENIR"
+		}
+		q += " AND right(c.code,?)=?"
+		args = append(args, len(suffix), suffix)
+	}
 	if s := r.Query("theme"); s != "" {
 		q += " AND t.id=?"
 		args = append(args, number(s))
@@ -39,7 +48,7 @@ func products(r *request) any {
 	}
 	sort := map[string]string{"": "p.sort_order,p.id", "new": "p.created_at DESC,p.id DESC", "low": "p.price,p.id", "high": "p.price DESC,p.id"}[r.Query("sort")]
 	require(sort != "", 400, "排序无效")
-	return r.list(q+" ORDER BY "+sort, args...)
+	return r.page(q+" ORDER BY "+sort, args...)
 }
 func detail(r *request) any {
 	id := r.id()

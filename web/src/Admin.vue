@@ -1,7 +1,14 @@
 <script setup lang="ts">
-import { computed, ref, onMounted } from "vue";
+import { ref, onMounted } from "vue";
 import { useRoute } from "vue-router";
-import { api, labels, type User, type Review, type Category } from "./api";
+import {
+  api,
+  labels,
+  type Page,
+  type User,
+  type Review,
+  type Category,
+} from "./api";
 import { useSession } from "./store";
 const { notice, run } = useSession();
 const route = useRoute(),
@@ -26,27 +33,21 @@ const tiles: Record<string, [string, string]> = {
 const status = ref(String(route.query.status || "")),
   q = ref(""),
   pending = ref(!!route.query.pending);
-const filteredUsers = computed(() =>
-  users.value.filter(
-    (u) =>
-      (!status.value || status.value === u.status) &&
-      [u.username, u.display_name, u.email, u.phone]
-        .join(" ")
-        .toLowerCase()
-        .includes(q.value.toLowerCase()),
-  ),
-);
-const filteredReviews = computed(() =>
-  reviews.value.filter(
-    (v) =>
-      (!status.value || status.value === v.status) &&
-      (!pending.value || !v.admin_reply) &&
-      [v.name, v.content, v.username]
-        .join(" ")
-        .toLowerCase()
-        .includes(q.value.toLowerCase()),
-  ),
-);
+const page = ref(1),
+  total = ref(0);
+function query() {
+  return (
+    path +
+    "?" +
+    new URLSearchParams({
+      status: status.value,
+      q: q.value,
+      pending: pending.value ? "1" : "0",
+      page: String(page.value),
+      size: "10",
+    })
+  );
+}
 const empty = {
   id: 0,
   name: "",
@@ -65,10 +66,14 @@ async function load() {
       categories.value = await api(path);
       break;
     case "/admin/customers":
-      users.value = await api(path);
+      const customers = await api<Page<User>>(query());
+      users.value = customers.items;
+      total.value = customers.total;
       break;
     case "/admin/reviews":
-      reviews.value = await api(path);
+      const result = await api<Page<Review>>(query());
+      reviews.value = result.items;
+      total.value = result.total;
       break;
   }
 }
@@ -143,7 +148,13 @@ function save(payload: unknown, id?: number) {
   >
   <template v-else>
     <h1>{{ path === "/admin/customers" ? "顾客管理" : "评价管理" }}</h1>
-    <div class="row">
+    <form
+      class="row"
+      @submit.prevent="
+        page = 1;
+        run(load);
+      "
+    >
       <input v-model="q" placeholder="关键词" aria-label="筛选" /><select
         v-model="status"
         aria-label="状态"
@@ -161,8 +172,9 @@ function save(payload: unknown, id?: number) {
       <label v-if="path === '/admin/reviews'" class="row"
         ><input type="checkbox" v-model="pending" />仅未回复</label
       >
-    </div>
-    <article v-for="u in filteredUsers" class="line row">
+      <button class="primary">查询</button>
+    </form>
+    <article v-for="u in users" class="line row">
       <div class="grow">
         <b>{{ u.display_name }} / {{ u.username }}</b>
         <p>
@@ -183,7 +195,7 @@ function save(payload: unknown, id?: number) {
         {{ u.status === "ENABLED" ? "禁用" : "启用" }}
       </button>
     </article>
-    <article v-for="v in filteredReviews" class="line">
+    <article v-for="v in reviews" class="line">
       <b>{{ v.name }} · {{ v.username }}　{{ "★".repeat(v.rating) }}</b>
       <p>{{ v.content }}</p>
       <form
@@ -204,8 +216,16 @@ function save(payload: unknown, id?: number) {
         /><button>保存</button>
       </form>
     </article>
-    <p v-if="!filteredUsers.length && !filteredReviews.length">
-      暂无匹配记录
-    </p></template
+    <button
+      v-for="n in Math.ceil(total / 10)"
+      @click="
+        page = n;
+        run(load);
+      "
+      :class="{ primary: n === page }"
+    >
+      {{ n }}
+    </button>
+    <p v-if="!users.length && !reviews.length">暂无匹配记录</p></template
   >
 </template>

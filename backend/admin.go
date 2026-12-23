@@ -127,7 +127,7 @@ func (a routes) admin() {
 	a.post("/admin/products", saveProduct)
 	a.post("/admin/products/:id/:action", maintain)
 	a.get("/admin/customers", func(r *request) any {
-		return r.list("SELECT id,username,display_name,email,phone,status,created_at FROM store_user WHERE role='CUSTOMER' ORDER BY id")
+		return r.page("SELECT id,username,display_name,email,phone,status,created_at FROM store_user WHERE role='CUSTOMER' AND (?::text='' OR status=?) AND strpos(lower(concat_ws(' ',username,display_name,email,phone)),lower(?))>0 ORDER BY id", r.Query("status"), r.Query("status"), strings.TrimSpace(r.Query("q")))
 	})
 	a.post("/admin/customers/:id", func(r *request) any {
 		var in struct{ Status string }
@@ -141,7 +141,7 @@ func (a routes) admin() {
 		return nil
 	})
 	a.get("/admin/reviews", func(r *request) any {
-		return r.list("SELECT v.*,u.username,p.name FROM product_review v JOIN store_user u ON u.id=v.user_id JOIN product p ON p.id=v.product_id ORDER BY v.id DESC")
+		return r.page("SELECT v.*,u.username,p.name FROM product_review v JOIN store_user u ON u.id=v.user_id JOIN product p ON p.id=v.product_id WHERE (?::text='' OR v.status=?) AND (? OR v.admin_reply IS NULL) AND strpos(lower(concat_ws(' ',p.name,v.content,u.username)),lower(?))>0 ORDER BY v.id DESC", r.Query("status"), r.Query("status"), r.Query("pending") != "1", strings.TrimSpace(r.Query("q")))
 	})
 	a.post("/admin/reviews/:id", func(r *request) any {
 		var in struct{ Status, Reply string }

@@ -7,6 +7,7 @@ import {
   labels,
   fallback,
   type Order,
+  type Page,
   type OrderItem,
 } from "./api";
 import { useSession } from "./store";
@@ -21,7 +22,8 @@ const list = ref<Order[]>([]),
   items = ref<OrderItem[]>([]);
 const q = ref(String(route.query.q || "")),
   status = ref(String(route.query.status || "")),
-  page = ref(1);
+  page = ref(1),
+  total = ref(0);
 const forms = ref<Record<number, { rating: number; content: string }>>({});
 async function load() {
   if (single) {
@@ -30,16 +32,19 @@ async function load() {
     items.value = res.items;
     for (const i of res.items) forms.value[i.id] = { rating: 5, content: "" };
   } else {
-    page.value = 1;
-    list.value = await api(
+    const data = await api<Page<Order>>(
       base +
         "?" +
         new URLSearchParams({
           q: q.value,
+          page: String(page.value),
+          size: "10",
           status: status.value,
           user: String(route.query.user || ""),
         }),
     );
+    list.value = data.items;
+    total.value = data.total;
   }
 }
 onMounted(() => load().catch((e) => (notice.value = e.message)));
@@ -69,7 +74,13 @@ function review(id: number) {
 <template>
   <template v-if="!single">
     <h1>{{ admin ? "订单管理" : "我的订单" }}</h1>
-    <form class="row" @submit.prevent="run(load)">
+    <form
+      class="row"
+      @submit.prevent="
+        page = 1;
+        run(load);
+      "
+    >
       <input
         v-model.trim="q"
         placeholder="完整订单号"
@@ -91,10 +102,7 @@ function review(id: number) {
       ><button class="primary">查询</button>
     </form>
     <p v-if="!list.length">暂无符合条件的订单</p>
-    <article
-      v-for="o in list.slice((page - 1) * 10, page * 10)"
-      class="line row"
-    >
+    <article v-for="o in list" class="line row">
       <div class="grow">
         <b>{{ o.order_no }}</b
         >　{{ admin ? o.username : "" }}<br /><small>{{
@@ -106,8 +114,11 @@ function review(id: number) {
       }}<RouterLink class="btn" :to="base + '/' + o.id">查看详情 →</RouterLink>
     </article>
     <button
-      v-for="n in Math.ceil(list.length / 10)"
-      @click="page = n"
+      v-for="n in Math.ceil(total / 10)"
+      @click="
+        page = n;
+        run(load);
+      "
       :class="{ primary: n === page }"
     >
       {{ n }}

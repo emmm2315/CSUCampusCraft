@@ -136,3 +136,8 @@ export async function api<T>(path: string, data?: unknown): Promise<T> {
   }
   return value;
 }
+
+export interface Page<T> {
+  items: T[];
+  total: number;
+}

@@ -97,7 +97,27 @@ func TestShop(t *testing.T) {
 	b := loginAs("bob", "")
 	admin := loginAs("admin", "/admin")
 	a.call("/admin/orders", "", 401)
+	if admin.call("/admin/customers?q=alice&size=1", "", 200)["total"] != 1.0 {
+		t.Fatal("customer filter")
+	}
+	if admin.call("/admin/reviews?pending=1&size=2", "", 200)["total"] != 3.0 {
+		t.Fatal("review filter")
+	}
 	a.call("/products/1", "", 200)
+	a.call("/products?page=0", "", 400)
+	a.call("/products?size=51", "", 400)
+	page := a.call("/products?page=2&size=5", "", 200)
+	if page["total"] != 54.0 || len(page["items"].([]any)) != 5 {
+		t.Fatal(page)
+	}
+	empty := a.call("/orders?size=10&page=100", "", 200)
+	if empty["total"] != 5.0 || len(empty["items"].([]any)) != 0 {
+		t.Fatal(empty)
+	}
+	typed := a.call("/products?theme=1&type=文具&page=1", "", 200)
+	if typed["total"].(float64) < 1 {
+		t.Fatal(typed)
+	}
 	a.call("/products?q=100%25", "", 200)
 	check(db.Exec("DELETE FROM cart_item").Error)
 	var box int
