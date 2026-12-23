@@ -3,7 +3,7 @@ package main
 import (
 	"crypto/rand"
 	"encoding/hex"
-	"encoding/json"
+
 	"errors"
 	"log"
 	"net/http"
@@ -14,7 +14,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5/pgconn"
-	"golang.org/x/crypto/bcrypt"
+
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
@@ -51,35 +51,14 @@ func number(s string) int64 {
 
 type request struct {
 	*gin.Context
-	db                  *gorm.DB
-	uid                 int64
-	token, role, cookie string
+	*service
+	cookie        string
+	pendingCookie *cookieChange
 }
 
 func (r *request) id() int64 { return number(r.Param("id")) }
 func (r *request) bind(v any) {
 	require(r.ShouldBindJSON(v) == nil, 400, "请检查提交的字段类型")
-}
-func (r *request) exec(q string, args ...any) int64 {
-	res := r.db.Exec(q, args...)
-	check(res.Error)
-	return res.RowsAffected
-}
-func (r *request) scan(v any, q string, args ...any) bool {
-	res := r.db.Raw(q, args...).Scan(v)
-	check(res.Error)
-	return res.RowsAffected > 0
-}
-func (r *request) count(q string, args ...any) int64 { var n int64; r.scan(&n, q, args...); return n }
-func (r *request) list(q string, args ...any) json.RawMessage {
-	var s string
-	r.scan(&s, "SELECT coalesce(json_agg(t),'[]')::text FROM ("+q+") t", args...)
-	return json.RawMessage(s)
-}
-func (r *request) one(q string, args ...any) json.RawMessage {
-	var s string
-	require(r.scan(&s, "SELECT row_to_json(t)::text FROM ("+q+") t", args...), 404, "记录不存在")
-	return json.RawMessage(s)
 }
 
 type endpoint func(*request) any
@@ -115,11 +94,11 @@ func wrap(db *gorm.DB, role string, private bool, fn endpoint) gin.HandlerFunc {
 			require(c.GetHeader("X-Campus-Request") == "1" && c.GetHeader("Sec-Fetch-Site") != "cross-site", 403, "请从本站提交")
 			c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 65536)
 		}
-		r := &request{Context: c, role: role, cookie: "craft_" + role}
+		r := &request{Context: c, service: &service{role: role}, cookie: "craft_" + role}
 		r.token, _ = c.Cookie(r.cookie)
 		var out any
 		err := db.WithContext(c.Request.Context()).Transaction(func(tx *gorm.DB) error {
-			r.db = tx
+			r.repository = &repository{db: tx}
 			if r.token != "" {
 				q := "SELECT u.id FROM store_user u JOIN web_session s ON s.user_id=u.id WHERE s.token=? AND s.expires_at>now() AND u.updated_at=s.auth_stamp AND u.status='ENABLED' AND u.role=?"
 				if write {
@@ -132,6 +111,9 @@ func wrap(db *gorm.DB, role string, private bool, fn endpoint) gin.HandlerFunc {
 			return nil
 		})
 		check(err)
+		if cookie := r.pendingCookie; cookie != nil {
+			r.sendCookie(cookie.token, cookie.seconds)
+		}
 		if out == nil {
 			out = M{"ok": true}
 		}
@@ -142,34 +124,18 @@ func wrap(db *gorm.DB, role string, private bool, fn endpoint) gin.HandlerFunc {
 		c.JSON(200, out)
 	}
 }
+
+type cookieChange struct {
+	token   string
+	seconds int
+}
+
 func (r *request) setCookie(token string, seconds int) {
+	r.pendingCookie = &cookieChange{token, seconds}
+}
+func (r *request) sendCookie(token string, seconds int) {
 	r.SetSameSite(http.SameSiteStrictMode)
 	r.SetCookie(r.cookie, token, seconds, "/", "", os.Getenv("COOKIE_SECURE") == "1", true)
-}
-func login(r *request) any {
-	var in struct{ Username, Password string }
-	r.bind(&in)
-	require(valid(in.Username, 50) && in.Password != "", 400, "请输入用户名和密码")
-	var user struct {
-		ID   int64
-		Hash string
-	}
-	r.scan(&user, "SELECT id,password_hash AS hash FROM store_user WHERE lower(username)=lower(?) AND role=? AND status='ENABLED' FOR UPDATE", strings.TrimSpace(in.Username), r.role)
-	require(user.ID > 0 && bcrypt.CompareHashAndPassword([]byte(user.Hash), []byte(in.Password)) == nil, 401, "账号或密码不正确")
-	t := random()
-	if r.uid > 0 {
-		r.exec("DELETE FROM web_session WHERE token=?", r.token)
-	}
-	r.exec("DELETE FROM web_session WHERE expires_at<now()")
-	r.exec("INSERT INTO web_session(token,user_id,auth_stamp,expires_at) SELECT ?,id,updated_at,now()+interval '8 hours' FROM store_user WHERE id=?", t, user.ID)
-	r.setCookie(t, 28800)
-	return nil
-}
-func session(r *request) any {
-	if r.uid == 0 {
-		return M{"user": nil, "quantity": 0}
-	}
-	return M{"user": r.one("SELECT id,username,display_name,role,email,phone FROM store_user WHERE id=?", r.uid), "quantity": r.count("SELECT coalesce(sum(quantity),0) FROM cart_item WHERE user_id=?", r.uid)}
 }
 
 type routes struct {
