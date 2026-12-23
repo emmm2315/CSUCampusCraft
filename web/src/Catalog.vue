@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Pager from "./components/Pager.vue";
 import { ref, computed, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import {
@@ -283,15 +284,12 @@ function favorite(productId: number, save: boolean) {
           暂无商品，<RouterLink to="/products">浏览全部 →</RouterLink>
         </p>
       </section>
-      <div class="row" v-if="!home && total > 12">
-        <RouterLink
-          class="btn"
-          v-for="n in Math.ceil(total / 12)"
-          :class="{ primary: n === page }"
-          :to="{ query: { ...route.query, page: n } }"
-          >{{ n }}</RouterLink
-        >
-      </div>
-    </template></template
-  >
+      <Pager
+        v-if="!home"
+        links
+        :page="page"
+        :size="12"
+        :total="total"
+      /> </template
+  ></template>
 </template>

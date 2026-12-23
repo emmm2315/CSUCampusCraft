@@ -429,3 +429,49 @@ html {
 .calm .card {
   transition: none;
 }
+
+dialog {
+  max-width: min(420px, 92vw);
+  padding: 24px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--signal);
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #0008;
+}
+dialog .row {
+  justify-content: end;
+}
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.notice span {
+  flex: 1;
+  min-width: 140px;
+}
+.notice button {
+  background: white;
+  color: #171717;
+}
+.activity {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background: var(--signal);
+  z-index: 50;
+}
+.pager {
+  justify-content: center;
+  gap: 6px;
+}
+.pager > * {
+  min-width: 38px;
+}

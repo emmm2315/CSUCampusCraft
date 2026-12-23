@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Pager from "./components/Pager.vue";
 import { ref, onMounted } from "vue";
 import { useRoute } from "vue-router";
 import {
@@ -277,15 +278,15 @@ function editImage(g: Gallery) {
       </form>
     </div>
     <p v-if="!items.length">暂无商品</p>
-    <button
-      v-for="n in Math.ceil(total / 10)"
-      @click="
-        page = n;
-        run(load);
+    <Pager
+      :page="page"
+      :size="10"
+      :total="total"
+      @change="
+        (n) => {
+          page = n;
+          run(load);
+        }
       "
-      :class="{ primary: n === page }"
-    >
-      {{ n }}
-    </button></template
-  >
+  /></template>
 </template>

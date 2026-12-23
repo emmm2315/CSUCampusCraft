@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ConfirmAction from "./components/ConfirmAction.vue";
 import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import { api, type Address } from "./api";
@@ -112,7 +113,11 @@ function address(action = "") {
         <button v-if="!a.is_default" @click="address('/' + a.id + '/default')">
           设为默认
         </button>
-        <button @click="address('/' + a.id + '/remove')">删除</button>
+        <ConfirmAction
+          title="删除地址"
+          :message="'确定删除「' + a.label + '」？已下单的收货信息会保留。'"
+          @confirm="address('/' + a.id + '/remove')"
+        />
       </article>
       <form class="panel" @submit.prevent="address()">
         <h3>新增地址</h3>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import ConfirmAction from "./components/ConfirmAction.vue";
+import Pager from "./components/Pager.vue";
 import { onMounted, ref } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import {
@@ -113,16 +115,17 @@ function review(id: number) {
       >{{ labels[o.status]
       }}<RouterLink class="btn" :to="base + '/' + o.id">查看详情 →</RouterLink>
     </article>
-    <button
-      v-for="n in Math.ceil(total / 10)"
-      @click="
-        page = n;
-        run(load);
+    <Pager
+      :page="page"
+      :size="10"
+      :total="total"
+      @change="
+        (n) => {
+          page = n;
+          run(load);
+        }
       "
-      :class="{ primary: n === page }"
-    >
-      {{ n }}
-    </button>
+    />
   </template>
   <section v-if="order">
     <RouterLink :to="base">← 订单列表</RouterLink>
@@ -178,8 +181,15 @@ function review(id: number) {
         ><button class="primary" :disabled="busy" @click="action('pay')">
           模拟支付成功</button
         ><button @click="action('fail')">模拟支付失败</button
-        ><button @click="action('cancel')">取消订单并返库</button></template
-      >
+        ><ConfirmAction
+          title="取消订单并返库"
+          :message="
+            '订单 ' +
+            order.order_no +
+            ' 取消后将返还库存，商品不会自动放回购物车。'
+          "
+          @confirm="action('cancel')"
+      /></template>
       <button
         v-if="order.status === 'SHIPPED'"
         class="primary"

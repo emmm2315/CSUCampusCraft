@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Pager from "./components/Pager.vue";
 import { ref, onMounted } from "vue";
 import { useRoute } from "vue-router";
 import {
@@ -216,16 +217,17 @@ function save(payload: unknown, id?: number) {
         /><button>保存</button>
       </form>
     </article>
-    <button
-      v-for="n in Math.ceil(total / 10)"
-      @click="
-        page = n;
-        run(load);
+    <Pager
+      :page="page"
+      :size="10"
+      :total="total"
+      @change="
+        (n) => {
+          page = n;
+          run(load);
+        }
       "
-      :class="{ primary: n === page }"
-    >
-      {{ n }}
-    </button>
+    />
     <p v-if="!users.length && !reviews.length">暂无匹配记录</p></template
   >
 </template>

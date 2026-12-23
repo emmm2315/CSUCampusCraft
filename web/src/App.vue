@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Feedback from "./components/Feedback.vue";
 import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { api } from "./api";
@@ -160,9 +161,7 @@ onUnmounted(() => {
     </div>
   </header>
   <main id="content" tabindex="-1" class="wrap">
-    <div v-if="notice" class="notice" role="alert">
-      {{ notice }} <button @click="$router.go(0)">重新加载</button>
-    </div>
+    <Feedback />
     <template v-if="ready">
       <form v-if="login" class="panel login" @submit.prevent="signIn">
         <small>CSU / ACCESS</small>

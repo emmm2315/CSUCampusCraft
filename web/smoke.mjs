@@ -87,7 +87,17 @@ try {
   await page.getByText("整车结算").click();
   await page.getByText("提交订单").click();
   await page.waitForURL(/orders\/\d+$/);
-  await page.getByText("取消订单并返库").click();
+  await page
+    .getByRole("button", { name: "取消订单并返库", exact: true })
+    .click();
+  await page.getByRole("dialog").getByRole("button", { name: "返回" }).click();
+  await page
+    .getByRole("button", { name: "取消订单并返库", exact: true })
+    .click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "确认取消订单并返库" })
+    .click();
   await page.locator("h1").filter({ hasText: "已取消" }).waitFor();
   await visit("/account", "input[type=email]");
   await visit("/favorites", "article");
