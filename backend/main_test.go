@@ -67,6 +67,24 @@ func TestShop(t *testing.T) {
 		_, e = pool.Exec(string(b))
 		check(e)
 	}
+	for range 2 {
+		if err := migrate(db); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var applied int
+	check(db.Raw("SELECT count(*) FROM schema_migrations").Scan(&applied).Error)
+	entries, _ := migrations.ReadDir("migrations")
+	if applied != len(entries) {
+		t.Fatal("unexpected migration history")
+	}
+	tx := db.Begin()
+	check(tx.Exec("UPDATE schema_migrations SET checksum='changed'").Error)
+	err := migrate(tx)
+	tx.Rollback()
+	if err == nil || !strings.Contains(err.Error(), "mismatch") {
+		t.Fatal("migration drift not rejected", err)
+	}
 	hash, _ := bcrypt.GenerateFromPassword([]byte("TestOnly-123"), bcrypt.MinCost)
 	check(db.Exec("UPDATE store_user SET password_hash=?", string(hash)).Error)
 	h := router(db)

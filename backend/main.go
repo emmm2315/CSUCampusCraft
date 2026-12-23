@@ -185,5 +185,12 @@ func main() {
 	if addr == "" {
 		addr = "127.0.0.1:8090"
 	}
-	log.Fatal(router(openDB(os.Getenv("DATABASE_URL"))).Run(addr))
+	db := openDB(os.Getenv("DATABASE_URL"))
+	if err := migrate(db); err != nil {
+		log.Fatal(err)
+	}
+	if len(os.Args) > 1 && os.Args[1] == "migrate" {
+		return
+	}
+	log.Fatal(router(db).Run(addr))
 }
