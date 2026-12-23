@@ -110,6 +110,20 @@ try {
   await visit("/cart", "h1");
   assert.deepEqual(errors, []);
   console.log("PASS checkout, cancel, dual sessions and mobile");
+} catch (error) {
+  if (process.env.SHOTS) {
+    for (const context of browser.contexts()) {
+      for (const tab of context.pages()) {
+        await tab
+          .screenshot({
+            path: process.env.SHOTS + "/failure.png",
+            mask: [tab.locator("input,textarea")],
+          })
+          .catch(() => {});
+      }
+    }
+  }
+  throw error;
 } finally {
   await browser.close();
 }

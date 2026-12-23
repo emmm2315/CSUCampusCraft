@@ -1,0 +1,128 @@
+name: CampusCraft CI
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: campuscraft-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Go and PostgreSQL
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: craft
+          POSTGRES_PASSWORD: ephemeral
+          POSTGRES_DB: craft_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U craft -d craft_test"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - name: Verify formatting and dependencies
+        run: |
+          go mod download
+          go mod verify
+          files=$(gofmt -l .)
+          if [ -n "$files" ]; then echo "$files"; exit 1; fi
+          go vet ./...
+      - name: Run transaction, migration and API contract tests
+        env:
+          GIN_MODE: release
+          TEST_DATABASE_URL: postgres://craft:ephemeral@127.0.0.1:5432/craft_test?sslmode=disable
+        run: |
+          test -n "$TEST_DATABASE_URL"
+          go test -race -count=1 -v ./...
+          go build ./...
+
+  frontend:
+    name: Vue and TypeScript
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: web
+      - run: npm run check
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+
+  browser:
+    name: Compose and Chromium
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      COMPOSE_PROJECT_NAME: campus-ci
+      COMPOSE_FILE: compose.yaml:compose.full.yaml
+      CRAFT_WEB_PORT: '4190'
+      WEB_URL: http://127.0.0.1:4190
+      CRAFT_DISPOSABLE: 'yes'
+      BROWSER_CHANNEL: chromium
+      SHOTS: ${{ github.workspace }}/screenshots
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Create temporary database credential
+        run: |
+          password=$(openssl rand -hex 24)
+          echo "::add-mask::$password"
+          echo "CRAFT_DB_PASSWORD=$password" >> "$GITHUB_ENV"
+      - name: Start isolated stack
+        run: docker compose up -d --build --wait
+      - name: Wait for proxy and API
+        run: curl --fail --silent --show-error --retry 20 --retry-delay 2 --retry-all-errors "$WEB_URL/api/v1/categories" -o /dev/null
+      - name: Install Chromium
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - run: npm run smoke
+        working-directory: web
+      - name: Collect service logs
+        if: failure() && env.CRAFT_DB_PASSWORD != ''
+        run: docker compose logs --tail 60 api
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-screenshots
+          path: screenshots/
+          if-no-files-found: ignore
+          retention-days: 3
+      - name: Remove ephemeral stack and test volume
+        if: always() && env.CRAFT_DB_PASSWORD != ''
+        run: docker compose down --volumes --remove-orphans
