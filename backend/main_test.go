@@ -13,6 +13,8 @@ import (
 	"testing"
 )
 
+func openDB(dsn string) *gorm.DB { db, err := connectDB(dsn); check(err); return db }
+
 type client struct {
 	t      *testing.T
 	h      http.Handler

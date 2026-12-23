@@ -111,7 +111,7 @@ func document(routes gin.RoutesInfo) M {
 			paths[name] = M{}
 		}
 		op := M{"summary": route.Method + " " + name,
-			"responses": M{"200": M{"description": "成功", "content": jsonType(responseShape(route.Method, path))}, "default": M{"description": "参数、权限、资源、版本或服务错误", "content": jsonType(M{"type": "object", "required": []string{"error"}, "properties": M{"error": field("error")}})}}}
+			"responses": M{"200": M{"description": "成功", "content": jsonType(responseShape(route.Method, path))}, "default": M{"description": "参数、权限、资源、版本或服务错误", "content": jsonType(M{"type": "object", "required": []string{"error"}, "properties": M{"error": field("error"), "code": field("code"), "requestId": field("requestId")}})}}}
 		var params []M
 		if strings.Contains(path, ":id") {
 			params = append(params, M{"in": "path", "name": "id", "required": true, "schema": field("id")})

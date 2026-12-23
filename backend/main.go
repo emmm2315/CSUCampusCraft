@@ -5,7 +5,7 @@ import (
 	"encoding/hex"
 
 	"errors"
-	"log"
+	"log/slog"
 	"net/http"
 	"os"
 	"strconv"
@@ -79,13 +79,13 @@ func wrap(db *gorm.DB, role string, private bool, fn endpoint) gin.HandlerFunc {
 						case "23514", "22001", "22P02", "23502":
 							f = failure{400, "输入超出允许范围"}
 						default:
-							log.Print("database error ", pg.Code)
+							slog.Error("database", "sqlstate", pg.Code, "request_id", c.Writer.Header().Get("X-Request-ID"))
 						}
 					} else {
-						log.Printf("handler failure %T", v)
+						slog.Error("handler failure", "request_id", c.Writer.Header().Get("X-Request-ID"))
 					}
 				}
-				c.JSON(f.status, M{"error": f.text})
+				report(c, f)
 			}
 		}()
 		write := c.Request.Method != "GET"
@@ -118,7 +118,7 @@ func wrap(db *gorm.DB, role string, private bool, fn endpoint) gin.HandlerFunc {
 			out = M{"ok": true}
 		}
 		if f, ok := out.(failure); ok {
-			c.JSON(f.status, M{"error": f.text})
+			report(c, f)
 			return
 		}
 		c.JSON(200, out)
@@ -135,7 +135,7 @@ func (r *request) setCookie(token string, seconds int) {
 }
 func (r *request) sendCookie(token string, seconds int) {
 	r.SetSameSite(http.SameSiteStrictMode)
-	r.SetCookie(r.cookie, token, seconds, "/", "", os.Getenv("COOKIE_SECURE") == "1", true)
+	r.SetCookie(r.cookie, token, seconds, "/", "", r.GetBool("secureCookie"), true)
 }
 
 type routes struct {
@@ -152,9 +152,12 @@ func (a routes) route(method, path string, private bool, f endpoint) {
 }
 func (a routes) get(path string, f endpoint)  { a.route("GET", path, true, f) }
 func (a routes) post(path string, f endpoint) { a.route("POST", path, true, f) }
-func router(db *gorm.DB) *gin.Engine {
+func router(db *gorm.DB) *gin.Engine          { return newRouter(db, false) }
+func newRouter(db *gorm.DB, secure bool) *gin.Engine {
 	a := routes{db, gin.New()}
 	a.e.SetTrustedProxies(nil)
+	a.e.Use(requestLog, func(c *gin.Context) { c.Set("secureCookie", secure) })
+	a.e.NoRoute(func(c *gin.Context) { report(c, failure{404, "接口不存在"}) })
 	for _, p := range []string{"", "/admin"} {
 		a.route("GET", p+"/session", false, session)
 		a.route("POST", p+"/login", false, login)
@@ -173,26 +176,18 @@ func router(db *gorm.DB) *gin.Engine {
 	a.e.GET("/api/openapi.json", func(c *gin.Context) { c.JSON(200, spec) })
 	return a.e
 }
-func openDB(dsn string) *gorm.DB {
-	if dsn == "" {
-		log.Fatal("DATABASE_URL is required")
-	}
-	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{Logger: logger.Default.LogMode(logger.Silent)})
-	check(err)
-	return db
+func connectDB(dsn string) (*gorm.DB, error) {
+	return gorm.Open(postgres.Open(dsn), &gorm.Config{Logger: logger.Default.LogMode(logger.Silent)})
 }
 func main() {
+	slog.SetDefault(slog.New(slog.NewJSONHandler(os.Stderr, nil)))
 	gin.SetMode(gin.ReleaseMode)
-	addr := os.Getenv("LISTEN_ADDR")
-	if addr == "" {
-		addr = "127.0.0.1:8090"
+	cfg, err := loadConfig()
+	if err == nil {
+		err = serve(cfg)
 	}
-	db := openDB(os.Getenv("DATABASE_URL"))
-	if err := migrate(db); err != nil {
-		log.Fatal(err)
+	if err != nil {
+		slog.Error("startup", "error", err.Error())
+		os.Exit(1)
 	}
-	if len(os.Args) > 1 && os.Args[1] == "migrate" {
-		return
-	}
-	log.Fatal(router(db).Run(addr))
 }

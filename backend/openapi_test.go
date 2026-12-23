@@ -49,3 +49,15 @@ func TestContract(t *testing.T) {
 		}
 	}
 }
+
+func TestErrorContract(t *testing.T) {
+	engine := router(nil)
+	for _, route := range []string{"/api/v1/login", "/api/v1/missing"} {
+		w := httptest.NewRecorder()
+		engine.ServeHTTP(w, httptest.NewRequest("POST", route, nil))
+		var response struct{ Code, Error, RequestID string }
+		if json.Unmarshal(w.Body.Bytes(), &response) != nil || response.RequestID == "" || response.RequestID != w.Header().Get("X-Request-ID") || response.Code == "" || response.Error == "" {
+			t.Fatal(w.Body.String())
+		}
+	}
+}
