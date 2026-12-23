@@ -2,7 +2,7 @@
 
 本分支提供 **Go + Gin + GORM + PostgreSQL** 后端和 **Vue 3 + TypeScript + Vite** 前端。运行 `./start-separated.ps1` 启动本地演示，访问[商城](http://127.0.0.1:4189/)和[管理端](http://127.0.0.1:4189/admin)。运行 `./start-separated.ps1 -Stop` 停止，保留数据。
 
-[分离版使用说明](docs/前后端分离.md)包含环境、接口、存量迁移、测试及覆盖范围。以下记录属于原 Java 教学版。
+[分离版使用说明](docs/前后端分离.md)包含环境、接口、存量迁移、测试及覆盖范围。第二阶段已提供 Pinia 会话管理、服务端分页、[OpenAPI 文档](http://127.0.0.1:4189/api/openapi.json)、增量迁移及[全容器运行方式](docs/前后端分离.md#全容器运行)。以下记录属于原 Java 教学版。
 
 ## 原 Java 教学版
 
