@@ -19,14 +19,19 @@ function Assert-ExitCode {
 }
 function Test-OwnedProcess($entry) {
     $p = Get-Process -Id $entry.id -ErrorAction SilentlyContinue
-    return ($null -ne $p -and $p.Path -eq $entry.path -and $p.StartTime.ToUniversalTime().Ticks.ToString() -eq $entry.started)
+    if ($null -eq $p -or $p.StartTime.ToUniversalTime().Ticks.ToString() -ne $entry.started) { return $false }
+    $expected = $entry.path
+    if (!$expected) { $expected = (Resolve-Path 'backend/campuscraft.exe').Path }
+    return ($p.Path -eq $expected)
 }
 if (Test-Path -LiteralPath $processes) {
     $tracked = Get-Content -Raw -LiteralPath $processes | ConvertFrom-Json
     foreach ($entry in $tracked) {
         if (Test-OwnedProcess $entry) {
             if (!$Stop) { throw 'Already running. Use -Stop first.' }
-            Stop-Process -Id $entry.id
+            $owned = Get-Process -Id $entry.id
+            Stop-Process -InputObject $owned
+            if (!$owned.WaitForExit(5000)) { throw 'Timed out stopping demo process.' }
         }
     }
     Remove-Item -LiteralPath $processes
@@ -50,12 +55,18 @@ Assert-ExitCode
 $env:DATABASE_URL = "postgres://craft:$($env:CRAFT_DB_PASSWORD)@127.0.0.1:55438/craft?sslmode=disable"
 $env:LISTEN_ADDR = '127.0.0.1:8090'
 $env:COOKIE_SECURE = '0'
+$apiPath = (Resolve-Path 'backend/campuscraft.exe').Path
+$nodePath = (Get-Command node.exe).Source
 $children = @()
 try {
-    $children += Start-Process -FilePath (Resolve-Path 'backend/campuscraft.exe') -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $localDir 'api.log')
+    $children += Start-Process -FilePath $apiPath -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $localDir 'api.log')
     Remove-Item Env:DATABASE_URL,Env:CRAFT_DB_PASSWORD
-    $children += Start-Process -FilePath (Get-Command node.exe).Source -ArgumentList 'node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4189 --strictPort' -WorkingDirectory (Resolve-Path 'web') -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $localDir 'web.log')
-    $children | ForEach-Object { @{id=$_.Id; path=$_.Path; started=$_.StartTime.ToUniversalTime().Ticks.ToString()} } | ConvertTo-Json | Set-Content -LiteralPath $processes
+    $children += Start-Process -FilePath $nodePath -ArgumentList 'node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4189 --strictPort' -WorkingDirectory (Resolve-Path 'web') -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $localDir 'web.log')
+    $entries = for ($i = 0; $i -lt $children.Count; $i++) {
+        $child = $children[$i]
+        @{id=$child.Id; path=@($apiPath, $nodePath)[$i]; started=$child.StartTime.ToUniversalTime().Ticks.ToString()}
+    }
+    $entries | ConvertTo-Json | Set-Content -LiteralPath $processes
     for ($attempt=0; $attempt -lt 30; $attempt++) {
         if ($children.HasExited -contains $true) { throw 'Startup failed. Check .local logs.' }
         try {
