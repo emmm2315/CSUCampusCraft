@@ -22,6 +22,9 @@ const categories = ref<Category[]>([]),
   items = ref<Product[]>([]),
   latest = ref<Product[]>([]),
   detail = ref<Detail>();
+const graduation = computed(() =>
+  categories.value.find((c) => c.code === "GRADUATION" && !c.parent_id),
+);
 const themes = computed(() => categories.value.filter((c) => !c.parent_id));
 const filters = ref({
   theme: String(route.query.theme || ""),
@@ -167,7 +170,9 @@ function favorite(productId: number, save: boolean) {
         <RouterLink class="btn primary" to="/products">立即选购 ↗</RouterLink
         >　<RouterLink to="/topics">探索专题 →</RouterLink>
       </div>
-      <RouterLink class="art" to="/products?theme=5"
+      <RouterLink
+        class="art"
+        :to="graduation ? '/products?theme=' + graduation.id : '/products'"
         ><img src="/images/themes/graduation-box.svg" alt="毕业纪念礼盒"
       /></RouterLink>
     </section>
@@ -199,7 +204,12 @@ function favorite(productId: number, save: boolean) {
       </article></template
     >
     <template v-else>
-      <form class="row filters" v-if="!favorites" @submit.prevent="search">
+      <form
+        class="row filters"
+        :class="{ sticky: !home }"
+        v-if="!favorites"
+        @submit.prevent="search"
+      >
         <input
           v-model="filters.q"
           maxlength="120"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted } from "vue";
+import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { api } from "./api";
 import { useSession } from "./store";
@@ -100,23 +100,48 @@ watch(
   },
   { immediate: true },
 );
-onMounted(() => {
-  if (
-    !matchMedia("(prefers-reduced-motion: reduce)").matches &&
-    route.query.motion !== "calm"
-  )
-    window.addEventListener(
-      "scroll",
-      () =>
-        document.documentElement.style.setProperty(
-          "--shift",
-          Math.min(scrollY * 0.09, 36) + "px",
-        ),
-      { passive: true },
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+let frame = 0;
+function updateMotion() {
+  const calm = reduced.matches || route.query.motion === "calm";
+  const root = document.documentElement;
+  root.classList.toggle("calm", calm);
+  root.style.setProperty(
+    "--shift",
+    calm ? "0px" : Math.min(scrollY * 0.12, 42) + "px",
+  );
+  root.style.setProperty(
+    "--drift",
+    calm ? "0px" : -Math.min(scrollY * 0.06, 18) + "px",
+  );
+  frame = 0;
+}
+function schedule() {
+  if (!frame) frame = requestAnimationFrame(updateMotion);
+}
+const observer = new ResizeObserver(([item]) => {
+  if (item)
+    document.documentElement.style.setProperty(
+      "--bar-height",
+      item.target.getBoundingClientRect().height + "px",
     );
+});
+watch(() => route.query.motion, schedule);
+onMounted(() => {
+  observer.observe(document.querySelector("header")!);
+  updateMotion();
+  window.addEventListener("scroll", schedule, { passive: true });
+  reduced.addEventListener("change", schedule);
+});
+onUnmounted(() => {
+  observer.disconnect();
+  cancelAnimationFrame(frame);
+  window.removeEventListener("scroll", schedule);
+  reduced.removeEventListener("change", schedule);
 });
 </script>
 <template>
+  <a class="skip" href="#content">跳到主要内容</a>
   <header>
     <div class="wrap bar">
       <RouterLink class="brand" to="/"><b>CSU</b> CAMPUS CRAFT</RouterLink>
@@ -134,7 +159,7 @@ onMounted(() => {
       ><RouterLink v-else :to="prefix + '/login'">登录</RouterLink>
     </div>
   </header>
-  <main class="wrap">
+  <main id="content" tabindex="-1" class="wrap">
     <div v-if="notice" class="notice" role="alert">
       {{ notice }} <button @click="$router.go(0)">重新加载</button>
     </div>

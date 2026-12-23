@@ -46,11 +46,34 @@ try {
   await visit("/", ".hero");
   if (process.env.SHOTS)
     await page.screenshot({ path: process.env.SHOTS + "/home.png" });
+  await visit("/products", ".card");
+  assert.equal(await page.locator("article.card").count(), 12);
+  await page.getByRole("link", { name: "2", exact: true }).click();
+  await page.waitForURL(/page=2/);
+  await page.locator(".card").first().waitFor();
+  await visit("/?motion=calm", ".hero");
+  await page.evaluate(() => window.scrollTo(0, 320));
+  await page.waitForFunction(() =>
+    document.documentElement.classList.contains("calm"),
+  );
+  assert.equal(
+    await page.evaluate(() =>
+      document.documentElement.style.getPropertyValue("--shift"),
+    ),
+    "0px",
+  );
   await login("alice");
   await visit("/products/1", "img.cover");
   await page.getByRole("button", { name: "加入购物车" }).click();
   await page.waitForURL(base + "/cart");
   await page.locator("article").first().waitFor();
+  if (process.env.SHOTS)
+    await page.screenshot({ path: process.env.SHOTS + "/cart.png" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await visit("/cart", "article");
+  if (process.env.SHOTS)
+    await page.screenshot({ path: process.env.SHOTS + "/mobile.png" });
+  await page.setViewportSize({ width: 1366, height: 850 });
   while (await page.locator("article").count()) {
     const count = await page.locator("article").count();
     await page.getByRole("button", { name: "移除" }).first().click();
