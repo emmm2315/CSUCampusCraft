@@ -23,7 +23,7 @@ func applyProfile(r *service, in profileInput) any {
 
 type passwordInput struct{ Old, New, Repeat string }
 
-func applyPassword(r *service, in passwordInput) any {
+func validatePassword(in passwordInput) {
 	kinds := map[string]bool{}
 	for _, v := range in.New {
 		switch {
@@ -38,6 +38,9 @@ func applyPassword(r *service, in passwordInput) any {
 		}
 	}
 	require(len(kinds) >= 2 && len([]rune(in.New)) >= 8 && valid(in.New, 32) && len(in.New) <= 72 && in.New == in.Repeat && in.Old != in.New, 400, "请核对新密码和确认密码")
+}
+func applyPassword(r *service, in passwordInput) any {
+	validatePassword(in)
 	var old string
 	r.readHash(&old, r.uid)
 	require(bcrypt.CompareHashAndPassword([]byte(old), []byte(in.Old)) == nil, 400, "原密码错误")

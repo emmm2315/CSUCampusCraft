@@ -51,7 +51,7 @@ func requestLog(c *gin.Context) {
 }
 
 func report(c *gin.Context, f failure) {
-	code := map[int]string{400: "INVALID_INPUT", 401: "AUTH_REQUIRED", 403: "FORBIDDEN", 404: "NOT_FOUND", 409: "CONFLICT", 500: "INTERNAL_ERROR"}[f.status]
+	code := map[int]string{400: "INVALID_INPUT", 401: "AUTH_REQUIRED", 403: "FORBIDDEN", 404: "NOT_FOUND", 409: "CONFLICT", 500: "INTERNAL_ERROR", 503: "CHALLENGE_UNAVAILABLE"}[f.status]
 	c.JSON(f.status, M{"error": f.text, "code": code, "requestId": c.Writer.Header().Get("X-Request-ID")})
 }
 
@@ -74,6 +74,10 @@ func serve(cfg config) error {
 	if len(os.Args) > 1 && os.Args[1] == "migrate" {
 		return nil
 	}
-	server := http.Server{Addr: cfg.Address, Handler: newRouter(db, cfg.Secure), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 20 * time.Second, WriteTimeout: 30 * time.Second, IdleTimeout: 60 * time.Second}
+	v, err := challengeConfig()
+	if err != nil {
+		return err
+	}
+	server := http.Server{Addr: cfg.Address, Handler: configuredRouter(db, cfg.Secure, v), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 20 * time.Second, WriteTimeout: 30 * time.Second, IdleTimeout: 60 * time.Second}
 	return server.ListenAndServe()
 }

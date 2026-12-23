@@ -154,9 +154,12 @@ func (a routes) get(path string, f endpoint)  { a.route("GET", path, true, f) }
 func (a routes) post(path string, f endpoint) { a.route("POST", path, true, f) }
 func router(db *gorm.DB) *gin.Engine          { return newRouter(db, false) }
 func newRouter(db *gorm.DB, secure bool) *gin.Engine {
+	return configuredRouter(db, secure, challenge{})
+}
+func configuredRouter(db *gorm.DB, secure bool, v challenge) *gin.Engine {
 	a := routes{db, gin.New()}
 	a.e.SetTrustedProxies(nil)
-	a.e.Use(requestLog, func(c *gin.Context) { c.Set("secureCookie", secure) })
+	a.e.Use(requestLog, func(c *gin.Context) { c.Set("secureCookie", secure); c.Set("challenge", v) })
 	a.e.NoRoute(func(c *gin.Context) { report(c, failure{404, "接口不存在"}) })
 	for _, p := range []string{"", "/admin"} {
 		a.route("GET", p+"/session", false, session)
@@ -167,6 +170,7 @@ func newRouter(db *gorm.DB, secure bool) *gin.Engine {
 			return nil
 		})
 	}
+	a.route("POST", "/register", false, register)
 	a.catalog()
 	a.cart()
 	a.orders()

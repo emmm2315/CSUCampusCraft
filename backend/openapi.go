@@ -9,7 +9,8 @@ import (
 // The registered Gin paths determine the published operations. Fields with
 // a leading * are required. All write routes share the same CSRF header.
 var bodies = map[string]string{
-	"/login":                      "*username *password",
+	"/login":                      "*username *password turnstileToken",
+	"/register":                   "*username *password *repeat displayName turnstileToken",
 	"/favorites/:id":              "*save",
 	"/cart":                       "*productId *quantity",
 	"/cart/:id":                   "*quantity *version",
@@ -134,7 +135,7 @@ func document(routes gin.RoutesInfo) M {
 		if len(params) > 0 {
 			op["parameters"] = params
 		}
-		public := strings.HasSuffix(path, "/session") || strings.HasSuffix(path, "/login") || path == "/products" || path == "/products/:id" || path == "/categories"
+		public := path == "/register" || strings.HasSuffix(path, "/session") || strings.HasSuffix(path, "/login") || path == "/products" || path == "/products/:id" || path == "/categories"
 		if !public {
 			role := "CUSTOMER"
 			if strings.HasPrefix(path, "/admin/") {

@@ -163,6 +163,7 @@ func TestShop(t *testing.T) {
 	check(db.Exec("UPDATE product SET stock=1 WHERE id=1").Error)
 	race(t, db, a, b)
 	testAdmin(t, db, a, b, admin)
+	testRegistration(t, db)
 }
 func race(t *testing.T, db *gorm.DB, a, b *client) {
 	var wg sync.WaitGroup
