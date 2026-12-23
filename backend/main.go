@@ -169,6 +169,8 @@ func router(db *gorm.DB) *gin.Engine {
 	a.orders()
 	a.account()
 	a.admin()
+	spec := document(a.e.Routes())
+	a.e.GET("/api/openapi.json", func(c *gin.Context) { c.JSON(200, spec) })
 	return a.e
 }
 func openDB(dsn string) *gorm.DB {
