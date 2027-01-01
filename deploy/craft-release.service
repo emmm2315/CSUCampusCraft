@@ -1,0 +1,10 @@
+[Unit]
+Description=CampusCraft verified image release
+After=network-online.target docker.service caddy.service
+Requires=docker.service caddy.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/campuscraft/bin/release
+TimeoutStartSec=20min
+Nice=10

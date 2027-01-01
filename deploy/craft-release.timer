@@ -1,0 +1,8 @@
+[Unit]
+Description=Check for tested CampusCraft releases
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=3min
+RandomizedDelaySec=10
+[Install]
+WantedBy=timers.target
