@@ -2,7 +2,11 @@ services:
   postgres:
     ports: !reset []
   api:
-    build: ./backend
+    image: campuscraft-api:${CRAFT_REVISION:-local}
+    build:
+      context: ./backend
+      args:
+        REVISION: ${CRAFT_REVISION:-local}
     environment:
       DATABASE_URL: "postgres://craft:${CRAFT_DB_PASSWORD:?Set CRAFT_DB_PASSWORD}@postgres:5432/craft?sslmode=disable"
       LISTEN_ADDR: ":8090"
@@ -10,7 +14,10 @@ services:
       postgres:
         condition: service_healthy
   web:
+    image: campuscraft-web:${CRAFT_REVISION:-local}
     build:
+      args:
+        REVISION: ${CRAFT_REVISION:-local}
       context: .
       dockerfile: web/Dockerfile
     ports:

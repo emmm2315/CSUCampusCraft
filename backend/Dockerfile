@@ -12,3 +12,6 @@ COPY --from=build /campuscraft /campuscraft
 USER 65532:65532
 EXPOSE 8090
 ENTRYPOINT ["/campuscraft"]
+
+ARG REVISION=local
+LABEL org.opencontainers.image.revision=$REVISION

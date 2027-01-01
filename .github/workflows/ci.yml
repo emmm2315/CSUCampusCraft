@@ -81,6 +81,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
+      CRAFT_REVISION: ${{ github.sha }}
       COMPOSE_PROJECT_NAME: campus-ci
       COMPOSE_FILE: compose.yaml:compose.full.yaml
       CRAFT_WEB_PORT: '4190'
@@ -113,6 +114,20 @@ jobs:
           npx playwright install --with-deps chromium
       - run: npm run smoke
         working-directory: web
+      - name: Export the exact pair tested by Chromium
+        if: github.event_name == 'push' && github.ref == 'refs/heads/refactor/go-vue-postgres'
+        run: |
+          test "$(curl -fsS "$WEB_URL/revision.txt")" = "$GITHUB_SHA"
+          set -o pipefail
+          docker save "campuscraft-api:$GITHUB_SHA" "campuscraft-web:$GITHUB_SHA" | zstd -T2 -o campuscraft.tar.zst
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/refactor/go-vue-postgres'
+        with:
+          name: tested-images
+          path: campuscraft.tar.zst
+          compression-level: 0
+          retention-days: 2
+          if-no-files-found: error
       - name: Collect service logs
         if: failure() && env.CRAFT_DB_PASSWORD != ''
         run: docker compose logs --tail 60 api
@@ -126,3 +141,29 @@ jobs:
       - name: Remove ephemeral stack and test volume
         if: always() && env.CRAFT_DB_PASSWORD != ''
         run: docker compose down --volumes --remove-orphans
+
+  publish:
+    name: Publish tested release
+    if: github.event_name == 'push' && github.ref == 'refs/heads/refactor/go-vue-postgres' && github.repository == 'emmm2315/CSUCampusCraft'
+    needs: browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: tested-images
+      - name: Publish immutable revision and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="campus-$GITHUB_SHA"
+          sha256sum campuscraft.tar.zst > SHA256SUMS
+          if gh release view "$tag" --json isDraft --jq .isDraft | grep -qx false; then
+            gh release download "$tag" --pattern SHA256SUMS --dir existing
+            cmp existing/SHA256SUMS SHA256SUMS
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "CampusCraft ${GITHUB_SHA:0:12}" --notes "Linux amd64 API and web images tested together by run $GITHUB_RUN_ID." campuscraft.tar.zst SHA256SUMS
+          fi

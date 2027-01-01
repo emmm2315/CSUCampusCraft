@@ -12,3 +12,7 @@ RUN npm run build
 FROM nginx:alpine
 COPY web/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /src/web/dist /usr/share/nginx/html
+
+ARG REVISION=local
+LABEL org.opencontainers.image.revision=$REVISION
+RUN echo "$REVISION" > /usr/share/nginx/html/revision.txt
