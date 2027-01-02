@@ -1,0 +1,9 @@
+[Unit]
+Description=Schedule CampusCraft encrypted PostgreSQL backup
+
+[Timer]
+OnCalendar=*-*-* 00,06,12,18:17:00 Asia/Shanghai
+Persistent=true
+RandomizedDelaySec=90
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,20 @@
+[Unit]
+Description=CampusCraft isolated restore verification
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/campuscraft/ops
+ExecStart=/opt/campuscraft/ops/backup.sh verify
+TimeoutStartSec=15min
+UMask=0077
+Nice=15
+IOSchedulingClass=idle
+CPUQuota=35%
+MemoryMax=160M
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/campuscraft/ops /opt/campuscraft/sync.lock /var/backups/campuscraft
+Environment=PYTHONDONTWRITEBYTECODE=1
