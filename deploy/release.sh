@@ -67,6 +67,9 @@ else
   [[ $sha =~ ^[0-9a-f]{40}$ ]] || { echo "Awaiting successful CI"; exit 0; }
   if [[ "$current" == "$sha" ]]; then health "http://127.0.0.1:$active" "$sha"; echo "Healthy $sha"; exit 0; fi
   [[ $(head_sha) == "$sha" ]] || exit 0
+  # Leave disk headroom for the download and fail closed if backups are unavailable.
+  [[ $(df -B1 --output=avail "$state" | tail -1) -gt 2147483648 ]]
+  [[ -x /opt/campuscraft/ops/backup.sh ]] || { echo "Backup service missing" >&2; exit 1; }
   fetch "$api/releases/tags/campus-$sha" "$tmp/release"
   digest=$(jq -er '.assets[] | select(.name=="campuscraft.tar.zst") | .digest' "$tmp/release")
   [[ $digest =~ ^sha256:[0-9a-f]{64}$ ]]
@@ -76,6 +79,8 @@ else
   for part in api web; do
     [[ $(docker image inspect "campuscraft-$part:$sha" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}') == "$sha" ]]
   done
+  # Wait for the verified dump before replacing the standby or running migrations.
+  systemctl start craft-backup.service
   port=4191
   if [[ $active == 4191 ]]; then port=4192; fi
   net=craft-slot-$port
@@ -87,16 +92,24 @@ else
     fi
   done
   docker network inspect "$net" >/dev/null 2>&1 || docker network create "$net"
-  docker create --name "craft-api-$port" --label app=campuscraft --label revision="$sha" --network "$net" --network-alias api --restart unless-stopped --memory 384m --cpus 1 --cap-drop ALL --read-only --security-opt no-new-privileges --env-file api.env "campuscraft-api:$sha"
+  log_opts=(--log-driver json-file --log-opt max-size=10m --log-opt max-file=3)
+  docker create "${log_opts[@]}" --name "craft-api-$port" --label app=campuscraft --label revision="$sha" --network "$net" --network-alias api --restart unless-stopped --memory 384m --cpus 1 --cap-drop ALL --read-only --security-opt no-new-privileges --env-file api.env "campuscraft-api:$sha"
   docker network connect craft-private "craft-api-$port"
   docker start "craft-api-$port"
-  docker run -d --name "craft-web-$port" --label app=campuscraft --label revision="$sha" --network "$net" --restart unless-stopped --memory 96m --cpus 0.5 -p "127.0.0.1:$port:80" "campuscraft-web:$sha"
+  docker run -d "${log_opts[@]}" --name "craft-web-$port" --label app=campuscraft --label revision="$sha" --network "$net" --restart unless-stopped --memory 96m --cpus 0.5 -p "127.0.0.1:$port:80" "campuscraft-web:$sha"
   for i in {1..30}; do
     if health "http://127.0.0.1:$port" "$sha" 2>/dev/null; then break; fi
     sleep 1
   done
   health "http://127.0.0.1:$port" "$sha"
   [[ $(head_sha) == "$sha" ]] || exit 0
+fi
+# Prepopulate the incoming web slot with the existing heartbeat; do not
+# manufacture a new timestamp while the monitor is paused by the release lock.
+if [[ -f ops/status.json && "$port" =~ ^419[12]$ ]]; then
+  [[ $(docker inspect "craft-web-$port" --format '{{index .Config.Labels "app"}} {{index .Config.Labels "revision"}}') == "campuscraft $sha" ]]
+  jq -ec '{checked, faults: ((((.last_failure // {}) | keys) + .faults) | unique)}' ops/status.json | docker exec -i "craft-web-$port" sh -ec \
+    'cd /usr/share/nginx/html; cat > .health.tmp; mv .health.tmp craft-health.json'
 fi
 route "$active" "$port"
 if ! health "https://$site" "$sha"; then

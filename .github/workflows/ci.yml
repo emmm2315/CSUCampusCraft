@@ -39,6 +39,12 @@ jobs:
         with:
           go-version-file: backend/go.mod
           cache-dependency-path: backend/go.sum
+      - name: Check backup, alert and cleanup safeguards
+        working-directory: .
+        run: |
+          bash -n deploy/ops/backup.sh
+          bash -n deploy/release.sh
+          python3 -B deploy/ops/test_ops.py -v
       - name: Verify formatting and dependencies
         run: |
           go mod download
