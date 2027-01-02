@@ -23,6 +23,7 @@ function stopWaiting() {
 }
 function scriptFailed() {
   stopWaiting();
+  retry = true;
   script?.remove();
   fail();
 }
@@ -73,6 +74,7 @@ function reset() {
   }
 }
 let script: HTMLScriptElement | undefined;
+let retry = false;
 function load() {
   if (window.turnstile) {
     render();
@@ -90,6 +92,17 @@ function load() {
     script.id = "cf-turnstile";
     script.src =
       "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    // Chromium can coalesce a second request with a stalled first download.
+    // Use Turnstile's onload callback on retries for a distinct script URL.
+    if (retry) {
+      const callback = "craftReady" + Date.now();
+      const callbacks = window as unknown as Record<string, () => void>;
+      callbacks[callback] = render;
+      listeners.signal.addEventListener("abort", () => {
+        delete callbacks[callback];
+      });
+      script.src += "&onload=" + callback;
+    }
     script.async = true;
     document.head.appendChild(script);
   }

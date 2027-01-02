@@ -61,33 +61,43 @@ try {
   await prior.close();
   console.log("PASS retired login chunk recovery");
 
-  // A failed verification script must allow retry without submitting credentials.
-  const stalled = await browser.newPage();
-  stalled.setDefaultTimeout(8000);
-  await stalled.route("**/api/v1/session", (route) =>
-    route.fulfill({ json: { user: null, quantity: 0, siteKey: "test-only" } }),
-  );
-  let loads = 0;
-  await stalled.route("https://challenges.cloudflare.com/**", async (route) => {
-    loads++;
-    if (loads === 1) await route.abort();
-    else
-      await route.fulfill({
-        contentType: "application/javascript",
-        body: "window.turnstile={render(el){el.textContent='Verification loaded';return 'test'},remove(){}}",
-      });
-  });
-  await stalled.goto(base + "/login");
-  await stalled.getByLabel("用户名").fill("kept_input");
-  await stalled.getByRole("button", { name: "重新验证" }).click();
-  await stalled.getByText("Verification loaded").waitFor();
-  assert.equal(await stalled.getByLabel("用户名").inputValue(), "kept_input");
-  assert.equal(
-    await stalled.locator("form button[type=submit]").isDisabled(),
-    true,
-  );
-  await stalled.close();
-  console.log("PASS verification retry keeps login disabled until verified");
+  // Simulate both blocked scripts and hanging downloads without a real provider.
+  for (const failure of ["blocked", "stalled"]) {
+    const stalled = await browser.newPage();
+    stalled.setDefaultTimeout(8000);
+    await stalled.route("**/api/v1/session", (route) =>
+      route.fulfill({
+        json: { user: null, quantity: 0, siteKey: "test-only" },
+      }),
+    );
+    let loads = 0;
+    await stalled.route(
+      "https://challenges.cloudflare.com/**",
+      async (route) => {
+        if (++loads === 1) {
+          if (failure === "blocked") await route.abort();
+          return;
+        }
+        await route.fulfill({
+          contentType: "application/javascript",
+          body: "window.turnstile={render(el){el.textContent='Verification loaded';return 'test'},remove(){}}",
+        });
+      },
+    );
+    await stalled.goto(base + "/login", { waitUntil: "domcontentloaded" });
+    await stalled.getByLabel("用户名").fill("kept_input");
+    await stalled
+      .getByRole("button", { name: "重新验证" })
+      .click({ timeout: 20000 });
+    await stalled.getByText("Verification loaded").waitFor();
+    assert.equal(await stalled.getByLabel("用户名").inputValue(), "kept_input");
+    assert.equal(
+      await stalled.locator("form button[type=submit]").isDisabled(),
+      true,
+    );
+    await stalled.close();
+    console.log("PASS verification retry after " + failure + " script");
+  }
   await visit("/", ".hero");
   if (process.env.SHOTS)
     await page.screenshot({ path: process.env.SHOTS + "/home.png" });
