@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-func login(r *request) any {
+func prepareLogin(r *request) endpoint {
 	var in struct{ Username, Password, TurnstileToken string }
 	r.bind(&in)
 	require(valid(in.Username, 50) && in.Password != "", 400, "请输入用户名和密码")
@@ -15,18 +15,20 @@ func login(r *request) any {
 		action = "admin_login"
 	}
 	r.MustGet("challenge").(challenge).verify(r.Request.Context(), in.TurnstileToken, action)
-	var user struct {
-		ID   int64
-		Hash string
+	return func(r *request) any {
+		var user struct {
+			ID   int64
+			Hash string
+		}
+		r.scan(&user, "SELECT id,password_hash AS hash FROM store_user WHERE lower(username)=lower(?) AND role=? AND status='ENABLED' FOR UPDATE", strings.TrimSpace(in.Username), r.role)
+		require(user.ID > 0 && bcrypt.CompareHashAndPassword([]byte(user.Hash), []byte(in.Password)) == nil, 401, "账号或密码不正确")
+		return establish(r, user.ID)
 	}
-	r.scan(&user, "SELECT id,password_hash AS hash FROM store_user WHERE lower(username)=lower(?) AND role=? AND status='ENABLED' FOR UPDATE", strings.TrimSpace(in.Username), r.role)
-	require(user.ID > 0 && bcrypt.CompareHashAndPassword([]byte(user.Hash), []byte(in.Password)) == nil, 401, "账号或密码不正确")
-	return establish(r, user.ID)
 }
 
 var usernamePattern = regexp.MustCompile(`^[A-Za-z0-9_]{3,32}$`)
 
-func register(r *request) any {
+func prepareRegistration(r *request) endpoint {
 	var in struct{ Username, Password, Repeat, DisplayName, TurnstileToken string }
 	r.bind(&in)
 	in.Username = strings.TrimSpace(in.Username)
@@ -40,9 +42,11 @@ func register(r *request) any {
 	r.MustGet("challenge").(challenge).verify(r.Request.Context(), in.TurnstileToken, "register")
 	hash, err := bcrypt.GenerateFromPassword([]byte(in.Password), bcrypt.DefaultCost)
 	check(err)
-	var id int64
-	require(r.scan(&id, "INSERT INTO store_user(username,display_name,password_hash,role,status) VALUES(?,?,?,'CUSTOMER','ENABLED') ON CONFLICT DO NOTHING RETURNING id", in.Username, in.DisplayName, string(hash)), 409, "用户名已被使用，请换一个")
-	return establish(r, id)
+	return func(r *request) any {
+		var id int64
+		require(r.scan(&id, "INSERT INTO store_user(username,display_name,password_hash,role,status) VALUES(?,?,?,'CUSTOMER','ENABLED') ON CONFLICT DO NOTHING RETURNING id", in.Username, in.DisplayName, string(hash)), 409, "用户名已被使用，请换一个")
+		return establish(r, id)
+	}
 }
 func establish(r *request, userID int64) any {
 	t := random()

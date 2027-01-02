@@ -63,7 +63,11 @@ func (r *request) bind(v any) {
 
 type endpoint func(*request) any
 
-func wrap(db *gorm.DB, role string, private bool, fn endpoint) gin.HandlerFunc {
+// Prepare credentials and contact external services before taking a connection.
+// The returned handler still runs inside the normal session transaction.
+type prepareEndpoint func(*request) endpoint
+
+func wrap(db *gorm.DB, role string, private bool, prepare prepareEndpoint) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		c.Header("Cache-Control", "no-store")
 		defer func() {
@@ -96,6 +100,7 @@ func wrap(db *gorm.DB, role string, private bool, fn endpoint) gin.HandlerFunc {
 		}
 		r := &request{Context: c, service: &service{role: role}, cookie: "craft_" + role}
 		r.token, _ = c.Cookie(r.cookie)
+		fn := prepare(r)
 		var out any
 		err := db.WithContext(c.Request.Context()).Transaction(func(tx *gorm.DB) error {
 			r.repository = &repository{db: tx}
@@ -144,11 +149,14 @@ type routes struct {
 }
 
 func (a routes) route(method, path string, private bool, f endpoint) {
+	a.preparedRoute(method, path, private, func(*request) endpoint { return f })
+}
+func (a routes) preparedRoute(method, path string, private bool, prepare prepareEndpoint) {
 	role := "CUSTOMER"
 	if strings.HasPrefix(path, "/admin/") {
 		role = "ADMIN"
 	}
-	a.e.Handle(method, "/api/v1"+path, wrap(a.db, role, private, f))
+	a.e.Handle(method, "/api/v1"+path, wrap(a.db, role, private, prepare))
 }
 func (a routes) get(path string, f endpoint)  { a.route("GET", path, true, f) }
 func (a routes) post(path string, f endpoint) { a.route("POST", path, true, f) }
@@ -163,14 +171,14 @@ func configuredRouter(db *gorm.DB, secure bool, v challenge) *gin.Engine {
 	a.e.NoRoute(func(c *gin.Context) { report(c, failure{404, "接口不存在"}) })
 	for _, p := range []string{"", "/admin"} {
 		a.route("GET", p+"/session", false, session)
-		a.route("POST", p+"/login", false, login)
+		a.preparedRoute("POST", p+"/login", false, prepareLogin)
 		a.post(p+"/logout", func(r *request) any {
 			r.exec("DELETE FROM web_session WHERE token=?", r.token)
 			r.setCookie("", -1)
 			return nil
 		})
 	}
-	a.route("POST", "/register", false, register)
+	a.preparedRoute("POST", "/register", false, prepareRegistration)
 	a.catalog()
 	a.cart()
 	a.orders()

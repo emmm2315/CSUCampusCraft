@@ -13,8 +13,13 @@ type mockVerify func(*http.Request) (*http.Response, error)
 
 func (m mockVerify) RoundTrip(req *http.Request) (*http.Response, error) { return m(req) }
 func testRegistration(t *testing.T, db *gorm.DB) {
+	pool, err := db.DB()
+	check(err)
 	action, host, success := "register", "craft.example.org", true
 	v := challenge{Site: "public", Secret: "private", Host: host, client: &http.Client{Transport: mockVerify(func(req *http.Request) (*http.Response, error) {
+		if n := pool.Stats().InUse; n != 0 {
+			t.Errorf("external verification holds %d PostgreSQL connections", n)
+		}
 		if req.URL.Host != "challenges.cloudflare.com" || req.FormValue("response") != "sample" || req.FormValue("secret") != "private" {
 			t.Fatal("unexpected verification request")
 		}
