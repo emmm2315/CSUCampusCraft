@@ -46,6 +46,27 @@ class OpsTests(unittest.TestCase):
         self.assertIsNone(ops.memory_limit("max\n"))
         self.assertEqual(ops.memory_limit("402653184\n"), 402653184)
 
+    def test_corrupt_restart_counter_is_replaced_even_when_it_raises_an_alarm(self):
+        stats = {}
+        with patch.object(ops, "inspect", return_value="a"*64 + " 3"), \
+                patch.object(Path, "read_text", side_effect=["100", "max", "inactive_file 10"] * 2):
+            previous = {"id": "a"*12, "restarts": "broken"}
+            with self.assertRaisesRegex(ValueError, "restart counter"):
+                ops.sample_container("craft-db", previous, stats)
+            self.assertEqual(stats["craft-db"]["restarts"], 3)
+            self.assertEqual(stats["craft-db"]["working_bytes"], 90)
+            ops.sample_container("craft-db", stats["craft-db"], stats)
+
+    def test_missing_memory_does_not_lose_the_restart_baseline(self):
+        stats = {}
+        with patch.object(ops, "inspect", return_value="a"*64 + " 2"), \
+                patch.object(Path, "read_text", side_effect=[FileNotFoundError(), "10", "max", ""]):
+            with self.assertRaises(FileNotFoundError):
+                ops.sample_container("craft-db", {"id": "a"*12, "restarts": 2}, stats)
+            self.assertEqual(stats["craft-db"], {"id": "a"*12, "restarts": 2})
+            ops.sample_container("craft-db", stats["craft-db"], stats)
+            self.assertEqual(stats["craft-db"]["working_bytes"], 10)
+
     def test_invalid_calendar_dates_are_never_cleanup_targets(self):
         junk = ["craft-20270230T010000Z", "craft-20270101T250000Z", "craft-2027011T120000Z"]
         now = datetime(2027, 5, 1, tzinfo=timezone.utc)

@@ -221,6 +221,26 @@ def memory_limit(raw):
     return None if raw.strip() == "max" else int(raw)
 
 
+def sample_container(name, prior, stats):
+    identity, restarts = inspect(name, "{{.Id}} {{.RestartCount}}").split()
+    require(re.fullmatch("[0-9a-f]{64}", identity), "invalid container ID")
+    if not isinstance(prior, dict) or prior.get("id") != identity[:12]:
+        prior = {}
+    count = int(restarts)
+    previous = prior.get("restarts", 0)
+    # Keep the restart baseline even if reading this container's cgroup fails.
+    stats[name] = {"id": identity[:12], "restarts": count}
+    cg = Path("/sys/fs/cgroup/system.slice") / ("docker-" + identity + ".scope")
+    used = int((cg / "memory.current").read_text())
+    limit = memory_limit((cg / "memory.max").read_text())
+    cache = dict(line.split() for line in (cg / "memory.stat").read_text().splitlines())
+    working = max(0, used - int(cache.get("inactive_file", 0)))
+    stats[name].update(working_bytes=working, limit=limit)
+    # Preserve this sample even when the prior counter was corrupt.
+    require(type(previous) is int and 0 <= previous and count <= previous, "restart counter")
+    require(limit is None or working <= limit * 0.9, "memory")
+
+
 def saved_heartbeat():
     state = prior_state(OPS / "status.json", set())
     require(type(state.get("checked")) is int, "invalid heartbeat")
@@ -288,24 +308,9 @@ def check():
         port, sha = slots()[0]
         stats = {}
         measures["containers"] = stats
-        high = False
+        previous = old.get("metrics", {}).get("containers", {})
         for name in [*pair(port, sha), "craft-db"]:
-            identity, restarts = inspect(name, "{{.Id}} {{.RestartCount}}").split()
-            require(re.fullmatch("[0-9a-f]{64}", identity), "invalid container ID")
-            cg = Path("/sys/fs/cgroup/system.slice") / ("docker-" + identity + ".scope")
-            used = int((cg / "memory.current").read_text())
-            limit = memory_limit((cg / "memory.max").read_text())
-            cache = dict(line.split() for line in (cg / "memory.stat").read_text().splitlines())
-            working = max(0, used - int(cache.get("inactive_file", 0)))
-            prior = old.get("metrics", {}).get("containers", {}).get(name, {})
-            if not isinstance(prior, dict) or prior.get("id") != identity[:12]:
-                prior = {}
-            restart_count = int(restarts)
-            spike = restart_count - prior.get("restarts", 0)
-            stats[name] = {"id": identity[:12], "working_bytes": working, "limit": limit,
-                           "restarts": restart_count}
-            high |= (limit is not None and working > limit * 0.9) or spike > 0
-        require(not high, "memory or restart")
+            probe("runtime", lambda n=name: sample_container(n, previous.get(n), stats))
 
     def logs():
         port, sha = slots()[0]
