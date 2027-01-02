@@ -1,0 +1,9 @@
+[Unit]
+Description=Schedule CampusCraft scoped image retention
+
+[Timer]
+OnCalendar=*-*-* 04:07:00 Asia/Shanghai
+Persistent=true
+RandomizedDelaySec=90
+[Install]
+WantedBy=timers.target
