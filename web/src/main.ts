@@ -2,6 +2,7 @@ import { createPinia } from "pinia";
 import { createApp } from "vue";
 import { createRouter, createWebHistory } from "vue-router";
 import App from "./App.vue";
+import { useSessionStore } from "./store";
 import "./style.css";
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -57,4 +58,17 @@ const router = createRouter({
   ],
   scrollBehavior: (_to, _from, pos) => pos || { top: 0 },
 });
-createApp(App).use(createPinia()).use(router).mount("#app");
+// Keep form data intact until the visitor chooses to reload a missing chunk.
+const pinia = createPinia();
+router.onError((error, to) => {
+  if (
+    !/dynamically imported module|module script|preload CSS|loading chunk/i.test(
+      error.message,
+    )
+  )
+    return;
+  const session = useSessionStore(pinia);
+  session.retryPath = router.resolve(to.fullPath).href;
+  session.notice = "页面资源加载失败，可能已发布新版本。请重新加载目标页面。";
+});
+createApp(App).use(pinia).use(router).mount("#app");

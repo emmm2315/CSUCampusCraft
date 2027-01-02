@@ -4,7 +4,7 @@ import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { api } from "./api";
 import { useSession } from "./store";
-const { auth, refresh, notice, run, reset } = useSession();
+const { auth, refresh, notice, run, reset, retryPath } = useSession();
 const route = useRoute(),
   router = useRouter();
 const admin = computed(
@@ -55,6 +55,7 @@ watch(
   async () => {
     const current = ++seq;
     ready.value = false;
+    retryPath.value = "";
     notice.value = "";
 
     try {
@@ -65,6 +66,7 @@ watch(
       if (route.meta.private && !auth.value.user) return enter();
       ready.value = true;
     } catch (e) {
+      if (seq !== current) return;
       notice.value = "连接失败，请检查 API 后重试";
     }
   },

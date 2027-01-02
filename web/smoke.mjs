@@ -43,6 +43,51 @@ try {
     await page.locator("form button[type=submit]").click();
     await page.waitForURL(base + (prefix || "/"));
   }
+  // Simulate a tab running an earlier build whose login chunk was retired.
+  const prior = await browser.newPage();
+  prior.setDefaultTimeout(8000);
+  await prior.goto(base + "/");
+  await prior.locator(".hero").waitFor();
+  await prior.route("**/assets/Access-*.js", (route) =>
+    route.fulfill({ status: 404, body: "" }),
+  );
+  await prior.getByRole("link", { name: "登录", exact: true }).click();
+  const reload = prior.getByRole("link", { name: "重新加载", exact: true });
+  await reload.waitFor();
+  assert.equal(await reload.getAttribute("href"), "/login");
+  await prior.unroute("**/assets/Access-*.js");
+  await reload.click();
+  await prior.locator("input[autocomplete=username]").waitFor();
+  await prior.close();
+  console.log("PASS retired login chunk recovery");
+
+  // A failed verification script must allow retry without submitting credentials.
+  const stalled = await browser.newPage();
+  stalled.setDefaultTimeout(8000);
+  await stalled.route("**/api/v1/session", (route) =>
+    route.fulfill({ json: { user: null, quantity: 0, siteKey: "test-only" } }),
+  );
+  let loads = 0;
+  await stalled.route("https://challenges.cloudflare.com/**", async (route) => {
+    loads++;
+    if (loads === 1) await route.abort();
+    else
+      await route.fulfill({
+        contentType: "application/javascript",
+        body: "window.turnstile={render(el){el.textContent='Verification loaded';return 'test'},remove(){}}",
+      });
+  });
+  await stalled.goto(base + "/login");
+  await stalled.getByLabel("用户名").fill("kept_input");
+  await stalled.getByRole("button", { name: "重新验证" }).click();
+  await stalled.getByText("Verification loaded").waitFor();
+  assert.equal(await stalled.getByLabel("用户名").inputValue(), "kept_input");
+  assert.equal(
+    await stalled.locator("form button[type=submit]").isDisabled(),
+    true,
+  );
+  await stalled.close();
+  console.log("PASS verification retry keeps login disabled until verified");
   await visit("/", ".hero");
   if (process.env.SHOTS)
     await page.screenshot({ path: process.env.SHOTS + "/home.png" });

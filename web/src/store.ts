@@ -7,6 +7,7 @@ export const useSessionStore = defineStore("session", () => {
     user: null,
     quantity: 0,
   });
+  const retryPath = ref("");
   const notice = ref(""),
     busy = ref(false);
 
@@ -28,6 +29,7 @@ export const useSessionStore = defineStore("session", () => {
   async function run(fn: () => Promise<void>) {
     if (busy.value) return;
     busy.value = true;
+    retryPath.value = "";
     notice.value = "";
     try {
       await fn();
@@ -38,7 +40,7 @@ export const useSessionStore = defineStore("session", () => {
     }
   }
 
-  return { auth, notice, busy, refresh, run, reset };
+  return { auth, notice, busy, refresh, run, reset, retryPath };
 });
 export function useSession() {
   const store = useSessionStore();
