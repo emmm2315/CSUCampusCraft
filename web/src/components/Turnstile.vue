@@ -1,5 +1,6 @@
-<script setup lang="ts">
-import { onMounted, onBeforeUnmount, ref } from "vue";
+<script lang="ts">
+// Shared across login, registration and admin login in this tab. Removing a
+// timed-out script does not necessarily cancel its underlying browser request.
 interface Turnstile {
   render(el: HTMLElement, options: Record<string, unknown>): string;
   remove(id: string): void;
@@ -10,6 +11,11 @@ declare global {
     turnstile?: Turnstile;
   }
 }
+let downloadFailed = false;
+</script>
+
+<script setup lang="ts">
+import { onMounted, onBeforeUnmount, ref } from "vue";
 const props = defineProps<{ site: string; action: string }>();
 const token = defineModel<string>({ required: true });
 const slot = ref<HTMLElement>();
@@ -23,7 +29,7 @@ function stopWaiting() {
 }
 function scriptFailed() {
   stopWaiting();
-  retry = true;
+  downloadFailed = true;
   script?.remove();
   fail();
 }
@@ -38,6 +44,7 @@ function render() {
   stopWaiting();
   if (!slot.value || id !== undefined) return;
   if (!window.turnstile) return scriptFailed();
+  downloadFailed = false;
   try {
     id = window.turnstile.render(slot.value, {
       sitekey: props.site,
@@ -64,7 +71,7 @@ function reset() {
   failed.value = false;
   if (id === undefined || !window.turnstile) {
     id = undefined;
-    load();
+    load(true);
     return;
   }
   try {
@@ -74,15 +81,14 @@ function reset() {
   }
 }
 let script: HTMLScriptElement | undefined;
-let retry = false;
-function load() {
+function load(retry = false) {
   if (window.turnstile) {
     render();
     return;
   }
-  script =
-    document.querySelector<HTMLScriptElement>("#cf-turnstile") ||
-    document.createElement("script");
+  const pending = document.querySelector<HTMLScriptElement>("#cf-turnstile");
+  if (!pending && downloadFailed && !retry) return fail();
+  script = pending || document.createElement("script");
   listeners = new AbortController();
   const options = { once: true, signal: listeners.signal };
   script.addEventListener("load", render, options);
@@ -114,7 +120,7 @@ function load() {
     document.head.appendChild(script);
   }
 }
-onMounted(load);
+onMounted(() => load());
 onBeforeUnmount(() => {
   stopWaiting();
   if (id !== undefined) window.turnstile?.remove(id);

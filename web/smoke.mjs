@@ -96,6 +96,13 @@ try {
         .getByRole("button", { name: "重新验证" })
         .waitFor({ timeout: 10000 });
       assert.equal(loads, 1);
+      // After the timeout the next form must offer retry immediately.
+      await stalled.getByRole("link", { name: /立即登录/ }).click();
+      await stalled.getByRole("heading", { name: "欢迎回来" }).waitFor();
+      await stalled
+        .getByRole("button", { name: "重新验证" })
+        .waitFor({ timeout: 2500 });
+      assert.equal(loads, 1);
     }
     await stalled.getByLabel("用户名").fill("kept_input");
     await stalled
