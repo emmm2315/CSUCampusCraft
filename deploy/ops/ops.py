@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 import retention
@@ -20,6 +21,9 @@ STORE = Path("/var/backups/campuscraft")
 REV = re.compile(r"[0-9a-f]{40}")
 TAG = re.compile(r"campuscraft-(api|web):([0-9a-f]{40})")
 SITE = "https://craft.emmm2315.com"
+REPO = "emmm2315/CSUCampusCraft"
+HEALTH_RUNS = (f"https://api.github.com/repos/{REPO}/actions/workflows/"
+               "campus-health.yml/runs?branch=main&status=failure&per_page=8")
 MIB = 1024 ** 2
 FAULTS = {"database", "disk", "backup", "restore", "cleanup", "timers", "https", "runtime", "standby"}
 
@@ -190,10 +194,44 @@ def transitions(previous, faults):
     return sorted(faults - old), sorted(old - faults)
 
 
-def latch_faults(previous, current, now):
-    recent = {k: t for k, t in previous.items() if 0 <= now - t < 1200}
-    recent.update({k: now for k in current})
-    return recent
+def last_failed_probe(now):
+    # Read public metadata only. A previous success, cancellation, unrelated CI
+    # failure or a run that began before detection cannot acknowledge an alarm.
+    newest = 0
+    try:
+        for item in json.loads(fetch(HEALTH_RUNS))["workflow_runs"]:
+            if (item.get("repository", {}).get("full_name") != REPO
+                    or item.get("path") != ".github/workflows/campus-health.yml"
+                    or item.get("head_branch") != "main" or item.get("run_attempt") != 1
+                    or item.get("status") != "completed" or item.get("conclusion") != "failure"
+                    or item.get("event") not in ("schedule", "workflow_dispatch")
+                    or item.get("actor", {}).get("login") != REPO.split("/")[0]):
+                continue
+            start = datetime.fromisoformat(item["run_started_at"])
+            if start.tzinfo and newest < start.timestamp() <= now:
+                newest = int(start.timestamp())
+    except (OSError, ValueError, TypeError, AttributeError, KeyError, OverflowError,
+            subprocess.SubprocessError):
+        return 0
+    return newest
+
+
+def latch_faults(previous, current, now, ongoing=()):
+    # Keep one start time per incident. The next scheduled workflow can be
+    # hours late. Query GitHub only while a recovered incident awaits a run.
+    pending = {k: min(t, now) for k, t in previous.items()}
+    for code in current:
+        if code not in ongoing or code not in pending:
+            pending[code] = now
+    if pending.keys() - current:
+        acknowledged = last_failed_probe(now)
+        pending = {k: t for k, t in pending.items() if k in current or t >= acknowledged}
+    return pending
+
+
+def heartbeat_gap(old, now):
+    checked = old.get("checked")
+    return type(checked) is int and now - checked > 600
 
 
 def prior_state(path, faults):
@@ -253,6 +291,8 @@ def check():
     faults, measures = set(), {}
     path = OPS / "status.json"
     old = prior_state(path, faults)
+    if heartbeat_gap(old, now):
+        faults.add("timers")
 
     def probe(label, fn):
         try:
@@ -356,7 +396,7 @@ def check():
     if closed:
         print("<5>RECOVERED", ",".join(closed), flush=True)
     # A short outage must survive until the next external health run.
-    recent_faults = latch_faults(old.get("last_failure", {}), faults, now)
+    recent_faults = latch_faults(old.get("last_failure", {}), faults, now, old.get("faults", []))
     state = {"checked": now, "faults": sorted(faults), "metrics": measures,
              "last_failure": recent_faults}
     atomic(path, json.dumps(state, indent=2) + "\n")

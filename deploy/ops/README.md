@@ -33,7 +33,9 @@ sudo /opt/campuscraft/ops/ops.py cleanup
 - `runtime` 检查活动应用与数据库内存工作集超过上限的 90%、重启次数增加、当前日志达到 100 MiB，或 API 最近 5 分钟的最多 2,000 条记录中至少 5 条 5xx。未设内存上限的容器只记录用量。上次状态文件损坏时会记录一次告警并用新采样重建。
 - `disk` 检查项目、备份及 Docker 目录所在文件系统可用空间不超过 4 GiB、可用 inode 不超过 5 万、项目备份密文达到 1 GiB，或备份临时目录滞留超过 20 分钟。`backup` 检查最新备份完整性、密钥权限及 8 小时时限。`restore` 和 `cleanup` 的时限分别是 8 天和 2 天。发布暂停或等锁超过两分钟时，清理会跳过，保留上次真正成功的时间。
 - `timers` 先查上述定时器、各项服务的 Result 和 deployment/paused。手动回滚后会暂停发布，需查明原因再恢复。
-- 本机 status.json 的 faults 反映当前问题，journal 只在状态变化时记录 ALERT 和 RECOVERED。公网只提供检查时间和固定故障码，短暂故障最后一次出现后再保留 20 分钟，期间可能有多次失败通知。私有 history.jsonl 超过 4 MiB 轮换一次。
+- 本机 status.json 的 faults 反映当前问题，journal 只在状态变化时记录 ALERT 和 RECOVERED。私有 history.jsonl 超过 4 MiB 轮换一次。若相邻采样间隔超过 10 分钟，恢复采样后报告一次 timers。
+- GitHub 调度可能延迟数小时。公网心跳保留当前和待通知的故障码，last_failure 按类别记录本次故障首次发现时间。故障恢复后，监控只读查询[该工作流的公开运行记录](https://docs.github.com/en/rest/actions/workflow-runs#list-workflow-runs-for-a-workflow)，直到确认仓库所有者的 main 分支定时或手动检查在发现故障后启动且失败，才清除这类待通知记录。同类故障复发会重新计时。查询失败时保留待通知记录。正常期间不查询此接口，无需向服务器提供 GitHub 令牌。
+- 收到告警时若本机 faults 已为空，先核对近期 RECOVERED 和 [GitHub 的失败记录](https://github.com/emmm2315/CSUCampusCraft/actions/workflows/campus-health.yml)。GitHub API 有缓存，等一到两次本地采样再复查。持续故障仍可能产生多次通知。工作流失败记录不能证明个人邮箱已收件。[定时调度限制](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)和[通知规则](https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs)由 GitHub 管理。
 
 ## 备份与恢复
 
