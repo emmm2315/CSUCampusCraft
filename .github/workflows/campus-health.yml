@@ -1,0 +1,73 @@
+name: CampusCraft production health
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/campus-health.yml']
+
+permissions: {}
+
+concurrency:
+  group: campuscraft-production-health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    if: github.repository == 'emmm2315/CSUCampusCraft' && github.ref == 'refs/heads/main'
+    name: HTTPS, application and backup heartbeat
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the live storefront independently of the server timer
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          import sys
+          import time
+          import urllib.request
+
+          base = "https://craft.emmm2315.com"
+          def read(path):
+              req = urllib.request.Request(base + path, headers={"Cache-Control": "no-cache"})
+              with urllib.request.urlopen(req, timeout=8) as response:
+                  if response.status != 200 or response.url != base + path:
+                      raise ValueError("Unexpected redirect or HTTP status")
+                  return response.read(1048576).decode()
+
+          def verify():
+              if 'id="app"' not in read("/login"):
+                  raise ValueError("Login page unavailable")
+              if not re.fullmatch("[0-9a-f]{40}", read("/revision.txt").strip()):
+                  raise ValueError("Release marker unavailable")
+              if not isinstance(json.loads(read("/api/v1/categories")), list):
+                  raise ValueError("Catalog unavailable")
+              if not json.loads(read("/api/v1/session")).get("siteKey"):
+                  raise ValueError("Login verification unavailable")
+              status = json.loads(read("/craft-health.json?ts=" + str(int(time.time()))))
+              if not -60 <= time.time() - status["checked"] <= 600:
+                  raise ValueError("Server heartbeat expired")
+              if status["faults"] != []:
+                  known = {"database", "disk", "backup", "restore", "cleanup",
+                           "timers", "https", "runtime", "standby"}
+                  codes = sorted(known.intersection(status["faults"]))
+                  raise ValueError("Server alarms: " + ", ".join(codes or ["unknown"]))
+              return status["checked"]
+
+          for attempt in range(3):
+              try:
+                  checked = verify()
+                  print("CampusCraft healthy. Server heartbeat:", checked)
+                  break
+              except Exception as exc:
+                  message = str(exc) if type(exc) is ValueError else type(exc).__name__
+                  if attempt == 2:
+                      print("::error::CampusCraft health check failed: " + message)
+                      sys.exit(1)
+                  print("Transient check failed:", message)
+                  time.sleep(20)
+          PY
