@@ -87,7 +87,14 @@ function load() {
   const options = { once: true, signal: listeners.signal };
   script.addEventListener("load", render, options);
   script.addEventListener("error", scriptFailed, options);
-  timeout = window.setTimeout(scriptFailed, 12000);
+  // Login and registration can share one pending download. Its deadline belongs
+  // to the script, so navigating between forms cannot extend the wait.
+  const now = performance.now();
+  script.dataset.deadline ??= String(now + 12000);
+  timeout = window.setTimeout(
+    scriptFailed,
+    Math.max(0, Number(script.dataset.deadline) - now),
+  );
   if (!script.isConnected) {
     script.id = "cf-turnstile";
     script.src =

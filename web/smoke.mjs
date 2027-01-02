@@ -85,6 +85,18 @@ try {
       },
     );
     await stalled.goto(base + "/login", { waitUntil: "domcontentloaded" });
+    if (failure === "stalled") {
+      await stalled.locator("#cf-turnstile").waitFor({ state: "attached" });
+      // Keep the request pending across a form switch. A fresh 12s timer
+      // after navigation would miss the remaining 7s window.
+      await stalled.waitForTimeout(5000);
+      await stalled.getByRole("link", { name: /免费注册/ }).click();
+      await stalled.getByRole("heading", { name: "创建账号" }).waitFor();
+      await stalled
+        .getByRole("button", { name: "重新验证" })
+        .waitFor({ timeout: 10000 });
+      assert.equal(loads, 1);
+    }
     await stalled.getByLabel("用户名").fill("kept_input");
     await stalled
       .getByRole("button", { name: "重新验证" })
