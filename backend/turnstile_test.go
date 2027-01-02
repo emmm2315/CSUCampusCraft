@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"gorm.io/gorm"
 	"io"
@@ -27,6 +28,29 @@ func testRegistration(t *testing.T, db *gorm.DB) {
 	})}}
 	c := &client{t, configuredRouter(db, false, v), nil}
 	payload := `{"username":"Craft_123","password":"TestPass-897","repeat":"TestPass-897","role":"ADMIN","turnstileToken":"sample"}`
+	for _, response := range []string{"timeout", "unavailable", "invalid-json"} {
+		bad := v
+		bad.client = &http.Client{Transport: mockVerify(func(*http.Request) (*http.Response, error) {
+			if pool.Stats().InUse != 0 {
+				t.Error("connection held while waiting for provider")
+			}
+			if response == "timeout" {
+				return nil, context.DeadlineExceeded
+			}
+			status := 200
+			if response == "unavailable" {
+				status = 503
+			}
+			return &http.Response{StatusCode: status, Body: io.NopCloser(strings.NewReader("unreadable"))}, nil
+		})}
+		blocked := &client{t, configuredRouter(db, false, bad), nil}
+		for _, path := range []string{"/register", "/login", "/admin/login"} {
+			result := blocked.call(path, payload, 503)
+			if result["code"] != "CHALLENGE_UNAVAILABLE" || blocked.cookie != nil {
+				t.Fatal(response, path, result)
+			}
+		}
+	}
 	c.call("/register", strings.Replace(payload, "sample", "", 1), 403)
 	host = "other.example.org"
 	c.call("/register", payload, 403)

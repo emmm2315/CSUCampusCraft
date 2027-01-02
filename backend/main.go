@@ -100,9 +100,12 @@ func wrap(db *gorm.DB, role string, private bool, prepare prepareEndpoint) gin.H
 		}
 		r := &request{Context: c, service: &service{role: role}, cookie: "craft_" + role}
 		r.token, _ = c.Cookie(r.cookie)
+		// A non-transactional lookup releases its connection before CPU-bound checks.
+		conn := db.WithContext(c.Request.Context())
+		r.repository = &repository{db: conn}
 		fn := prepare(r)
 		var out any
-		err := db.WithContext(c.Request.Context()).Transaction(func(tx *gorm.DB) error {
+		err := conn.Transaction(func(tx *gorm.DB) error {
 			r.repository = &repository{db: tx}
 			if r.token != "" {
 				q := "SELECT u.id FROM store_user u JOIN web_session s ON s.user_id=u.id WHERE s.token=? AND s.expires_at>now() AND u.updated_at=s.auth_stamp AND u.status='ENABLED' AND u.role=?"

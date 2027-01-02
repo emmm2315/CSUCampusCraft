@@ -1,9 +1,11 @@
 package main
 
 import (
-	"golang.org/x/crypto/bcrypt"
 	"regexp"
 	"strings"
+	"time"
+
+	"golang.org/x/crypto/bcrypt"
 )
 
 func prepareLogin(r *request) endpoint {
@@ -15,14 +17,18 @@ func prepareLogin(r *request) endpoint {
 		action = "admin_login"
 	}
 	r.MustGet("challenge").(challenge).verify(r.Request.Context(), in.TurnstileToken, action)
+	var user struct {
+		ID        int64
+		Hash      string
+		UpdatedAt time.Time
+	}
+	r.scan(&user, "SELECT id,password_hash AS hash,updated_at FROM store_user WHERE lower(username)=lower(?) AND role=? AND status='ENABLED'", strings.TrimSpace(in.Username), r.role)
+	require(user.ID > 0 && bcrypt.CompareHashAndPassword([]byte(user.Hash), []byte(in.Password)) == nil, 401, "账号或密码不正确")
 	return func(r *request) any {
-		var user struct {
-			ID   int64
-			Hash string
-		}
-		r.scan(&user, "SELECT id,password_hash AS hash FROM store_user WHERE lower(username)=lower(?) AND role=? AND status='ENABLED' FOR UPDATE", strings.TrimSpace(in.Username), r.role)
-		require(user.ID > 0 && bcrypt.CompareHashAndPassword([]byte(user.Hash), []byte(in.Password)) == nil, 401, "账号或密码不正确")
-		return establish(r, user.ID)
+		// A password change or disable/re-enable during bcrypt invalidates this attempt.
+		var locked int64
+		require(r.scan(&locked, "SELECT id FROM store_user WHERE id=? AND updated_at=? AND role=? AND status='ENABLED' FOR UPDATE", user.ID, user.UpdatedAt, r.role), 401, "账号或密码不正确")
+		return establish(r, locked)
 	}
 }
 

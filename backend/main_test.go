@@ -90,6 +90,20 @@ func TestShop(t *testing.T) {
 	hash, _ := bcrypt.GenerateFromPassword([]byte("TestOnly-123"), bcrypt.MinCost)
 	check(db.Exec("UPDATE store_user SET password_hash=?", string(hash)).Error)
 	h := router(db)
+	// Force a change exactly between successful password verification and the lock.
+	h.POST("/test-only", wrap(db, "CUSTOMER", false, func(r *request) endpoint {
+		finish := prepareLogin(r)
+		check(db.Exec("UPDATE store_user SET status='DISABLED' WHERE username='bob'").Error)
+		check(db.Exec("UPDATE store_user SET status='ENABLED' WHERE username='bob'").Error)
+		return finish
+	}))
+	stale := httptest.NewRequest("POST", "/test-only", strings.NewReader(`{"username":"bob","password":"TestOnly-123"}`))
+	stale.Header.Set("X-Campus-Request", "1")
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, stale)
+	if rec.Code != 401 || len(rec.Result().Cookies()) != 0 {
+		t.Fatalf("stale login accepted: %d", rec.Code)
+	}
 	loginAs := func(name, prefix string) *client {
 		c := &client{t, h, nil}
 		c.call(prefix+"/login", fmt.Sprintf(`{"username":"%s","password":"TestOnly-123"}`, name), 200)
