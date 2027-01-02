@@ -11,6 +11,8 @@ import sys
 import time
 from pathlib import Path
 
+import retention
+
 ROOT = Path("/opt/campuscraft")
 STATE = ROOT / "deployment"
 OPS = ROOT / "ops"
@@ -19,6 +21,7 @@ REV = re.compile(r"[0-9a-f]{40}")
 TAG = re.compile(r"campuscraft-(api|web):([0-9a-f]{40})")
 SITE = "https://craft.emmm2315.com"
 MIB = 1024 ** 2
+FAULTS = {"database", "disk", "backup", "restore", "cleanup", "timers", "https", "runtime", "standby"}
 
 
 def run(*args, data=None, timeout=10):
@@ -40,13 +43,23 @@ def inspect(name, template):
     return docker("inspect", "--format", template, name)
 
 
-def active_slot():
-    caddy = Path("/etc/caddy/Caddyfile").read_text()
-    site = re.findall(r"(?ms)^craft\.emmm2315\.com \{(.*?)^\}", caddy)
+def proxy_match(caddy):
+    site = list(re.finditer(r"(?ms)^craft\.emmm2315\.com \{(.*?)^\}", caddy))
     require(len(site) == 1, "ambiguous site")
-    ports = re.findall(r"reverse_proxy 127\.0\.0\.1:(419[12])\b", site[0])
+    pattern = re.compile(r"(?m)^[ \t]*reverse_proxy[ \t]+127\.0\.0\.1:(419[12])(?=\s|$)")
+    ports = list(pattern.finditer(caddy, *site[0].span(1)))
     require(len(ports) == 1, "ambiguous slot")
     return ports[0]
+
+
+def active_slot():
+    return proxy_match(Path("/etc/caddy/Caddyfile").read_text()).group(1)
+
+
+def reroute(caddy, current, target):
+    port = proxy_match(caddy)
+    require(port.group(1) == current and {current, target} == {"4191", "4192"}, "unexpected route")
+    return caddy[:port.start(1)] + target + caddy[port.end(1):]
 
 
 def slots():
@@ -74,8 +87,7 @@ def fetch(url):
 
 
 def verified_backup(now):
-    folders = sorted(p for p in STORE.iterdir() if re.fullmatch(r"craft-\d{8}T\d{6}Z", p.name)
-                     and p.is_dir() and not p.is_symlink())
+    folders = retention.folders(STORE)
     require(folders, "no backups")
     folder = folders[-1]
     age = now - int((folder / "created").read_text())
@@ -124,13 +136,16 @@ def cleanup(apply):
             break
         time.sleep(3)
     if not lock:
-        raise SystemExit("Deployment still active; cleanup deferred")
+        print("Deployment still active; cleanup deferred")
+        return
     with lock:
+        if (STATE / "paused").exists():
+            print("Deployment paused; cleanup deferred")
+            return
         deployment = slots()
         for port, sha in deployment:
             pair(port, sha)
             require(fetch(f"http://127.0.0.1:{port}/revision.txt") == sha, "slot not ready")
-        require(not (STATE / "paused").exists(), "deployment paused")
         verified_backup(int(time.time()))
         groups = {}
         for tag in docker("image", "ls", "--format", "{{.Repository}}:{{.Tag}}").splitlines():
@@ -163,7 +178,10 @@ def cleanup(apply):
 
 def atomic(path, text):
     tmp = path.with_suffix(path.suffix + ".new")
-    tmp.write_text(text)
+    with tmp.open("w") as output:
+        output.write(text)
+        output.flush()
+        os.fsync(output.fileno())
     tmp.replace(path)
 
 
@@ -178,11 +196,43 @@ def latch_faults(previous, current, now):
     return recent
 
 
+def prior_state(path, faults):
+    if not path.exists():
+        return {}
+    try:
+        state = json.loads(path.read_text())
+        require(isinstance(state, dict), "status object")
+        codes = state.get("faults")
+        require(isinstance(codes, list) and set(codes) <= FAULTS, "fault codes")
+        last = state.get("last_failure", {})
+        require(isinstance(last, dict) and set(last) <= FAULTS and
+                all(type(t) is int for t in last.values()), "incident timestamps")
+        metrics = state.get("metrics", {})
+        require(isinstance(metrics, dict) and isinstance(metrics.get("containers", {}), dict),
+                "metrics")
+        return state
+    except (OSError, ValueError, TypeError, RecursionError):
+        # Rebuild from live probes, report the loss of history once and never publish its contents.
+        faults.add("runtime")
+        return {}
+
+
+def memory_limit(raw):
+    return None if raw.strip() == "max" else int(raw)
+
+
+def saved_heartbeat():
+    state = prior_state(OPS / "status.json", set())
+    require(type(state.get("checked")) is int, "invalid heartbeat")
+    codes = set(state["faults"]) | set(state.get("last_failure", {}))
+    return json.dumps({"checked": state["checked"], "faults": sorted(codes)})
+
+
 def check():
     now = int(time.time())
     faults, measures = set(), {}
     path = OPS / "status.json"
-    old = json.loads(path.read_text()) if path.exists() else {}
+    old = prior_state(path, faults)
 
     def probe(label, fn):
         try:
@@ -201,10 +251,14 @@ def check():
         require(used < limit * 0.85, "connections")
 
     def disk():
-        free = shutil.disk_usage(ROOT).free
+        paths = (ROOT, STORE, Path("/var/lib/docker"))
+        free = min(shutil.disk_usage(p).free for p in paths)
         measures["free_bytes"] = free
-        measures["backup_bytes"] = sum(p.stat().st_size for p in STORE.glob("craft-*/*.gpg"))
-        require(free > 4 * 1024**3 and os.statvfs(ROOT).f_favail > 50000, "disk")
+        staging = [p for p in STORE.glob(".staging-*") if not p.is_symlink() and p.is_dir()]
+        measures["backup_bytes"] = sum(p.stat().st_size for d in retention.folders(STORE) + staging
+                                       for p in d.glob("*.gpg") if not p.is_symlink())
+        require(free > 4 * 1024**3 and all(os.statvfs(p).f_favail > 50000 for p in paths), "disk")
+        require(all(now - p.stat().st_mtime < 1200 for p in staging), "abandoned backup")
         require(measures["backup_bytes"] < 1024 * MIB, "backup usage")
 
     def backup():
@@ -240,17 +294,17 @@ def check():
             require(re.fullmatch("[0-9a-f]{64}", identity), "invalid container ID")
             cg = Path("/sys/fs/cgroup/system.slice") / ("docker-" + identity + ".scope")
             used = int((cg / "memory.current").read_text())
-            limit = int((cg / "memory.max").read_text())
+            limit = memory_limit((cg / "memory.max").read_text())
             cache = dict(line.split() for line in (cg / "memory.stat").read_text().splitlines())
             working = max(0, used - int(cache.get("inactive_file", 0)))
             prior = old.get("metrics", {}).get("containers", {}).get(name, {})
-            if prior.get("id") != identity[:12]:
+            if not isinstance(prior, dict) or prior.get("id") != identity[:12]:
                 prior = {}
             restart_count = int(restarts)
-            spike = restart_count - prior.get("restarts", restart_count)
+            spike = restart_count - prior.get("restarts", 0)
             stats[name] = {"id": identity[:12], "working_bytes": working, "limit": limit,
                            "restarts": restart_count}
-            high |= working > limit * 0.9 or spike > 0
+            high |= (limit is not None and working > limit * 0.9) or spike > 0
         require(not high, "memory or restart")
 
     def logs():

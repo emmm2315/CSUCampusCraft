@@ -46,7 +46,7 @@ if [[ ${1:-backup} == backup ]]; then
   exit 0
 fi
 [[ $1 == verify ]]
-latest=$(find "$store" -mindepth 1 -maxdepth 1 -type d -name 'craft-????????T??????Z' -printf '%f\n' | sort | tail -1)
+latest=$(python3 -B -c 'from pathlib import Path; import retention,sys; print(retention.folders(Path(sys.argv[1]))[-1].name)' "$store")
 [[ $latest =~ ^craft-[0-9]{8}T[0-9]{6}Z$ ]]
 (cd "$store/$latest"; sha256sum db.dump.gpg config.tar.gpg | cmp - SHA256SUMS)
 "${crypt[@]}" --decrypt "$store/$latest/config.tar.gpg" | tar -tf - |
@@ -57,7 +57,8 @@ probe=$(docker run -d --rm --name "craft-restore-$prefix" --label app=campuscraf
   --network none --cpus 0.5 --memory 384m --pids-limit 80 --log-driver local --log-opt max-size=2m \
   --tmpfs /var/lib/postgresql/data:rw,nosuid,nodev,size=220m \
   -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_USER=craft -e POSTGRES_DB=verify \
-  "$image" -c shared_buffers=16MB -c max_connections=12 -c listen_addresses=127.0.0.1)
+  --entrypoint timeout "$image" -k 15 900 docker-entrypoint.sh postgres \
+  -c shared_buffers=16MB -c max_connections=12 -c listen_addresses=127.0.0.1)
 for i in {1..60}; do
   if docker exec "$probe" pg_isready -h 127.0.0.1 -U craft -d verify >/dev/null; then break; fi
   sleep 1
@@ -83,6 +84,6 @@ SELECT (SELECT count(*) FROM store_user) users, (SELECT count(*) FROM category) 
  (SELECT count(*) FROM product_favorite) favorites, (SELECT count(*) FROM product_review) reviews,
  (SELECT count(*) FROM web_session) sessions, (SELECT count(*) FROM schema_migrations) migrations;
 SQL
-printf '%s %s\n' "$(date +%s)" "$latest" > "$stage/verified"
-mv "$stage/verified" restore.ok
+printf '%s %s\n' "$(date +%s)" "$latest" > restore.ok.new
+mv -T restore.ok.new restore.ok
 echo "Isolated restore passed: $latest"

@@ -14,6 +14,59 @@ import retention
 
 
 class OpsTests(unittest.TestCase):
+    def test_route_change_only_updates_one_live_directive(self):
+        before = ("other.example {\n  reverse_proxy 127.0.0.1:4191\n}\n"
+                  "craft.emmm2315.com {\n  # reverse_proxy 127.0.0.1:4192 {\n"
+                  "  reverse_proxy 127.0.0.1:4191 {\n  }\n}\n")
+        after = ops.reroute(before, "4191", "4192")
+        self.assertEqual(after, before.replace(":4191 {", ":4192 {"))
+        self.assertEqual(ops.reroute(after, "4192", "4191"), before)
+        for invalid in [before * 2, before.replace("# ", ""), before.replace(":4191", ":4190")]:
+            with self.assertRaises(ValueError):
+                ops.reroute(invalid, "4191", "4192")
+        with self.assertRaises(ValueError):
+            ops.reroute(before, "4192", "4191")
+
+    def test_damaged_state_recovers_without_public_data_leak(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(ops, "OPS", Path(temp)):
+            path = Path(temp) / "status.json"
+            for bad in ["{", "[]", '{"faults": ["private detail"]}',
+                        '{"faults": [], "last_failure": {"backup": "unknown"}}']:
+                ops.atomic(path, bad)
+                faults = set()
+                self.assertEqual(ops.prior_state(path, faults), {})
+                self.assertEqual(faults, {"runtime"})
+                with self.assertRaises(ValueError):
+                    ops.saved_heartbeat()
+            clean = dict(checked=100, faults=[], last_failure={"disk": 90}, metrics={"private": 1})
+            ops.atomic(path, json.dumps(clean))
+            self.assertEqual(json.loads(ops.saved_heartbeat()), {"checked": 100, "faults": ["disk"]})
+
+    def test_memory_without_limit_is_still_measurable(self):
+        self.assertIsNone(ops.memory_limit("max\n"))
+        self.assertEqual(ops.memory_limit("402653184\n"), 402653184)
+
+    def test_invalid_calendar_dates_are_never_cleanup_targets(self):
+        junk = ["craft-20270230T010000Z", "craft-20270101T250000Z", "craft-2027011T120000Z"]
+        now = datetime(2027, 5, 1, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in junk:
+                (Path(tmp) / name).mkdir()
+            self.assertEqual(retention.folders(Path(tmp)), [])
+            self.assertEqual(list(retention.expired(junk, now)), [])
+
+    def test_busy_or_paused_release_defers_without_marking_cleanup_done(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(ops, "STATE", Path(tmp)), \
+                patch.object(ops, "OPS", Path(tmp)), patch.object(ops, "docker") as docker, \
+                patch.object(ops.time, "sleep"), redirect_stdout(StringIO()):
+            with patch.object(ops, "sync_lock", return_value=None):
+                ops.cleanup(True)
+            (Path(tmp) / "paused").touch()
+            with tempfile.TemporaryFile() as lock, patch.object(ops, "sync_lock", return_value=lock):
+                ops.cleanup(True)
+            docker.assert_not_called()
+            self.assertFalse((Path(tmp) / "cleanup.ok").exists())
+
     def test_backup_retention(self):
         now = datetime(2027, 1, 31, 12, tzinfo=timezone.utc)
         names = [(now - timedelta(hours=6 * i)).strftime(retention.STAMP) for i in range(141)]

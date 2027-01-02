@@ -31,16 +31,14 @@ health() {
 route() {
   local from=$1 to=$2
   cp /etc/caddy/Caddyfile "$tmp/before"
-  python3 - "$from" "$to" "$tmp" <<'PY'
+  python3 -IB - "$from" "$to" "$tmp" <<'PY'
 import sys,pathlib
+sys.path.insert(0, "/opt/campuscraft/ops")
+from ops import reroute
 old,new,folder=sys.argv[1:]
 d=pathlib.Path(folder)
-text=(d/'before').read_text()
-prefix,block=text.split('craft.emmm2315.com {')
-body,suffix=block.split('\n}',1)
-src='reverse_proxy 127.0.0.1:'+old+' {'
-assert body.count(src)==1
-(d/'candidate').write_text(prefix+'craft.emmm2315.com {'+body.replace(src,'reverse_proxy 127.0.0.1:'+new+' {')+'\n}'+suffix)
+text=(d/'before').read_bytes().decode()
+(d/'candidate').write_bytes(reroute(text,old,new).encode())
 PY
   caddy validate --config "$tmp/candidate" --adapter caddyfile >/dev/null
   cmp "$tmp/before" /etc/caddy/Caddyfile
@@ -51,13 +49,13 @@ PY
     exit 1
   fi
 }
-active=$(awk '/^craft\.emmm2315\.com \{/{inside=1} inside && /reverse_proxy 127\.0\.0\.1:/{split($2,a,":");print a[2];exit}' /etc/caddy/Caddyfile)
-[[ "$active" =~ ^419[012]$ ]]
+active=$(python3 -IB -c 'import sys; sys.path.insert(0, "/opt/campuscraft/ops"); import ops; print(ops.active_slot())')
+[[ "$active" =~ ^419[12]$ ]]
 current=$(curl -fsS --max-time 5 "http://127.0.0.1:$active/revision.txt" || cat "$state/current" 2>/dev/null || true)
 [[ "$current" =~ ^[0-9a-f]{40}$ ]]
 if [[ ${1:-} == rollback ]]; then
   read -r port sha < "$state/previous"
-  [[ $port =~ ^419[012]$ && $sha =~ ^[0-9a-f]{40}$ && $port != "$active" ]]
+  [[ $port =~ ^419[12]$ && $sha =~ ^[0-9a-f]{40}$ && $port != "$active" ]]
   health "http://127.0.0.1:$port" "$sha"
   touch "$state/paused"
 else
@@ -106,17 +104,23 @@ else
 fi
 # Prepopulate the incoming web slot with the existing heartbeat; do not
 # manufacture a new timestamp while the monitor is paused by the release lock.
-if [[ -f ops/status.json && "$port" =~ ^419[12]$ ]]; then
+if [[ -f ops/status.json ]]; then
   [[ $(docker inspect "craft-web-$port" --format '{{index .Config.Labels "app"}} {{index .Config.Labels "revision"}}') == "campuscraft $sha" ]]
-  jq -ec '{checked, faults: ((((.last_failure // {}) | keys) + .faults) | unique)}' ops/status.json | docker exec -i "craft-web-$port" sh -ec \
+  python3 -IB -c 'import sys; sys.path.insert(0, "/opt/campuscraft/ops"); import ops; print(ops.saved_heartbeat())' | docker exec -i "craft-web-$port" sh -ec \
     'cd /usr/share/nginx/html; cat > .health.tmp; mv .health.tmp craft-health.json'
 fi
+# Do not let a scheduled configuration backup see half-written version records.
+# Acquire only after the pre-deploy backup service has finished.
+exec 8>ops/backup.lock
+flock -w 90 8
+echo "$active $current" > "$tmp/previous"
+echo "$sha" > "$tmp/current"
 route "$active" "$port"
 if ! health "https://$site" "$sha"; then
   route "$port" "$active"
   echo "Reverted proxy to $active" >&2
   exit 1
 fi
-echo "$active $current" > "$state/previous"
-echo "$sha" > "$state/current"
+mv -T "$tmp/previous" "$state/previous"
+mv -T "$tmp/current" "$state/current"
 echo "Deployed $sha on $port"

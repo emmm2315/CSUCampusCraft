@@ -8,9 +8,24 @@ STAMP = "craft-%Y%m%dT%H%M%SZ"
 FILES = {"SHA256SUMS", "db.dump.gpg", "revision", "created"}
 
 
+def valid_name(name):
+    if not re.fullmatch(r"craft-[0-9]{8}T[0-9]{6}Z", name):
+        return False
+    try:
+        datetime.strptime(name, STAMP)
+    except ValueError:
+        return False
+    return True
+
+
+def folders(store):
+    return sorted(p for p in store.iterdir()
+                  if valid_name(p.name) and not p.is_symlink() and p.is_dir())
+
+
 def expired(names, now):
     days = set()
-    for index, name in enumerate(sorted(names, reverse=True)):
+    for index, name in enumerate(sorted(filter(valid_name, names), reverse=True)):
         stamp = datetime.strptime(name, STAMP).replace(tzinfo=timezone.utc)
         if index >= 2 and (now - stamp > timedelta(days=30) or
                            (now - stamp > timedelta(days=7) and stamp.date() in days)):
@@ -19,7 +34,7 @@ def expired(names, now):
 
 
 def complete(path):
-    return (re.fullmatch(r"craft-\d{8}T\d{6}Z", path.name)
+    return (valid_name(path.name)
             and not path.is_symlink() and path.is_dir()
             and {f.name for f in path.iterdir()} in (FILES, FILES | {"config.tar.gpg"})
             and all(f.is_file() and not f.is_symlink() for f in path.iterdir()))
