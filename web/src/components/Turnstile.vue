@@ -15,6 +15,17 @@ const token = defineModel<string>({ required: true });
 const slot = ref<HTMLElement>();
 const failed = ref(false);
 let id: string | undefined;
+let timeout: number | undefined;
+let listeners: AbortController | undefined;
+function stopWaiting() {
+  clearTimeout(timeout);
+  listeners?.abort();
+}
+function scriptFailed() {
+  stopWaiting();
+  script?.remove();
+  fail();
+}
 function clear() {
   token.value = "";
 }
@@ -23,29 +34,43 @@ function fail() {
   failed.value = true;
 }
 function render() {
-  if (!slot.value || !window.turnstile || id !== undefined) return;
-  id = window.turnstile.render(slot.value, {
-    sitekey: props.site,
-    action: props.action,
-    theme: document.documentElement.classList.contains("dark")
-      ? "dark"
-      : "light",
-    size: "flexible",
-    language: "zh-cn",
-    callback: (v: string) => {
-      failed.value = false;
-      token.value = v;
-    },
-    "error-callback": fail,
-    "expired-callback": clear,
-    "timeout-callback": fail,
-  });
+  stopWaiting();
+  if (!slot.value || id !== undefined) return;
+  if (!window.turnstile) return scriptFailed();
+  try {
+    id = window.turnstile.render(slot.value, {
+      sitekey: props.site,
+      action: props.action,
+      theme: document.documentElement.classList.contains("dark")
+        ? "dark"
+        : "light",
+      size: "flexible",
+      language: "zh-cn",
+      callback: (v: string) => {
+        failed.value = false;
+        token.value = v;
+      },
+      "error-callback": fail,
+      "expired-callback": fail,
+      "timeout-callback": fail,
+    });
+  } catch {
+    fail();
+  }
 }
 function reset() {
   clear();
   failed.value = false;
-  if (id !== undefined) window.turnstile?.reset(id);
-  else load();
+  if (id === undefined || !window.turnstile) {
+    id = undefined;
+    load();
+    return;
+  }
+  try {
+    window.turnstile.reset(id);
+  } catch {
+    fail();
+  }
 }
 let script: HTMLScriptElement | undefined;
 function load() {
@@ -56,15 +81,11 @@ function load() {
   script =
     document.querySelector<HTMLScriptElement>("#cf-turnstile") ||
     document.createElement("script");
-  script.addEventListener("load", render, { once: true });
-  script.addEventListener(
-    "error",
-    () => {
-      script?.remove();
-      fail();
-    },
-    { once: true },
-  );
+  listeners = new AbortController();
+  const options = { once: true, signal: listeners.signal };
+  script.addEventListener("load", render, options);
+  script.addEventListener("error", scriptFailed, options);
+  timeout = window.setTimeout(scriptFailed, 12000);
   if (!script.isConnected) {
     script.id = "cf-turnstile";
     script.src =
@@ -75,7 +96,7 @@ function load() {
 }
 onMounted(load);
 onBeforeUnmount(() => {
-  script?.removeEventListener("load", render);
+  stopWaiting();
   if (id !== undefined) window.turnstile?.remove(id);
 });
 defineExpose({ reset });
