@@ -6,6 +6,8 @@
 
 [持续集成指南](docs/持续集成.md) 结合本项目的 GitHub Actions 配置，说明推送后如何执行并行构建、数据库测试和浏览器验证。
 
+[生产运维手册](deploy/ops/README.md) 说明自动发布、备份与恢复演练、告警排查和镜像保留策略。
+
 ## 原 Java 教学版
 
 CSUCampusCraft 是《软件开发架构平台》实验一的双端商城项目，以中南大学地标和院系为商品设计题材。当前版本提供两个独立的 Spring Boot 工程，通过 MyBatis-Plus 读取同一个 MySQL 数据库，并用 Thymeleaf 渲染校园主题。
